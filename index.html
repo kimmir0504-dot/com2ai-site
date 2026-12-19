@@ -6,66 +6,52 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
 <title>서버옆 AI — 신입직원도 부장처럼</title>
-<meta name="description" content="서버옆 AI — 지금 쓰시는 서버는 그대로 두고, 옆에 AI 하나만 붙이세요. 회사 자료는 밖으로 한 글자도 나가지 않는 사내 전용 오프라인 AI 서버. 10분 데모 · 4주 시범 도입.">
+<meta name="description" content="회사 안에 두는 사내 AI 서버. 부장님이 쌓아 온 견적서와 노하우를 꺼내 줍니다. 회사 자료는 밖으로 나가지 않고, 직원별 계정으로 씁니다. 10~50명 회사 · 4주 시범 도입.">
 <link rel="canonical" href="https://com2ai.co.kr/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="서버옆 AI">
 <meta property="og:title" content="서버옆 AI — 신입직원도 부장처럼">
-<meta property="og:description" content="지금 쓰시는 서버는 그대로 두고, 옆에 AI 하나만 붙이세요. 회사 자료는 밖으로 한 글자도 나가지 않는 사내 전용 오프라인 AI 서버. 10분 데모 · 4주 시범 도입.">
+<meta property="og:description" content="회사 안에 두는 사내 AI 서버. 부장님이 쌓아 온 견적서와 노하우를 꺼내 줍니다. 회사 자료는 밖으로 나가지 않고, 직원별 계정으로 씁니다. 10~50명 회사 · 4주 시범 도입.">
 <meta property="og:url" content="https://com2ai.co.kr/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="서버옆 AI — 신입직원도 부장처럼">
-<meta name="twitter:description" content="지금 쓰시는 서버는 그대로 두고, 옆에 AI 하나만 붙이세요. 회사 자료는 밖으로 한 글자도 나가지 않는 사내 전용 오프라인 AI 서버. 10분 데모 · 4주 시범 도입.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%232d5bff'/%3E%3Cstop%20offset='1'%20stop-color='%23568bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='32'%20height='32'%20rx='9'%20fill='url(%23g)'/%3E%3Cpath%20d='M8.6%2011.2h9.2a3%203%200%200%201%200%206h-5.6a3%203%200%200%200%200%206h11.2'%20fill='none'%20stroke='%23fff'%20stroke-width='2.5'%20stroke-linecap='round'/%3E%3Ccircle%20cx='23.2'%20cy='10.6'%20r='2.3'%20fill='%23fff'/%3E%3C/svg%3E">
+<meta name="twitter:description" content="회사 안에 두는 사내 AI 서버. 부장님이 쌓아 온 견적서와 노하우를 꺼내 줍니다. 회사 자료는 밖으로 나가지 않고, 직원별 계정으로 씁니다.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%230A0A0A'/%3E%3Crect%20x='7'%20y='17.5'%20width='18'%20height='4.5'%20rx='1'%20fill='%23FFFFFF'/%3E%3Ccircle%20cx='22'%20cy='10.5'%20r='3.2'%20fill='%23DC2626'/%3E%3C/svg%3E">
 <style>
 /*
-  서버옆 AI — 밝은 바탕(화이트·실버·연블루 포인트) 고정, 정제된 블루 그라디언트 하나만 강조색으로 쓴다.
-  한 파일 안에서 해시 라우팅(#/ , #/compare, #/plans, #/process, #/faq, #/demo)으로 화면을 전환하며,
-  페이지마다 성격에 맞는 레이아웃을 따로 둔다:
-    홈        — 넓은 화이트 히어로 + 인터랙티브 채팅 목업 + 핵심 가치 3 + 이동 목록
-    비교·특징 — 좌우 대비 비교 테이블 + 사내망 박스 보안 다이어그램
-    설치·요금 — 딥네이비 배너 헤더 + 설치 방식 3종 + 강조 카드 요금표
-    도입 절차 — 좌우 교차 세로 타임라인
-    FAQ       — 중앙 집중 검색·분류 + 아코디언
-    데모 신청 — 좌측 정보 패널 + 우측 작성 카드
+  서버옆 AI — 화이트·블랙·레드 스위스 에디토리얼.
+  순백색 바탕(#FFFFFF) 고정, 피치 블랙(#0A0A0A)과 크림슨 레드(#DC2626 / #E11D48)만 쓴다.
+  다크 모드 규칙 없음. 한 파일 안에서 해시 라우팅(#/ , #/work, #/security, #/plans, #/process, #/faq, #/demo)으로
+  화면을 전환하며 페이지마다 고유한 레이아웃 리듬을 둔다:
+    홈        — 좌우 2단 히어로(좌: 타이틀·카피·버튼·■ 포인트 / 우: 블랙 테두리 채팅 카드) + 서버 섀시 + 반전 블랙 섹션
+    하는 일   — 3컬럼 사용 예시 + 원칙 박스 + 블랙·화이트·레드 비교표
+    자료 보안 — 점선 박스 보안 다이어그램 + 3컬럼 원칙
+    설치 방식 — 블랙 배너 + 블랙 테두리 분할 카드 + 요금표(강조 카드 블랙) + 비용 구성
+    도입 순서 — 굵은 5단계 번호 리스트 + 연회색 블록
+    질문      — 검색·필터 칩 + 굵은 구분선 아코디언
+    시범 도입 상담 — 좌측 반전 블랙 문의 패널 + 우측 블랙 테두리 작성 카드
 */
 
 :root{
   color-scheme:light;
   --bg:#ffffff;
-  --bg-soft:#f5f7fb;
-  --panel:#ffffff;
-  --panel-2:#f1f4fa;
-  --tab-on:#ffffff;
-  --line:#e4e8f1;
-  --line-strong:#c9d2e2;
-  --ink:#0b1220;
-  --ink-2:#3b475c;
-  --muted:#5f6b82;
-  --accent:#2d5bff;
-  --accent-2:#568bff;
-  --accent-ink:#ffffff;
-  --accent-soft:rgba(45,91,255,.08);
-  --accent-line:rgba(45,91,255,.34);
-  --on-grad:#ffffff;
-  --grad:linear-gradient(120deg,#2d5bff 0%,#568bff 100%);
-  --ok:#0a8f5b;
-  --ok-soft:rgba(10,143,91,.12);
-  --danger:#c0261c;
-  --danger-soft:rgba(192,38,28,.09);
-  --focus:#2d5bff;
-  --shadow-sm:0 1px 2px rgba(15,23,42,.05),0 1px 3px rgba(15,23,42,.05);
-  --shadow-md:0 14px 34px -14px rgba(15,23,42,.20),0 4px 10px -5px rgba(15,23,42,.08);
-  --shadow-lg:0 34px 70px -28px rgba(20,42,110,.30),0 12px 26px -14px rgba(15,23,42,.14);
-  --header-bg:rgba(255,255,255,.82);
-  --footer-bg:#0b1220;
-  --footer-ink:#a9b4ca;
-  --footer-strong:#ffffff;
-  --footer-line:rgba(255,255,255,.12);
-  --navy-1:#0d1734;
-  --navy-2:#152550;
-  --navy-3:#1b2e63;
+  --paper:#ffffff;
+  --soft:#f4f4f4;
+  --soft-2:#ebebeb;
+  --ink:#0A0A0A;
+  --ink-2:#2b2b2b;
+  --muted:#666666;
+  --muted-2:#8a8a8a;
+  --line:#dcdcdc;
+  --line-soft:#e8e8e8;
+  --red:#DC2626;
+  --red-2:#E11D48;
+  --red-soft:#fdecec;
+  --red-line:#f3b6b6;
+  --focus:#DC2626;
+  --on-dark-muted:#b9b9b9;
+  --on-dark-line:rgba(255,255,255,.2);
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -74,7 +60,7 @@ body{
   margin:0;
   background:var(--bg);
   color:var(--ink);
-  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
   font-size:16px;
   line-height:1.65;
   word-break:keep-all;
@@ -87,499 +73,487 @@ svg{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit}
 h1,h2,h3,h4,p{margin:0}
-::selection{background:rgba(45,91,255,.16)}
-:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:8px}
+::selection{background:#f9c9c9;color:#0A0A0A}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:2px}
 [hidden]{display:none !important}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.wrap{width:min(100% - 32px, 1180px);margin-inline:auto}
-.skip{position:absolute;left:12px;top:-70px;z-index:200;background:var(--accent);color:var(--accent-ink);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;transition:top .15s ease-out}
+.wrap{width:min(100% - 36px, 1180px);margin-inline:auto}
+.skip{position:absolute;left:12px;top:-70px;z-index:200;background:var(--ink);color:#fff;padding:10px 16px;border-radius:3px;font-weight:800;text-decoration:none;transition:top .15s ease-out}
 .skip:focus{top:10px}
-.ico{width:20px;height:20px;flex:none;color:currentColor}
+.ico{width:19px;height:19px;flex:none;color:currentColor}
 .ic-check{display:none}
 .is-copied .ic-check{display:block}
 .is-copied .ic-copy{display:none}
 
+/* ── 라벨/구분선 ──────────────────────────────── */
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:800;line-height:1.4;letter-spacing:.01em;color:var(--red);margin-bottom:14px}
+.eyebrow::before{content:"";width:9px;height:9px;background:var(--red);flex:none}
+.eyebrow.on-dark{color:var(--red-2)}
+.sec-rule{height:3px;background:var(--ink);margin:0 0 26px}
+
 /* ── 버튼 ─────────────────────────────────────── */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 20px;border:0;border-radius:12px;font:inherit;font-size:15.5px;font-weight:700;line-height:1.3;letter-spacing:-.01em;text-align:center;text-decoration:none;cursor:pointer;transition:transform .12s ease-out,filter .15s ease-out,background-color .15s ease-out,box-shadow .18s ease-out}
-@media (hover:hover){.btn:hover{transform:translateY(-1px)}}
-.btn:active{transform:scale(.97)}
-.btn-primary{background:var(--accent);background-image:var(--grad);color:var(--on-grad);box-shadow:0 10px 24px -12px rgba(45,91,255,.65)}
-.btn-primary:hover{filter:brightness(1.05)}
-.btn-ghost{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line-strong)}
-.btn-ghost:hover{background:var(--panel-2)}
-.btn-soft{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent-line)}
-.btn-soft:hover{filter:brightness(.98)}
-.btn-lg{min-height:56px;padding:14px 24px;font-size:16.5px;border-radius:14px}
-.btn-sm{min-height:42px;padding:8px 16px;font-size:14.5px;border-radius:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 22px;border:2px solid var(--ink);border-radius:3px;font:inherit;font-size:16px;font-weight:800;line-height:1.3;letter-spacing:-.01em;text-align:center;text-decoration:none;cursor:pointer;background:#fff;color:var(--ink);transition:background-color .14s ease,color .14s ease,border-color .14s ease,transform .1s ease}
+@media (hover:hover){.btn:hover{background:var(--ink);color:#fff}}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--ink);color:#fff}
+@media (hover:hover){.btn-primary:hover{background:#000;color:#fff;border-color:#000}}
+.btn-red{background:var(--red);border-color:var(--red);color:#fff}
+@media (hover:hover){.btn-red:hover{background:#b91c1c;border-color:#b91c1c;color:#fff}}
+.btn-ghost{background:#fff;color:var(--ink)}
+.btn-soft{background:var(--soft);border-color:var(--ink);color:var(--ink)}
+.btn-light{background:#fff;border-color:#fff;color:var(--ink)}
+@media (hover:hover){.btn-light:hover{background:#e8e8e8;border-color:#e8e8e8;color:var(--ink)}}
+.btn-outline-light{background:transparent;border-color:#fff;color:#fff}
+@media (hover:hover){.btn-outline-light:hover{background:#fff;border-color:#fff;color:var(--ink)}}
+.btn-lg{min-height:58px;padding:15px 26px;font-size:17.5px}
+.btn-sm{min-height:42px;padding:8px 16px;font-size:14.5px;border-width:2px}
 .btn-block{width:100%}
 
 /* ── 헤더 ─────────────────────────────────────── */
-.site-header{position:sticky;top:0;z-index:80;background:var(--header-bg);-webkit-backdrop-filter:saturate(1.5) blur(18px);backdrop-filter:saturate(1.5) blur(18px);border-bottom:1px solid transparent;transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
-.site-header.is-scrolled{border-bottom-color:var(--line);box-shadow:0 10px 30px -24px rgba(15,23,42,.45);background:rgba(255,255,255,.9)}
-.header-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
-.brand{display:inline-flex;align-items:center;gap:9px;min-height:44px;text-decoration:none;color:var(--ink);flex:none;border-radius:10px}
-.brand-mark{width:32px;height:32px;flex:none}
-.brand-name{font-weight:800;font-size:19px;letter-spacing:-.03em}
+.site-header{position:sticky;top:0;z-index:80;background:#fff;border-bottom:1px solid var(--line-soft);transition:border-color .2s ease,box-shadow .2s ease}
+.site-header.is-scrolled{border-bottom-color:var(--ink);box-shadow:0 10px 24px -22px rgba(10,10,10,.5)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:74px}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;color:var(--ink);flex:none;border-radius:3px}
+.brand-mark{width:34px;height:34px;flex:none}
+.brand-text{display:flex;align-items:baseline;gap:7px;white-space:nowrap}
+.brand-name{font-weight:900;font-size:20px;letter-spacing:-.045em}
+.brand-by{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
 .nav{display:none;align-items:center;gap:2px}
-@media (min-width:960px){.nav{display:flex}}
-.nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:10px;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;transition:color .15s,background-color .15s}
-.nav a:hover{color:var(--ink);background:var(--panel-2)}
-.nav a::after{content:"";position:absolute;left:13px;right:13px;bottom:5px;height:2px;border-radius:2px;background:var(--accent);opacity:0;transform:scaleX(.4);transition:opacity .18s ease,transform .18s ease}
-.nav a[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
+@media (min-width:980px){.nav{display:flex}}
+.nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 13px;text-decoration:none;font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--ink-2);white-space:nowrap;transition:color .15s}
+.nav a:hover{color:var(--ink)}
+.nav a::after{content:"";position:absolute;left:13px;right:13px;bottom:4px;height:2px;background:var(--red);opacity:0;transform:scaleX(.4);transition:opacity .16s ease,transform .16s ease}
+.nav a[aria-current="page"]{color:var(--ink)}
 .nav a[aria-current="page"]::after{opacity:1;transform:none}
 .header-actions{display:flex;align-items:center;gap:8px;flex:none}
-.header-cta[aria-current="page"]{box-shadow:0 0 0 3px var(--accent-soft),0 10px 24px -12px rgba(45,91,255,.6)}
-.menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--ink);cursor:pointer}
-@media (min-width:960px){.menu-toggle{display:none}}
+.header-cta[aria-current="page"]{background:var(--red);border-color:var(--red);color:#fff}
+.menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:2px solid var(--ink);border-radius:3px;background:#fff;color:var(--ink);cursor:pointer;padding:0}
+@media (min-width:980px){.menu-toggle{display:none}}
 .menu-toggle svg{width:22px;height:22px}
 .menu-toggle path{transition:transform .2s ease,opacity .15s ease;transform-box:fill-box;transform-origin:center}
 .menu-toggle[aria-expanded="true"] .mt-mid{opacity:0}
 .menu-toggle[aria-expanded="true"] .mt-top{transform:translateY(5px) rotate(45deg)}
 .menu-toggle[aria-expanded="true"] .mt-bot{transform:translateY(-5px) rotate(-45deg)}
-.mobile-menu{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:var(--shadow-md);padding:10px 0 calc(14px + env(safe-area-inset-bottom))}
-.mobile-menu nav{display:flex;flex-direction:column;gap:2px}
-.mobile-menu nav a{display:flex;align-items:center;min-height:50px;padding:0 8px;border-radius:10px;text-decoration:none;font-size:16px;font-weight:700;color:var(--ink-2)}
-.mobile-menu nav a:active{background:var(--panel-2)}
-.mobile-menu nav a:not(.btn)[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
-.mobile-menu nav a.btn{justify-content:center;margin-top:8px;min-height:52px;padding:0 16px;color:var(--on-grad);font-size:16px;font-weight:700}
-.mobile-menu nav a.btn[aria-current="page"]{box-shadow:0 0 0 3px var(--accent-soft)}
-@media (min-width:960px){.mobile-menu{display:none !important}}
+.mobile-menu{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:2px solid var(--ink);box-shadow:0 20px 30px -24px rgba(10,10,10,.4);padding:10px 0 calc(14px + env(safe-area-inset-bottom))}
+.mobile-menu nav{display:flex;flex-direction:column;gap:0}
+.mobile-menu nav a{display:flex;align-items:center;min-height:52px;padding:0 6px;border-bottom:1px solid var(--line-soft);text-decoration:none;font-size:16.5px;font-weight:800;color:var(--ink-2)}
+.mobile-menu nav a:active{background:var(--soft)}
+.mobile-menu nav a:not(.btn)[aria-current="page"]{color:var(--red)}
+.mobile-menu nav a.btn{justify-content:center;margin-top:12px;border-bottom:0;min-height:52px;padding:0 16px;font-size:16px}
+@media (min-width:980px){.mobile-menu{display:none !important}}
 
 /* ── 화면(페이지) 전환 ────────────────────────── */
 .page{display:block}
 .page:focus{outline:none}
-.page.is-entering{animation:pageIn .34s cubic-bezier(.2,.7,.2,1) both}
-@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.page.is-entering{animation:pageIn .28s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-/* ── 히어로 (홈) ───────────────────────────────── */
-.hero{position:relative;overflow:clip;padding:clamp(40px,6vw,92px) 0 clamp(56px,8vw,108px)}
-.hero-bg{position:absolute;inset:0;pointer-events:none;background:
-  linear-gradient(180deg,#f7f9ff 0%,rgba(255,255,255,0) 46%),
-  radial-gradient(52% 46% at 84% 12%, rgba(45,91,255,.13), transparent 70%),
-  radial-gradient(42% 46% at 6% 88%, rgba(86,139,255,.10), transparent 70%);
-}
-.hero-bg::before{content:"";position:absolute;inset:0;
-  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:64px 64px;
-  -webkit-mask-image:radial-gradient(70% 65% at 60% 30%, #000 10%, transparent 78%);
-  mask-image:radial-gradient(70% 65% at 60% 30%, #000 10%, transparent 78%);
-  opacity:.5;
-}
-.hero-grid{position:relative;display:grid;gap:clamp(34px,5vw,64px);align-items:center;grid-template-columns:minmax(0,1fr)}
-@media (min-width:1000px){.hero-grid{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)}}
-.hero-copy{min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center}
-@media (min-width:1000px){.hero-copy{text-align:left;align-items:flex-start}}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 12px;border:1px solid var(--line);background:var(--panel);border-radius:999px;font-size:13.5px;font-weight:700;color:var(--ink-2);line-height:1.4;box-shadow:var(--shadow-sm)}
-.pulse-dot{position:relative;width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
-.pulse-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--accent);opacity:.35;animation:pulse 2.4s ease-out infinite}
-@keyframes pulse{0%{transform:scale(.45);opacity:.55}70%{transform:scale(1.25);opacity:0}100%{opacity:0}}
-.hero h1{margin:22px 0 0;font-size:clamp(42px,11.4vw,72px);font-weight:800;line-height:1.08;letter-spacing:-.045em;color:var(--ink);text-wrap:balance}
-.grad-text{display:inline-block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-bottom:.06em}
-.hero-sub{margin:20px 0 0;max-width:27em;font-size:clamp(16.5px,4.4vw,19.5px);line-height:1.6;font-weight:500;color:var(--ink-2)}
-.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px;width:100%}
-.hero-cta .btn{flex:1 1 100%}
+/* ── 홈: 히어로 (좌우 2단) ───────────────────── */
+.hero{padding:clamp(36px,5vw,76px) 0 clamp(30px,4vw,52px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(30px,4vw,48px);align-items:center}
+@media (min-width:1000px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(32px,4vw,60px);align-items:center}}
+.hero-copy{min-width:0}
+.hero h1{font-size:clamp(50px,13vw,84px);font-weight:900;line-height:1.02;letter-spacing:-.06em;color:var(--ink);text-wrap:balance}
+@media (min-width:1000px){.hero h1{font-size:clamp(58px,6.8vw,92px)}}
+.hero-sub{margin:clamp(20px,2.8vw,30px) 0 0;max-width:30em;font-size:clamp(16.5px,1.9vw,19.5px);line-height:1.62;font-weight:500;color:var(--ink-2);letter-spacing:-.02em}
+.hero-sub strong{display:block;margin-top:4px;font-weight:800;color:var(--ink);letter-spacing:-.025em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(24px,3vw,34px)}
+.hero-cta .btn{flex:1 1 100%;font-size:clamp(15.5px,1.7vw,17px);min-height:54px;padding:13px 22px}
 @media (min-width:560px){.hero-cta .btn{flex:0 1 auto}}
-@media (min-width:1000px){.hero-cta{justify-content:flex-start}}
-.hero-points{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px}
-@media (min-width:1000px){.hero-points{justify-content:flex-start}}
-.hero-points li{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap}
-.hero-points svg{width:17px;height:17px;color:var(--accent);flex:none}
+.hero-points{list-style:none;margin:clamp(28px,3.6vw,42px) 0 0;padding:20px 0 0;border-top:3px solid var(--ink);display:flex;flex-wrap:wrap;gap:9px 28px}
+.hero-points li{display:inline-flex;align-items:center;gap:8px;font-size:clamp(13.5px,1.4vw,15.5px);font-weight:800;letter-spacing:-.015em;color:var(--ink);line-height:1.45}
+.hero-points li::before{content:"";width:8px;height:8px;background:var(--red);flex:none}
+.hero-mock{min-width:0;width:100%}
 
-/* 히어로 채팅 목업 */
-.hero-mock{position:relative;min-width:0;width:100%;max-width:600px;margin-inline:auto;isolation:isolate}
-.hero-mock::before{content:"";position:absolute;inset:-26px -14px -30px;z-index:-1;border-radius:48px;background:var(--grad);opacity:.15;filter:blur(46px)}
-.chat-shell{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:10px;box-shadow:var(--shadow-lg)}
-.chat-tabs{display:flex;gap:4px;padding:4px;background:var(--panel-2);border-radius:15px;min-width:0}
-.chat-tab{flex:1 1 0;min-width:0;min-height:44px;padding:8px 4px;border:0;border-radius:11px;background:transparent;color:var(--muted);font:inherit;font-size:14px;font-weight:700;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;transition:background-color .18s,color .18s,box-shadow .18s}
+/* ── 홈: 채팅 목업 ───────────────────────────── */
+.mock-block{margin-top:clamp(34px,4.6vw,54px)}
+.chat-shell{position:relative;background:#fff;border:2px solid var(--ink);border-radius:16px;overflow:hidden;width:100%;box-shadow:10px 10px 0 var(--soft-2)}
+.chat-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 20px;border-bottom:2px solid var(--ink)}
+.chat-brand{display:inline-flex;align-items:center;gap:9px;font-size:18px;font-weight:900;letter-spacing:.01em;color:var(--ink)}
+.chat-led{width:10px;height:10px;border-radius:50%;background:var(--red);flex:none}
+.chat-scope{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+.chat-tabs{display:flex;gap:0;background:var(--soft);border-bottom:1.5px solid var(--ink);padding:6px 8px;gap:6px;flex-wrap:wrap}
+.chat-tab{flex:1 1 auto;min-width:0;min-height:40px;padding:8px 12px;border:1.5px solid transparent;border-radius:3px;background:transparent;color:var(--muted);font:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;transition:background-color .15s,color .15s,border-color .15s}
 .chat-tab:hover{color:var(--ink)}
-.chat-tab[aria-selected="true"]{background:var(--tab-on);color:var(--ink);box-shadow:var(--shadow-sm)}
+.chat-tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .chat-tab:active{transform:scale(.98)}
-.chat-window{margin-top:10px;border:1px solid var(--line);border-radius:17px;overflow:hidden;background:var(--bg-soft)}
-.chat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;background:var(--panel);border-bottom:1px solid var(--line)}
-.chat-id{display:flex;align-items:center;gap:9px;min-width:0}
-.chat-avatar,.ai-avatar{display:grid;place-items:center;flex:none;background-image:var(--grad);color:var(--on-grad)}
-.chat-avatar{width:32px;height:32px;border-radius:10px}
-.chat-avatar svg,.ai-avatar svg{width:19px;height:19px}
-.ai-avatar{width:28px;height:28px;border-radius:9px}
-.ai-avatar svg{width:16px;height:16px}
-.chat-name{display:flex;flex-direction:column;line-height:1.25;min-width:0}
-.chat-name strong{font-size:14px;font-weight:800;letter-spacing:-.01em}
-.chat-name small{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap}
-.status-dot{width:6px;height:6px;border-radius:50%;background:var(--ok);flex:none;box-shadow:0 0 0 2px var(--ok-soft)}
-.chat-lock{display:inline-flex;align-items:center;gap:5px;flex:none;padding:4px 8px;border-radius:8px;background:var(--panel-2);font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
-.chat-lock svg{width:12px;height:12px}
-.chat-body{display:flex;flex-direction:column;gap:14px;padding:18px 14px 16px;background:
-  radial-gradient(120% 85% at 100% 0%, var(--accent-soft), transparent 58%), var(--bg-soft);
-  min-height:288px;
-}
-.msg{display:flex;gap:9px;align-items:flex-start;min-width:0}
-.msg.user{justify-content:flex-end}
-.msg.user .bubble{max-width:88%;padding:11px 14px;border-radius:16px 16px 4px 16px;background-image:var(--grad);color:var(--on-grad);font-size:14px;font-weight:600;line-height:1.55;box-shadow:0 10px 22px -14px rgba(45,91,255,.7)}
-.msg.user .bubble .who{display:block;font-size:11px;font-weight:700;opacity:.78;margin-bottom:1px}
-.ai-bubble{min-width:0;max-width:calc(100% - 38px);padding:12px 14px;border:1px solid var(--line);border-radius:4px 16px 16px 16px;background:var(--panel);box-shadow:var(--shadow-sm)}
-.ai-bubble p{font-size:14px;line-height:1.68;color:var(--ink-2)}
-.ai-bubble p strong{color:var(--ink);font-weight:800}
-.docs{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;padding-top:10px;border-top:1px solid var(--line)}
-.docs-label{flex-basis:100%;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.01em}
-.doc-chip{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:5px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);font-size:12px;font-weight:600;color:var(--ink-2);line-height:1.35;overflow-wrap:anywhere}
-.doc-chip svg{width:13px;height:13px;flex:none;color:var(--accent)}
-.doc-chip.secure{background:var(--ok-soft);border-color:transparent;color:var(--ok);font-weight:700}
-.doc-chip.secure svg{color:var(--ok)}
-.chat-foot{display:flex;align-items:center;gap:8px;padding:10px 11px;background:var(--panel);border-top:1px solid var(--line)}
-.chat-field{flex:1;min-width:0;padding:9px 12px;border-radius:11px;background:var(--panel-2);color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chat-send{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:10px;background-image:var(--grad);color:var(--on-grad)}
-.chat-send svg{width:17px;height:17px}
+.chat-body{display:flex;flex-direction:column;gap:15px;padding:clamp(16px,2.4vw,24px);background:#fff}
+.msg{display:flex;flex-direction:column;gap:6px;min-width:0}
+.msg .who{font-size:13px;font-weight:700;color:var(--muted);line-height:1.4}
+.msg.user{align-self:flex-end;align-items:flex-end;max-width:min(82%,620px)}
+.msg.user .bubble{padding:11px 16px;border-radius:12px 12px 3px 12px;background:#f0f0f0;color:var(--ink);font-size:clamp(14px,1.5vw,15.5px);font-weight:600;line-height:1.55}
+.msg.ai{align-self:flex-start;width:100%;max-width:820px}
+.ai-bubble{width:100%;padding:clamp(14px,2vw,18px);border-radius:12px 12px 12px 3px;background:var(--ink);color:#fff}
+.ai-bubble p{font-size:clamp(14px,1.5vw,15.5px);line-height:1.62;color:#fff;letter-spacing:-.01em}
+.ai-bubble p strong{font-weight:800}
+.ai-note{margin-top:11px;font-size:12.8px !important;line-height:1.6 !important;color:var(--on-dark-muted) !important}
+.quote-table{margin-top:13px;background:#fff;color:var(--ink);border-radius:8px;padding:4px 14px;font-size:13.5px}
+.qt-row{display:grid;grid-template-columns:minmax(0,1fr) auto 80px;gap:10px;align-items:center;padding:9px 2px;border-top:1px solid var(--line-soft);line-height:1.4}
+.qt-row:first-child{border-top:0}
+.qt-head{color:var(--muted);font-size:12.5px;font-weight:800}
+.qt-row span:nth-child(2){text-align:right}
+.qt-row span:nth-child(3){text-align:right;font-weight:800}
+.qt-warn{color:var(--red);font-weight:800}
+.src-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.src-chip{display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;background:var(--red);color:#fff;font-size:12.3px;font-weight:800;letter-spacing:-.01em;line-height:1.4;overflow-wrap:anywhere}
+.chat-foot{display:flex;align-items:center;gap:8px;padding:12px 20px;border-top:1.5px solid var(--line);background:#fff;color:var(--muted);font-size:12.8px;font-weight:600;line-height:1.5}
+.chat-foot svg{width:16px;height:16px;flex:none;color:var(--ink)}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.chat-body:not([hidden]) .msg{animation:rise .32s cubic-bezier(.2,.7,.2,1) both}
-.chat-body:not([hidden]) .msg.ai{animation-delay:.09s}
-.mock-float{display:none}
-@media (min-width:1000px) and (hover:hover){
-  .mock-float{position:absolute;left:-22px;bottom:36px;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);box-shadow:var(--shadow-md);font-size:12.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
-  .mock-float b{color:var(--ink);font-weight:800}
-}
+.chat-body:not([hidden]) .msg{animation:rise .26s cubic-bezier(.2,.7,.2,1) both}
+.chat-body:not([hidden]) .msg.ai{animation-delay:.08s}
+.mock-caption{margin-top:14px;font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.6}
 
-/* ── 공통 섹션 헤더 ───────────────────────────── */
-.sec-head{max-width:660px;margin:0 auto clamp(34px,5vw,56px);text-align:center}
-.sec-head h2{font-size:clamp(28px,4.4vw,44px);font-weight:800;line-height:1.18;letter-spacing:-.038em;color:var(--ink);text-wrap:balance}
-.sec-head p{margin:14px auto 0;max-width:34em;font-size:clamp(15.5px,2vw,18px);line-height:1.62;color:var(--ink-2)}
+/* ── 홈: 서버 섀시 일러스트 ──────────────────── */
+.rig-block{padding:clamp(8px,2vw,20px) 0 clamp(30px,5vw,56px)}
+.rig{max-width:960px}
+.rig svg{width:100%;height:auto}
+.rig-caption{margin-top:10px;font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.6;text-align:right}
 
-/* ── 홈: 핵심 가치 3가지 ──────────────────────── */
-.values{background:linear-gradient(180deg,#ffffff 0%,var(--bg-soft) 100%);padding:clamp(64px,8vw,112px) 0}
-.value-grid{display:grid;gap:30px;grid-template-columns:minmax(0,1fr)}
-@media (min-width:920px){.value-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}}
-.value{min-width:0;padding:6px 0}
-@media (min-width:920px){
-  .value{padding:8px 36px;border-left:1px solid var(--line)}
-  .value:first-child{border-left:0;padding-left:0}
-  .value:last-child{padding-right:0}
-}
-.value-ico{width:46px;height:46px;color:var(--accent);margin-bottom:18px}
-.value h3{font-size:21px;font-weight:800;line-height:1.35;letter-spacing:-.025em;color:var(--ink)}
-.value p{margin-top:10px;font-size:15.5px;line-height:1.75;color:var(--ink-2)}
-.value-line{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:flex-start;gap:8px;font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.5}
-.value-line::before{content:"";flex:none;width:6px;height:6px;margin-top:7px;border-radius:50%;background:var(--accent)}
+/* ── 홈: 반전 블랙 섹션 ──────────────────────── */
+.contrast{background:var(--ink);color:#fff;padding:clamp(52px,7vw,96px) 0;margin-top:clamp(20px,4vw,44px)}
+.contrast-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(26px,3.6vw,44px)}
+@media (min-width:960px){.contrast-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(36px,5vw,72px);align-items:start}}
+.contrast-left{min-width:0}
+.contrast-right{min-width:0}
+.contrast h2{max-width:14em;font-size:clamp(30px,4.4vw,54px);font-weight:900;line-height:1.1;letter-spacing:-.05em;color:#fff;text-wrap:balance}
+.contrast-rule{height:3px;background:var(--red);margin:0 0 4px}
+.contrast-list{display:grid}
+.contrast-item{padding:clamp(18px,2.2vw,24px) 0;border-bottom:1px solid var(--on-dark-line)}
+.contrast-item h3{font-size:clamp(18px,2vw,22px);font-weight:800;letter-spacing:-.025em;line-height:1.35;color:#fff}
+.contrast-item p{margin-top:7px;font-size:clamp(14.5px,1.6vw,16.5px);line-height:1.65;color:var(--on-dark-muted);letter-spacing:-.01em}
+.contrast-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(26px,3.4vw,40px)}
+.contrast-cta .btn{flex:1 1 100%}
+@media (min-width:560px){.contrast-cta .btn{flex:0 1 auto}}
 
-/* ── 홈: 다음 페이지 이동 ─────────────────────── */
-.next-sec{padding:clamp(64px,8vw,112px) 0;background:#fff}
-.next-grid{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
-@media (min-width:960px){.next-grid{grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr);gap:56px;align-items:start}}
-.next-intro{max-width:420px;margin-inline:auto;text-align:center}
-@media (min-width:960px){.next-intro{margin:0;text-align:left;position:sticky;top:96px}}
-.next-intro h2{font-size:clamp(28px,4.4vw,42px);font-weight:800;line-height:1.18;letter-spacing:-.038em;color:var(--ink);text-wrap:balance}
-.next-intro p{margin-top:14px;font-size:clamp(15.5px,2vw,17.5px);line-height:1.62;color:var(--ink-2)}
-.next-list{display:grid;gap:10px}
-.next-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:20px 22px;border:1px solid var(--line);border-radius:18px;background:var(--panel);text-decoration:none;color:inherit;box-shadow:var(--shadow-sm);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
-@media (hover:hover){.next-row:hover{transform:translateY(-2px);border-color:var(--accent-line);box-shadow:var(--shadow-md)}}
-.next-row .k{display:block;font-size:12.5px;font-weight:800;color:var(--accent);letter-spacing:.02em;line-height:1.5}
-.next-row strong{display:block;font-size:17.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4;color:var(--ink)}
-.next-row small{display:block;margin-top:3px;font-size:14px;line-height:1.6;color:var(--ink-2)}
-.next-arrow{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);flex:none;transition:background-color .18s,color .18s,transform .18s}
-.next-arrow svg{width:19px;height:19px}
-@media (hover:hover){.next-row:hover .next-arrow{background:var(--accent);color:#fff;transform:translateX(2px)}}
-.next-grid .cta-band{grid-column:1/-1}
-.cta-band{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 24px;padding:26px 28px;border:1px solid var(--accent-line);border-radius:22px;background:linear-gradient(120deg,#eef3ff 0%,#f5f8ff 60%,#ffffff 100%)}
-.cta-band strong{display:block;font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.4}
-.cta-band p{margin-top:4px;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
-.cta-band-actions{display:flex;flex-wrap:wrap;gap:10px}
-@media (max-width:559px){
-  .cta-band{padding:22px 18px}
-  .cta-band-actions{width:100%}
-  .cta-band-actions .btn{flex:1 1 100%}
-}
+/* ── 홈: 페이지 안내 인덱스 ──────────────────── */
+.index-sec{padding:clamp(56px,7.5vw,104px) 0}
+.index-sec .eyebrow{margin-bottom:10px}
+.index-sec h2{font-size:clamp(28px,3.8vw,46px);font-weight:900;letter-spacing:-.045em;line-height:1.15;color:var(--ink)}
+.index-list{margin-top:clamp(24px,3.4vw,40px);border-top:3px solid var(--ink)}
+.index-row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px 18px;align-items:center;padding:22px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;transition:background-color .15s}
+@media (hover:hover){.index-row:hover{background:var(--soft)}}
+.index-num{font-size:clamp(26px,3.4vw,40px);font-weight:900;line-height:1;letter-spacing:-.05em;color:var(--red)}
+.index-row strong{display:block;font-size:clamp(17px,2vw,21px);font-weight:800;letter-spacing:-.02em;line-height:1.35;color:var(--ink)}
+.index-row p{margin-top:3px;font-size:14.5px;line-height:1.55;color:var(--muted)}
+.index-arrow{font-size:22px;font-weight:800;color:var(--ink);line-height:1;padding-right:4px}
 
-/* ── 안쪽 페이지 공통 머리/블록 ───────────────── */
-.page-head{padding:clamp(44px,6vw,80px) 0 clamp(34px,4.5vw,52px);text-align:center}
-.page-head-in{max-width:760px;margin-inline:auto}
-.page-eyebrow{display:inline-flex;align-items:center;gap:6px;margin-bottom:14px;padding:5px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:800;letter-spacing:.02em;line-height:1.5}
-.page-head h2{font-size:clamp(30px,4.8vw,48px);font-weight:800;line-height:1.16;letter-spacing:-.04em;color:var(--ink);text-wrap:balance}
-.page-head p{margin:14px auto 0;max-width:36em;font-size:clamp(15.5px,2vw,18px);line-height:1.62;color:var(--ink-2)}
-.page-block{padding:clamp(16px,2.5vw,28px) 0 clamp(56px,7vw,96px)}
-.page-block-soft{background:var(--bg-soft);padding:clamp(52px,7vw,92px) 0}
-.page-block-soft .next-links{margin-top:clamp(36px,5vw,56px)}
-.plans-banner + .page-block{padding-top:clamp(40px,5vw,64px)}
-.page-block-soft.faq-block{padding-top:clamp(24px,4vw,44px)}
-.next-links{margin-top:clamp(40px,6vw,64px);padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-.next-links .nl-label{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+/* ── 안쪽 페이지 머리 ────────────────────────── */
+.page-head{padding:clamp(34px,5vw,64px) 0 clamp(26px,3.4vw,40px)}
+.page-head .wrap{border-top:3px solid var(--ink);padding-top:20px}
+.page-head .wrap.head-split{display:grid;grid-template-columns:minmax(0,1fr);gap:12px 48px;align-items:end}
+@media (min-width:900px){.page-head .wrap.head-split{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:18px 56px}}
+.page-head .head-copy{min-width:0}
+.page-head .wrap.head-split p{margin-top:0;padding-bottom:6px}
+.page-head h2{max-width:18em;font-size:clamp(34px,5.4vw,64px);font-weight:900;line-height:1.08;letter-spacing:-.05em;color:var(--ink);text-wrap:balance}
+.page-head p{margin-top:18px;max-width:40em;font-size:clamp(16px,1.9vw,19px);line-height:1.62;color:var(--ink-2);letter-spacing:-.015em}
+.page-block{padding:clamp(10px,2vw,20px) 0 clamp(56px,7vw,96px)}
+.next-links{margin-top:clamp(40px,6vw,64px);padding-top:24px;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.next-links .nl-label{font-size:13px;font-weight:800;color:var(--red);letter-spacing:.02em}
 .next-links .nl-set{display:flex;flex-wrap:wrap;gap:10px}
 @media (max-width:559px){
   .next-links{flex-direction:column;align-items:stretch}
   .next-links .nl-set{flex-direction:column}
   .next-links .nl-set .btn{width:100%}
 }
+.tiny-note{margin-top:14px;font-size:13px;font-weight:600;color:var(--muted);line-height:1.6}
 
-/* ── 비교 페이지: 좌우 대비 테이블 ────────────── */
-.cmp-table{border:1px solid var(--line);border-radius:26px;background:var(--panel);box-shadow:var(--shadow-md);overflow:hidden}
+/* ── 비교·특징: 사용 예시 ────────────────────── */
+.use-list{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(26px,3.2vw,32px)}
+@media (min-width:900px){.use-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}}
+.use-item{min-width:0}
+.ask-box{padding:18px 20px;background:var(--soft);border-radius:8px}
+.ask-label{display:block;font-size:13px;font-weight:800;color:var(--red);line-height:1.4;margin-bottom:5px}
+.ask-q{font-size:clamp(15px,1.5vw,16.5px);font-weight:800;letter-spacing:-.02em;line-height:1.5;color:var(--ink)}
+.use-item h3{margin-top:15px;font-size:clamp(21px,2.2vw,25px);font-weight:900;letter-spacing:-.035em;line-height:1.25;color:var(--ink)}
+.use-item > p{margin-top:7px;font-size:clamp(15px,1.5vw,16px);line-height:1.68;color:var(--ink-2);letter-spacing:-.01em}
+.principle-box{margin-top:clamp(28px,3.6vw,44px);padding:clamp(20px,2.8vw,28px);border:2.5px solid var(--ink);border-radius:10px;background:#fff}
+.principle-box p{font-size:clamp(16px,1.9vw,19px);font-weight:700;line-height:1.65;letter-spacing:-.02em;color:var(--ink)}
+.principle-box strong{font-weight:900;color:var(--red)}
+.principle-box .p-strong{display:block;font-weight:800;color:var(--ink)}
+
+/* ── 비교·특징: 보안 구조 (연회색 블록) ──────── */
+.security-block{background:var(--soft);padding:clamp(34px,4.5vw,56px) 0 clamp(56px,7vw,92px)}
+.security-block h2{font-size:clamp(28px,4.2vw,50px);font-weight:900;line-height:1.12;letter-spacing:-.045em;color:var(--ink);text-wrap:balance}
+.security-block .lead{margin-top:14px;max-width:42em;font-size:clamp(16px,1.9vw,18.5px);line-height:1.65;color:var(--ink-2);letter-spacing:-.015em}
+.arch{margin-top:clamp(26px,3.4vw,40px);background:#fff;border:2px solid var(--ink);border-radius:12px;padding:clamp(14px,2.4vw,28px)}
+.arch-zone{position:relative;border:1.5px dashed var(--ink);border-radius:6px;padding:56px clamp(12px,2.4vw,24px) clamp(18px,2.4vw,26px)}
+.arch-zone-label{position:absolute;top:-13px;left:18px;background:#fff;padding:0 10px;font-size:14px;font-weight:900;letter-spacing:-.01em;line-height:1.5;color:var(--ink)}
+.arch-blockout{position:absolute;top:-13px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:7px;background:#fff;padding:0 12px;color:var(--red);font-size:14.5px;font-weight:800;line-height:1.5;letter-spacing:-.01em;white-space:nowrap;z-index:2}
+.arch-x{width:20px;height:20px;border-radius:50%;border:2px solid var(--red);display:inline-grid;place-items:center;flex:none}
+.arch-x svg{width:11px;height:11px}
+.arch-cut{position:absolute;top:12px;left:50%;height:44px;border-left:2px dashed var(--red);z-index:1}
+.arch-flow{display:grid;grid-template-columns:minmax(0,1fr) 74px minmax(0,1.3fr) 74px minmax(0,1fr);gap:8px;align-items:start}
+.arch-node{min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.arch-ico{width:100%;max-width:150px;height:84px;flex:none}
+.arch-node strong{font-size:15px;font-weight:800;letter-spacing:-.015em;line-height:1.35;color:var(--ink)}
+.arch-node small{font-size:12.5px;font-weight:600;line-height:1.5;color:var(--muted)}
+.arch-arrow{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:30px;color:var(--ink)}
+.arch-arrow-label{font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3;color:var(--ink);white-space:nowrap}
+.arch-arrow svg{width:52px;height:16px}
+.arch-arrow svg path{stroke:currentColor}
+.arch-caption{margin-top:16px;font-size:13px;font-weight:600;color:var(--muted);line-height:1.6;text-align:center}
+.principles{display:grid;gap:0;margin-top:clamp(34px,4.6vw,54px)}
+.principle{padding:22px 0;border-top:1px solid #cfcfcf}
+.principle:last-child{border-bottom:1px solid #cfcfcf}
+.principle h3{font-size:clamp(19px,2.2vw,23px);font-weight:900;letter-spacing:-.03em;line-height:1.3;color:var(--ink)}
+.principle p{margin-top:7px;max-width:52em;font-size:clamp(15px,1.7vw,16.5px);line-height:1.68;color:var(--ink-2);letter-spacing:-.01em}
+@media (min-width:900px){
+  .principles{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px}
+  .principle{border-top:2px solid var(--ink);border-bottom:0 !important;padding:20px 0 4px}
+}
+
+/* ── 비교·특징: 비교표 ───────────────────────── */
+.cmp-sec{padding-top:clamp(48px,6.5vw,84px)}
+.cmp-sec h2{font-size:clamp(28px,4.2vw,50px);font-weight:900;line-height:1.12;letter-spacing:-.045em;color:var(--ink);text-wrap:balance}
+.cmp-sec .lead{margin-top:14px;max-width:40em;font-size:clamp(16px,1.9vw,18.5px);line-height:1.65;color:var(--ink-2)}
+.cmp-table{margin-top:clamp(24px,3.4vw,40px);border:2px solid var(--ink);border-radius:10px;background:#fff;overflow:hidden}
 .cmp-thead,.cmp-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.cmp-th{display:flex;align-items:center;gap:10px;padding:18px 22px;font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
-.cmp-th svg{width:26px;height:26px;flex:none}
-.cmp-th-old{background:var(--bg-soft);color:var(--muted);border-bottom:1px solid var(--line)}
-.cmp-th-new{background-image:var(--grad);color:var(--on-grad);border-left:1px solid rgba(255,255,255,.2);border-bottom:1px solid transparent}
-.cmp-th-new .th-logo{width:28px;height:28px;border-radius:9px;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none}
-.cmp-th-new .th-logo svg{width:17px;height:17px}
-.cmp-th-new .pill{background:rgba(255,255,255,.22);color:#fff}
+.cmp-th{display:flex;align-items:center;gap:9px;padding:17px 24px;font-size:clamp(16px,1.9vw,19px);font-weight:900;letter-spacing:-.03em;line-height:1.3}
+.cmp-th-old{background:var(--soft);color:var(--muted);border-bottom:2px solid var(--ink)}
+.cmp-th-new{background:var(--ink);color:#fff;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink)}
 .pill{display:inline-flex;align-items:center;flex:none;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;line-height:1.5;white-space:nowrap}
-.pill-rec{background-image:var(--grad);color:var(--on-grad)}
-.pill-plain{background:var(--panel-2);color:var(--muted)}
-.cmp-cell{min-width:0;padding:20px 22px}
+.pill-rec{background:var(--red);color:#fff}
+.pill-plain{background:#e2e2e2;color:var(--muted)}
+.cmp-cell{min-width:0;padding:20px 24px}
 .cmp-row + .cmp-row .cmp-cell{border-top:1px solid var(--line)}
-.cmp-cell-old{background:#fafbfe;color:var(--muted)}
-.cmp-cell-new{background:linear-gradient(180deg,rgba(45,91,255,.065),rgba(45,91,255,.025));border-left:1px solid var(--accent-line);box-shadow:inset 3px 0 0 var(--accent)}
-.cmp-cell strong{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:800;letter-spacing:-.01em;line-height:1.4;color:var(--ink)}
+.cmp-cell-old{background:#fafafa;color:var(--muted)}
+.cmp-cell-new{background:#fff;border-left:2px solid var(--ink);box-shadow:inset 4px 0 0 var(--red)}
+.cmp-cell strong{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:800;letter-spacing:-.015em;line-height:1.4;color:var(--ink)}
 .cmp-cell-old strong{color:var(--ink-2)}
 .cmp-cell p{margin:5px 0 0;font-size:14.5px;line-height:1.62;color:var(--ink-2)}
 .cmp-cell-old p{color:var(--muted)}
-.cmp-mark{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;flex:none}
+.cmp-mark{width:19px;height:19px;border-radius:50%;display:grid;place-items:center;flex:none}
 .cmp-mark svg{width:11px;height:11px}
-.cmp-cell-old .cmp-mark{background:var(--panel-2);color:var(--muted)}
-.cmp-cell-new .cmp-mark{background:var(--accent);color:#fff}
+.cmp-cell-old .cmp-mark{background:#e4e4e4;color:#777}
+.cmp-cell-new .cmp-mark{background:var(--red);color:#fff}
 .cmp-tag{display:none;margin-bottom:7px;font-size:11.5px;font-weight:800;letter-spacing:.02em;color:var(--muted)}
-.cmp-cell-new .cmp-tag{color:var(--accent)}
+.cmp-cell-new .cmp-tag{color:var(--red)}
 @media (max-width:699px){
   .cmp-thead{display:none}
   .cmp-row{grid-template-columns:minmax(0,1fr)}
-  .cmp-row + .cmp-row{border-top:1px solid var(--line)}
+  .cmp-row + .cmp-row{border-top:2px solid var(--ink)}
   .cmp-row + .cmp-row .cmp-cell{border-top:0}
   .cmp-tag{display:block}
-  .cmp-cell-new{border-left:0;border-top:1px solid var(--line);box-shadow:inset 0 3px 0 var(--accent)}
+  .cmp-cell-new{border-left:0;border-top:1px solid var(--line);box-shadow:inset 0 3px 0 var(--red)}
 }
 
-/* ── 비교 페이지: 보안 구조 다이어그램 ────────── */
-.arch{margin-top:26px;padding:clamp(20px,3.5vw,34px);border:1px solid var(--line);border-radius:26px;background:var(--panel);box-shadow:var(--shadow-sm)}
-.arch-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:22px}
-.arch-head h3{font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.4}
-.arch-head span{font-size:13px;font-weight:700;color:var(--muted)}
-.arch-zone{position:relative;padding:clamp(40px,5vw,52px) clamp(14px,2.5vw,26px) clamp(18px,2.5vw,24px);border:1.5px dashed var(--accent-line);border-radius:20px;background:linear-gradient(180deg,rgba(45,91,255,.055),rgba(45,91,255,.015))}
-.arch-zone-label{position:absolute;top:-14px;left:18px;display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--accent-line);font-size:12.5px;font-weight:800;color:var(--accent);box-shadow:var(--shadow-sm);line-height:1.5}
-.arch-zone-label svg{width:14px;height:14px}
-.arch-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:8px}
-.arch-node{min-width:0;display:flex;flex-direction:column;gap:8px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow-sm)}
-.arch-node.is-ai{border:1.5px solid var(--accent);background:linear-gradient(180deg,#ffffff,#f2f6ff);box-shadow:var(--shadow-md)}
-.arch-node-ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--panel-2);color:var(--ink-2);flex:none}
-.arch-node-ico svg{width:19px;height:19px}
-.arch-node.is-ai .arch-node-ico{background-image:var(--grad);color:#fff}
-.arch-node strong{font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35;color:var(--ink)}
-.arch-node small{font-size:12.5px;line-height:1.55;color:var(--muted);font-weight:600}
-.arch-arrow{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--accent);min-width:46px}
-.arch-arrow svg{width:24px;height:24px}
-.arch-arrow small{font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap}
-.arch-extra{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.arch-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--ink-2);line-height:1.45}
-.arch-chip svg{width:14px;height:14px;color:var(--accent);flex:none}
-.arch-chip.is-lock{background:#fff8f6;border-color:rgba(192,38,28,.22);color:#8f2a22}
-.arch-chip.is-lock svg{color:#c0261c}
-.arch-out{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 12px}
-.arch-block{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:var(--ok-soft);color:var(--ok);font-size:13.5px;font-weight:800;line-height:1.4}
-.arch-block svg{width:15px;height:15px}
-.arch-cloud{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px dashed var(--line-strong);color:var(--muted);font-size:13px;font-weight:700;background:var(--bg-soft)}
-.arch-cloud svg{width:16px;height:16px}
-.arch-note{margin-top:14px;text-align:center;font-size:13px;color:var(--muted);line-height:1.6}
-@media (max-width:760px){
-  .arch-flow{grid-template-columns:minmax(0,1fr);gap:6px}
-  .arch-arrow{flex-direction:row;min-width:0;padding:2px 0;gap:6px}
-  .arch-arrow svg{transform:rotate(90deg)}
-}
-.tag-row{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px}
-.tag-row li{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:13.5px;font-weight:800;line-height:1.4}
-.tag-row svg{width:14px;height:14px;flex:none}
+/* ── 설치·요금: 블랙 배너 ────────────────────── */
+.plans-banner{background:var(--ink);color:#fff;padding:clamp(42px,6vw,78px) 0}
+.plans-banner .wrap.head-split{display:grid;grid-template-columns:minmax(0,1fr);gap:12px 48px;align-items:end}
+@media (min-width:900px){.plans-banner .wrap.head-split{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:18px 56px}}
+.plans-banner .head-copy{min-width:0}
+.plans-banner h2{max-width:16em;font-size:clamp(32px,4.8vw,58px);font-weight:900;line-height:1.08;letter-spacing:-.05em;color:#fff;text-wrap:balance}
+.plans-banner p{margin-top:0;padding-bottom:6px;max-width:40em;font-size:clamp(16px,1.8vw,18.5px);line-height:1.62;color:var(--on-dark-muted);letter-spacing:-.015em}
 
-/* ── 설치·요금 페이지: 딥네이비 배너 ──────────── */
-.plans-banner{position:relative;overflow:clip;background:linear-gradient(135deg,var(--navy-1) 0%,var(--navy-2) 55%,var(--navy-3) 100%);color:#fff;padding:clamp(52px,7vw,86px) 0 clamp(56px,7.5vw,92px)}
-.plans-banner::before{content:"";position:absolute;inset:0;background:
-  radial-gradient(46% 70% at 88% 0%, rgba(86,139,255,.34), transparent 70%),
-  radial-gradient(40% 60% at 4% 100%, rgba(45,91,255,.28), transparent 70%);pointer-events:none}
-.plans-banner::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(70% 80% at 50% 20%, #000 5%, transparent 78%);mask-image:radial-gradient(70% 80% at 50% 20%, #000 5%, transparent 78%);pointer-events:none}
-.plans-banner .wrap{position:relative;z-index:1;max-width:760px;text-align:center}
-.plans-banner .page-eyebrow{background:rgba(255,255,255,.14);color:#cfe0ff}
-.plans-banner h2{font-size:clamp(30px,4.8vw,48px);font-weight:800;line-height:1.16;letter-spacing:-.04em;color:#fff;text-wrap:balance}
-.plans-banner p{margin:14px auto 0;max-width:34em;font-size:clamp(15.5px,2vw,18px);line-height:1.62;color:#c7d4f5}
+/* ── 설치·요금: 분할 카드 ────────────────────── */
+.setup-sec{padding:clamp(44px,6vw,80px) 0 0}
+.split-card{display:grid;grid-template-columns:minmax(0,1fr);border:2.5px solid var(--ink);border-radius:14px;background:#fff;overflow:hidden}
+@media (min-width:900px){.split-card{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.split-col{min-width:0;padding:clamp(24px,3.2vw,38px)}
+.split-col + .split-col{border-top:2.5px solid var(--ink)}
+@media (min-width:900px){.split-col + .split-col{border-top:0;border-left:2.5px solid var(--ink)}}
+.tag-dark{display:inline-flex;align-items:center;padding:5px 12px;border-radius:3px;background:var(--ink);color:#fff;font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.5}
+.split-col h3{margin-top:18px;font-size:clamp(22px,2.6vw,29px);font-weight:900;letter-spacing:-.04em;line-height:1.22;color:var(--ink);text-wrap:balance}
+.split-col > p{margin-top:12px;font-size:clamp(15px,1.7vw,16.5px);line-height:1.7;color:var(--ink-2);letter-spacing:-.01em}
+.dash-list{list-style:none;margin:20px 0 0;padding:0}
+.dash-list li{position:relative;padding:13px 0 13px 26px;border-top:1px solid var(--line);font-size:15px;font-weight:600;line-height:1.55;color:var(--ink);letter-spacing:-.01em}
+.dash-list li:last-child{border-bottom:1px solid var(--line)}
+.dash-list li::before{content:"";position:absolute;left:0;top:22px;width:14px;height:3px;background:var(--red)}
+.split-quote{margin-top:20px;font-size:clamp(15.5px,1.8vw,17.5px);font-weight:800;letter-spacing:-.02em;line-height:1.55;color:var(--ink)}
+.mac-card{margin-top:16px;display:grid;gap:14px 32px;grid-template-columns:minmax(0,1fr);padding:clamp(22px,2.8vw,30px);border:2px solid var(--ink);border-radius:12px;background:#fff}
+@media (min-width:900px){.mac-card{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}}
+.mac-card h3{margin-top:14px;font-size:clamp(20px,2.4vw,25px);font-weight:900;letter-spacing:-.035em;line-height:1.25;color:var(--ink)}
+.mac-card p{margin-top:10px;font-size:15.5px;line-height:1.68;color:var(--ink-2);letter-spacing:-.01em}
+.mac-spec{margin:0;display:grid;gap:0}
+.mac-spec div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.mac-spec div:last-child{border-bottom:1px solid var(--line)}
+.mac-spec dt{font-size:13px;font-weight:800;color:var(--muted);line-height:1.6}
+.mac-spec dd{margin:0;font-size:14.5px;font-weight:700;line-height:1.55;color:var(--ink)}
 
-.setup-grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-@media (min-width:900px){.setup-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
-.setup-card{display:flex;flex-direction:column;gap:12px;min-width:0;padding:26px 24px;border:1px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:var(--shadow-sm);transition:transform .18s ease,box-shadow .18s ease}
-@media (hover:hover){.setup-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}}
-.setup-card.is-rec{border:1.5px solid var(--accent-line);box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
-.setup-card.is-rec::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background-image:var(--grad)}
-.setup-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.setup-ico{width:30px;height:30px;color:var(--accent);flex:none}
-.setup-top h3{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:var(--ink);flex:1;min-width:0}
-.setup-desc{font-size:15px;line-height:1.7;color:var(--ink-2)}
-.setup-spec{margin:4px 0 0;display:grid;gap:9px;padding-top:14px;border-top:1px solid var(--line)}
-.setup-spec div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:start}
-.setup-spec dt{font-size:13px;font-weight:700;color:var(--muted);line-height:1.65}
-.setup-spec dd{margin:0;font-size:14px;font-weight:600;line-height:1.6;color:var(--ink)}
-.setup-note{margin:18px 0 0;text-align:center;font-size:14px;color:var(--muted);line-height:1.6}
-
-.plans{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-items:stretch}
-@media (min-width:900px){.plans{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
-.plan{position:relative;display:flex;flex-direction:column;min-width:0;padding:28px 24px 24px;border:1px solid var(--line);border-radius:22px;background:var(--panel);box-shadow:var(--shadow-sm);transition:transform .18s ease,box-shadow .18s ease}
-@media (hover:hover){.plan:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}}
-.plan.is-featured{border:1.5px solid var(--accent-line);box-shadow:var(--shadow-lg);background:linear-gradient(180deg,#ffffff 0%,#f5f8ff 100%)}
-@media (hover:hover){.plan.is-featured:hover{box-shadow:var(--shadow-lg)}}
-.plan-flag{position:absolute;top:-13px;left:24px;padding:3px 12px;border-radius:999px;background-image:var(--grad);color:var(--on-grad);font-size:12px;font-weight:800;line-height:1.6;letter-spacing:.01em}
-.plan-name{font-size:23px;font-weight:800;letter-spacing:-.03em;line-height:1.25;color:var(--ink)}
-.plan-for{margin-top:3px;font-size:14px;font-weight:600;color:var(--muted);line-height:1.5}
-.plan-list{list-style:none;margin:18px 0 22px;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:10px}
-.plan-list li{display:flex;align-items:flex-start;gap:8px;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
-.plan-list svg{width:17px;height:17px;flex:none;margin-top:2px;color:var(--accent)}
+/* ── 설치·요금: 요금표 ───────────────────────── */
+.pricing-sec{padding:clamp(52px,7vw,92px) 0}
+.pricing-sec h2{font-size:clamp(30px,4.4vw,52px);font-weight:900;line-height:1.12;letter-spacing:-.045em;color:var(--ink);text-wrap:balance}
+.pricing-sec .lead{margin-top:14px;max-width:42em;font-size:clamp(16px,1.9vw,18.5px);line-height:1.65;color:var(--ink-2);letter-spacing:-.01em}
+.plans{margin-top:clamp(28px,3.6vw,44px);display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-items:stretch}
+@media (min-width:900px){.plans{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+.plan{position:relative;display:flex;flex-direction:column;min-width:0;padding:28px 26px 24px;border:2px solid var(--ink);border-radius:10px;background:#fff}
+.plan.is-featured{background:var(--ink);color:#fff;border-color:var(--ink)}
+.plan-flag{position:absolute;top:18px;right:18px;display:inline-flex;align-items:center;padding:3px 10px;border-radius:3px;background:var(--red);color:#fff;font-size:12px;font-weight:800;line-height:1.6;letter-spacing:.01em}
+.plan-name{font-size:clamp(24px,2.7vw,29px);font-weight:900;letter-spacing:-.04em;line-height:1.15;color:var(--ink)}
+.plan.is-featured .plan-name{color:#fff}
+.plan-for{margin-top:5px;font-size:14px;font-weight:700;color:var(--muted);line-height:1.5}
+.plan.is-featured .plan-for{color:var(--on-dark-muted)}
+.plan-list{list-style:none;margin:20px 0 24px;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:11px}
+.plan.is-featured .plan-list{border-top-color:var(--on-dark-line)}
+.plan-list li{display:flex;align-items:flex-start;gap:9px;font-size:14.5px;line-height:1.55;color:var(--ink-2);letter-spacing:-.01em}
+.plan-list li::before{content:"";width:6px;height:6px;background:var(--red);flex:none;margin-top:8px}
+.plan.is-featured .plan-list li{color:#e9e9e9}
 .plan-cta{margin-top:auto;display:flex;flex-direction:column;gap:12px}
-.plan-price{display:flex;flex-direction:column;gap:1px;padding-top:14px;border-top:1px dashed var(--line-strong)}
-.plan-price strong{font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.plan-price{display:flex;flex-direction:column;gap:2px;padding-top:16px;border-top:1px dashed var(--line)}
+.plan.is-featured .plan-price{border-top-color:var(--on-dark-line)}
+.plan-price strong{font-size:19px;font-weight:900;letter-spacing:-.025em;color:var(--ink)}
+.plan.is-featured .plan-price strong{color:#fff}
 .plan-price span{font-size:13px;font-weight:600;color:var(--muted)}
-.pricing-banner{margin-top:22px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr);padding:22px 24px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
-@media (min-width:760px){.pricing-banner{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
-.pricing-banner strong{display:block;font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em;line-height:1.4}
-.pricing-banner span{display:block;margin-top:3px;font-size:14px;line-height:1.65;color:var(--ink-2)}
-.pricing-foot{margin:14px 0 0;font-size:12.5px;line-height:1.65;color:var(--muted);text-align:center}
+.plan.is-featured .plan-price span{color:var(--on-dark-muted)}
+.plan.is-featured .btn-ghost{background:transparent;border-color:#fff;color:#fff}
+@media (hover:hover){.plan.is-featured .btn-ghost:hover{background:#fff;color:var(--ink)}}
+.pricing-banner{margin-top:18px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr);padding:22px 24px;border:2px solid var(--ink);border-radius:10px;background:#fff}
+@media (min-width:760px){.pricing-banner{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}}
+.pricing-banner strong{display:block;font-size:16px;font-weight:900;color:var(--ink);letter-spacing:-.02em;line-height:1.4}
+.pricing-banner span{display:block;margin-top:4px;font-size:14px;line-height:1.65;color:var(--ink-2)}
 
-/* ── 도입 절차: 세로 타임라인 ─────────────────── */
-.timeline{position:relative;list-style:none;margin:0 auto;padding:0;max-width:1040px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
-.timeline::before{content:"";position:absolute;top:8px;bottom:8px;left:19px;width:2px;border-radius:2px;background:linear-gradient(180deg,var(--accent),var(--accent-line) 70%,var(--line))}
-.tl-item{position:relative;min-width:0;padding-left:58px}
-.tl-dot{position:absolute;left:10px;top:10px;width:20px;height:20px;border-radius:50%;background:var(--panel);border:4px solid var(--accent);box-shadow:0 0 0 5px var(--accent-soft);z-index:1}
-.tl-card{padding:26px 24px;border:1px solid var(--line);border-radius:22px;background:var(--panel);box-shadow:var(--shadow-sm);transition:transform .18s ease,box-shadow .18s ease}
-@media (hover:hover){.tl-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}}
-.tl-n{display:block;font-size:clamp(44px,7vw,64px);font-weight:800;line-height:.95;letter-spacing:-.045em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;width:max-content}
-.tl-meta{display:inline-flex;align-items:center;margin-top:12px;padding:5px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:800;line-height:1.45}
-.tl-card h3{margin-top:12px;font-size:22px;font-weight:800;letter-spacing:-.025em;line-height:1.35;color:var(--ink)}
-.tl-card p{margin-top:8px;font-size:15.5px;line-height:1.75;color:var(--ink-2)}
-@media (min-width:880px){
-  .timeline{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:0;row-gap:30px}
-  .timeline::before{left:50%;transform:translateX(-1px)}
-  .tl-item{padding-left:0}
-  .tl-item:nth-child(1){grid-column:1;grid-row:1;padding-right:52px}
-  .tl-item:nth-child(2){grid-column:2;grid-row:2;padding-left:52px}
-  .tl-item:nth-child(3){grid-column:1;grid-row:3;padding-right:52px}
-  .tl-dot{top:26px}
-  .tl-item:nth-child(odd) .tl-dot{left:auto;right:-10px}
-  .tl-item:nth-child(even) .tl-dot{left:-10px}
-  .tl-card{max-width:460px}
-  .tl-item:nth-child(odd) .tl-card{margin-left:auto}
-}
+.cost-box{margin-top:18px;padding:clamp(22px,2.8vw,32px);border:2.5px solid var(--ink);border-radius:12px;background:#fff}
+.cost-box h3{font-size:clamp(21px,2.4vw,26px);font-weight:900;letter-spacing:-.035em;line-height:1.25;color:var(--ink)}
+.cost-rows{margin-top:16px;border-top:2px solid var(--ink)}
+.cost-row{display:grid;grid-template-columns:minmax(0,1fr);gap:3px 16px;padding:15px 0;border-bottom:1px solid var(--line)}
+@media (min-width:760px){.cost-row{grid-template-columns:150px minmax(0,1fr) auto;align-items:center;gap:22px}}
+.cost-row dt{font-size:16px;font-weight:900;letter-spacing:-.02em;color:var(--ink);line-height:1.45}
+.cost-row dd{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+.cost-val{justify-self:start;display:inline-flex;align-items:center;padding:3px 11px;border-radius:3px;background:var(--red-soft);border:1px solid var(--red-line);color:var(--red);font-size:13px;font-weight:800;line-height:1.55;text-align:right;white-space:nowrap}
+@media (min-width:760px){.cost-val{justify-self:end}}
+.cost-note{margin-top:16px;font-size:14px;line-height:1.7;color:var(--ink-2);letter-spacing:-.01em}
+.pricing-foot{margin:16px 0 0;font-size:12.5px;line-height:1.65;color:var(--muted)}
 
-/* ── FAQ: 검색/분류 + 아코디언 ────────────────── */
-.faq-wrap{max-width:840px;margin-inline:auto}
-.faq-tools{display:flex;flex-direction:column;gap:14px;align-items:center;margin-bottom:clamp(22px,3vw,32px)}
+/* ── 도입 절차: 굵은 5단계 ───────────────────── */
+.steps{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.step{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px 20px;align-items:start;padding:clamp(20px,2.6vw,28px) 0;border-top:1px solid var(--line)}
+.step:first-child{border-top:2px solid var(--ink)}
+@media (min-width:700px){.step{grid-template-columns:120px minmax(0,1fr);gap:28px}}
+.step-num{font-size:clamp(40px,6vw,68px);font-weight:900;line-height:.92;letter-spacing:-.06em;color:var(--ink)}
+.step.is-key .step-num{color:var(--red)}
+.step-body h3{font-size:clamp(20px,2.4vw,26px);font-weight:900;letter-spacing:-.035em;line-height:1.25;color:var(--ink)}
+.step-body p{margin-top:7px;max-width:52em;font-size:clamp(15px,1.7vw,16.5px);line-height:1.68;color:var(--ink-2);letter-spacing:-.01em}
+
+.aftercare{margin-top:clamp(40px,5vw,64px);background:var(--soft);padding:clamp(26px,4vw,52px)}
+.aftercare h2{font-size:clamp(28px,4vw,46px);font-weight:900;line-height:1.12;letter-spacing:-.045em;color:var(--ink);text-wrap:balance}
+.aftercare > p{margin-top:14px;max-width:42em;font-size:clamp(16px,1.9vw,18px);line-height:1.65;color:var(--ink-2);letter-spacing:-.01em}
+.aftercare-list{margin-top:clamp(22px,3vw,34px);border-top:1px solid #c6c6c6}
+.aftercare-item{display:grid;grid-template-columns:minmax(0,1fr);gap:3px 24px;padding:17px 0;border-bottom:1px solid #c6c6c6}
+@media (min-width:760px){.aftercare-item{grid-template-columns:220px minmax(0,1fr);align-items:baseline}}
+.aftercare-item h3{font-size:18px;font-weight:900;letter-spacing:-.025em;line-height:1.4;color:var(--ink)}
+.aftercare-item p{margin:0;font-size:15px;line-height:1.6;color:var(--ink-2);letter-spacing:-.01em}
+
+/* ── FAQ ─────────────────────────────────────── */
+.faq-wrap{max-width:900px}
+.faq-tools{display:flex;flex-direction:column;gap:14px;margin-bottom:clamp(22px,3vw,32px)}
 .faq-search{position:relative;width:100%;max-width:560px}
-.faq-search > svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted);pointer-events:none}
-.faq-input{width:100%;min-height:54px;padding:13px 48px 13px 48px;border:1.5px solid var(--line-strong);border-radius:999px;background:var(--panel);font:inherit;font-size:16px;color:var(--ink);box-shadow:var(--shadow-sm);transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
-.faq-input::placeholder{color:var(--muted);opacity:.85}
-.faq-input:hover{border-color:var(--muted)}
-.faq-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.faq-search > svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--ink);pointer-events:none}
+.faq-input{width:100%;min-height:54px;padding:13px 48px 13px 46px;border:2px solid var(--ink);border-radius:4px;background:#fff;font:inherit;font-size:16px;color:var(--ink);-webkit-appearance:none;appearance:none}
+.faq-input::placeholder{color:var(--muted-2);opacity:1}
+.faq-input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
 .faq-input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
-.faq-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:50%;background:var(--panel-2);color:var(--muted);display:grid;place-items:center;cursor:pointer}
-.faq-clear:hover{color:var(--ink);background:var(--line)}
+.faq-clear{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:3px;background:var(--soft);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.faq-clear:hover{background:var(--ink);color:#fff}
 .faq-clear svg{width:15px;height:15px}
-.faq-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.faq-chip{min-height:40px;padding:0 16px;border:1.5px solid var(--line-strong);border-radius:999px;background:var(--panel);color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
-.faq-chip:hover{border-color:var(--muted);color:var(--ink)}
-.faq-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 8px 18px -12px rgba(45,91,255,.7)}
+.faq-chips{display:flex;flex-wrap:wrap;gap:8px}
+.faq-chip{min-height:40px;padding:0 16px;border:1.5px solid var(--ink);border-radius:3px;background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:800;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.faq-chip:hover{background:var(--soft)}
+.faq-chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
 .faq-count{margin:0;font-size:13px;font-weight:700;color:var(--muted);min-height:20px}
-.faq-list{display:grid;gap:12px}
-.faq-item{border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden;box-shadow:var(--shadow-sm);transition:border-color .15s,box-shadow .15s}
-@media (hover:hover){.faq-item:hover{border-color:var(--line-strong)}}
+.faq-list{border-top:2px solid var(--ink)}
+.faq-item{border-bottom:1px solid var(--line)}
 .faq-item h3{margin:0;font-size:inherit;font-weight:inherit}
-.faq-q{width:100%;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;background:transparent;border:0;padding:18px 20px;font-size:16.5px;font-weight:700;line-height:1.45;letter-spacing:-.015em;color:var(--ink);cursor:pointer}
-.faq-q:hover{background:var(--panel-2)}
-.faq-q .chev{width:22px;height:22px;flex:none;color:var(--muted);transition:transform .2s ease,color .2s ease}
-.faq-q[aria-expanded="true"] .chev{transform:rotate(180deg);color:var(--accent)}
-.faq-a{padding:0 20px 20px;font-size:15.5px;line-height:1.78;color:var(--ink-2)}
-.faq-a:not([hidden]){animation:rise .22s ease-out}
-@media (min-width:680px){.faq-q{font-size:18px;padding:22px 26px}.faq-a{padding:0 26px 24px;font-size:16px}}
-.faq-empty{text-align:center;padding:34px 20px;border:1px dashed var(--line-strong);border-radius:18px;background:var(--panel);color:var(--ink-2);font-size:15.5px;line-height:1.7}
-.faq-empty strong{display:block;font-size:17px;font-weight:800;color:var(--ink);margin-bottom:4px}
-.faq-empty a{color:var(--accent);font-weight:800;text-decoration:none}
-.faq-empty a:hover{text-decoration:underline}
+.faq-q{width:100%;min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;background:transparent;border:0;padding:20px 4px;font-size:clamp(16.5px,1.9vw,19px);font-weight:800;line-height:1.45;letter-spacing:-.02em;color:var(--ink);cursor:pointer}
+.faq-q:hover{color:var(--red)}
+.faq-q .chev{width:22px;height:22px;flex:none;color:var(--ink);transition:transform .2s ease,color .2s ease}
+.faq-q[aria-expanded="true"] .chev{transform:rotate(180deg);color:var(--red)}
+.faq-a{padding:0 4px 22px;max-width:780px;font-size:15.5px;line-height:1.78;color:var(--ink-2);letter-spacing:-.01em}
+.faq-a:not([hidden]){animation:rise .2s ease-out}
+.faq-empty{text-align:center;padding:36px 20px;border:2px dashed var(--line);background:var(--soft);color:var(--ink-2);font-size:15.5px;line-height:1.7}
+.faq-empty strong{display:block;font-size:17px;font-weight:900;color:var(--ink);margin-bottom:4px}
+.faq-empty a{color:var(--red);font-weight:800;text-decoration:underline;text-underline-offset:3px}
 
-/* ── 데모 신청: 좌측 정보 패널 + 우측 카드 ────── */
+/* ── 데모 신청 ───────────────────────────────── */
 .apply-grid{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);align-items:start}
-@media (min-width:920px){.apply-grid{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:32px}}
-.contact-card{position:relative;overflow:hidden;padding:30px 26px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(180deg,#f4f7ff 0%,#eef2fb 100%);box-shadow:var(--shadow-sm);min-width:0}
-.contact-card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background-image:var(--grad)}
-.contact-panel-tag{display:inline-flex;align-items:center;gap:6px;margin-bottom:12px;padding:4px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:12px;font-weight:800;color:var(--accent);line-height:1.5}
-.contact-panel-tag svg{width:14px;height:14px}
-.contact-card h3{font-size:21px;font-weight:800;letter-spacing:-.025em;line-height:1.35;color:var(--ink)}
-.contact-card > p{margin-top:10px;font-size:15px;line-height:1.7;color:var(--ink-2)}
-.contact-list{margin:20px 0 0;display:grid;gap:11px;padding-top:18px;border-top:1px solid var(--line)}
-.contact-list div{display:grid;grid-template-columns:66px minmax(0,1fr);gap:10px;align-items:start}
-.contact-list dt{font-size:13px;font-weight:700;color:var(--muted);line-height:1.7}
-.contact-list dd{margin:0;font-size:14.5px;font-weight:600;line-height:1.6;color:var(--ink)}
-.contact-list a{color:var(--accent);text-decoration:none;font-weight:800}
-.contact-list a:hover{text-decoration:underline}
-.phone-row{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
-.copy-chip{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 11px;border:1px solid var(--line-strong);border-radius:999px;background:var(--panel);color:var(--ink-2);font:inherit;font-size:12.5px;font-weight:700;line-height:1.3;cursor:pointer;white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
-.copy-chip:hover{border-color:var(--accent);color:var(--accent)}
-.copy-chip svg{width:14px;height:14px;flex:none}
-.copy-chip.is-copied{border-color:var(--ok);color:var(--ok);background:var(--ok-soft)}
-.contact-actions{display:grid;gap:10px;margin-top:18px}
-.demo-list{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
-.demo-list h4{font-size:14px;font-weight:800;letter-spacing:-.01em;color:var(--ink);line-height:1.4}
+@media (min-width:940px){.apply-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px}}
+.contact-panel{background:var(--ink);color:#fff;border-radius:14px;padding:clamp(26px,3.6vw,42px);min-width:0}
+.contact-panel .eyebrow{margin-bottom:12px}
+.contact-panel h3{font-size:clamp(26px,3.4vw,38px);font-weight:900;letter-spacing:-.045em;line-height:1.12;color:#fff;text-wrap:balance}
+.contact-panel > p{margin-top:14px;font-size:15.5px;line-height:1.7;color:var(--on-dark-muted);letter-spacing:-.01em}
+.contact-rule{height:3px;background:var(--red);margin:clamp(22px,3vw,30px) 0 0}
+.contact-list{margin:0;display:grid;padding:0}
+.contact-row{display:grid;grid-template-columns:82px minmax(0,1fr);gap:10px 14px;align-items:start;padding:15px 0;border-bottom:1px solid var(--on-dark-line)}
+.contact-row dt{font-size:13px;font-weight:700;color:var(--on-dark-muted);line-height:1.7}
+.contact-row dd{margin:0;font-size:15px;font-weight:700;line-height:1.6;color:#fff;letter-spacing:-.01em;overflow-wrap:anywhere}
+.contact-row a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--red-2);font-weight:800}
+.contact-row a:hover{color:var(--red-2)}
+.phone-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.phone-row a{font-size:19px;letter-spacing:.01em}
+.contact-panel .copy-chip{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 11px;border:1.5px solid rgba(255,255,255,.45);border-radius:3px;background:transparent;color:#fff;font:inherit;font-size:12.5px;font-weight:800;line-height:1.3;cursor:pointer;white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
+.contact-panel .copy-chip:hover{background:var(--red);border-color:var(--red);color:#fff}
+.contact-panel .copy-chip svg{width:14px;height:14px;flex:none}
+.contact-panel .copy-chip.is-copied{background:var(--red);border-color:var(--red);color:#fff}
+.contact-actions{display:grid;gap:10px;margin-top:22px}
+.demo-list{margin-top:26px;padding-top:20px;border-top:1px solid var(--on-dark-line)}
+.demo-list h4{font-size:14px;font-weight:800;letter-spacing:.01em;color:var(--red-2);line-height:1.4}
 .demo-list ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:9px}
-.demo-list li{display:flex;align-items:flex-start;gap:8px;font-size:14px;line-height:1.55;color:var(--ink-2)}
-.demo-list svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--accent)}
-.form-card{padding:26px 22px;border:1px solid var(--line);border-radius:24px;background:var(--panel);box-shadow:var(--shadow-md);min-width:0}
-@media (min-width:640px){.form-card{padding:30px 28px}}
-.form-card h3{font-size:20px;font-weight:800;letter-spacing:-.025em;line-height:1.35;color:var(--ink)}
-.form-sub{margin-top:4px;font-size:14.5px;color:var(--muted);line-height:1.6}
-#apply-form{margin-top:20px}
-.field{display:flex;flex-direction:column;gap:8px;margin:0 0 18px;padding:0;border:0;min-width:0}
-.field > label,.field legend{display:block;padding:0;margin-bottom:8px;font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.45}
-.field .opt{font-weight:500;color:var(--muted);font-size:13px}
-.inp{appearance:none;-webkit-appearance:none;width:100%;background:var(--panel-2);border:1.5px solid var(--line-strong);border-radius:12px;padding:13px 14px;min-height:52px;font:inherit;font-size:16px;color:var(--ink);line-height:1.4;transition:border-color .15s,box-shadow .15s}
-.inp::placeholder{color:var(--muted);opacity:.8}
-.inp:hover{border-color:var(--muted)}
-.inp:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.inp[aria-invalid="true"]{border-color:var(--danger)}
-textarea.inp{min-height:110px;resize:vertical}
+.demo-list li{display:flex;align-items:flex-start;gap:9px;font-size:14.5px;line-height:1.55;color:#e6e6e6;letter-spacing:-.01em}
+.demo-list li::before{content:"";width:7px;height:7px;background:var(--red);flex:none;margin-top:7px}
+
+.form-card{padding:clamp(24px,3.2vw,36px);border:2.5px solid var(--ink);border-radius:14px;background:#fff;min-width:0}
+.form-card h3{font-size:clamp(21px,2.4vw,25px);font-weight:900;letter-spacing:-.035em;line-height:1.25;color:var(--ink)}
+.form-sub{margin-top:5px;font-size:14.5px;color:var(--muted);line-height:1.6}
+#apply-form{margin-top:22px}
+.field{display:flex;flex-direction:column;gap:0;margin:0 0 20px;padding:0;border:0;min-width:0}
+.field > label,.field legend{display:block;padding:0;margin-bottom:9px;font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.45;letter-spacing:-.01em}
+.field .opt{font-weight:600;color:var(--muted);font-size:13px}
+.inp{appearance:none;-webkit-appearance:none;width:100%;background:#fff;border:1.5px solid #b8b8b8;border-radius:4px;padding:13px 14px;min-height:52px;font:inherit;font-size:16px;color:var(--ink);line-height:1.4;transition:border-color .15s}
+.inp::placeholder{color:var(--muted-2);opacity:1}
+.inp:hover{border-color:var(--ink)}
+.inp:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--red-soft)}
+.inp[aria-invalid="true"]{border-color:var(--red)}
+textarea.inp{min-height:112px;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{position:relative;display:inline-flex}
 .chip input{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
-.chip span{display:inline-flex;align-items:center;min-height:46px;padding:0 15px;border-radius:999px;background:var(--panel-2);border:1.5px solid var(--line-strong);font-size:14.5px;font-weight:700;color:var(--ink-2);line-height:1.3;cursor:pointer;white-space:nowrap;transition:transform .12s,background-color .15s,border-color .15s,color .15s}
-.chip input:checked + span{background:var(--accent);background-image:var(--grad);border-color:transparent;color:var(--on-grad)}
-.chip input:focus-visible + span{outline:3px solid var(--focus);outline-offset:2px}
-.chip:hover input:not(:checked) + span{border-color:var(--muted);color:var(--ink)}
+.chip span{display:inline-flex;align-items:center;min-height:46px;padding:0 15px;border-radius:3px;background:#fff;border:1.5px solid var(--ink);font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.3;cursor:pointer;white-space:nowrap;transition:transform .1s,background-color .15s,border-color .15s,color .15s}
+.chip input:checked + span{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip input:focus-visible + span{outline:3px solid var(--red);outline-offset:2px}
+.chip:hover input:not(:checked) + span{background:var(--soft)}
 .chip:active span{transform:scale(.97)}
-.form-error{margin:0 0 14px;padding:11px 14px;border-radius:12px;background:var(--danger-soft);color:var(--danger);font-size:14.5px;font-weight:700;line-height:1.5}
+.form-error{margin:0 0 14px;padding:11px 14px;border-left:4px solid var(--red);background:var(--red-soft);color:var(--red);font-size:14.5px;font-weight:800;line-height:1.5}
 .form-actions{display:flex;flex-direction:column;gap:10px;margin-top:4px}
-.form-result{margin-top:18px;padding:20px 18px;border:1.5px solid var(--accent-line);border-radius:18px;background:var(--panel-2);animation:rise .24s ease-out}
+.form-result{margin-top:20px;padding:22px 20px;border:2px solid var(--ink);border-radius:8px;background:var(--soft);animation:rise .22s ease-out}
 .form-result:focus{outline:none}
-.result-h{margin:0 0 14px;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;letter-spacing:-.015em;color:var(--ink);line-height:1.4}
-.result-h svg{width:20px;height:20px;color:var(--accent);flex:none}
-.sum{margin:0;display:grid;gap:9px}
-.sum div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:start}
+.result-h{margin:0 0 15px;display:flex;align-items:center;gap:8px;font-size:16.5px;font-weight:900;letter-spacing:-.02em;color:var(--ink);line-height:1.4}
+.result-h svg{width:20px;height:20px;color:var(--red);flex:none}
+.sum{margin:0;display:grid;gap:10px}
+.sum div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;align-items:start}
 .sum dt{font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.65}
 .sum dd{margin:0;font-size:15px;font-weight:600;line-height:1.6;color:var(--ink);overflow-wrap:anywhere}
-.rec{margin-top:16px;padding:16px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
-.rec-k{display:block;font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.5}
-.rec-plan{display:block;margin-top:2px;font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.35;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.rec-body{margin-top:6px;font-size:14.5px;line-height:1.65;color:var(--ink-2)}
+.rec{margin-top:18px;padding:18px;border-radius:6px;background:#fff;border:1.5px solid var(--ink);border-top:4px solid var(--red)}
+.rec-k{display:block;font-size:12.5px;font-weight:800;color:var(--muted);line-height:1.5;letter-spacing:.01em}
+.rec-plan{display:block;margin-top:3px;font-size:19px;font-weight:900;letter-spacing:-.03em;line-height:1.3;color:var(--red);overflow-wrap:anywhere}
+.rec-body{margin-top:7px;font-size:14.5px;line-height:1.65;color:var(--ink-2)}
 .result-actions{margin-top:16px;display:flex;flex-direction:column;gap:8px}
 .copy-note{margin:0;font-size:12.5px;line-height:1.6;color:var(--muted);text-align:center}
-.prompt-wrap{margin-top:16px;display:flex;flex-direction:column;gap:8px}
-.prompt-note{margin:0;font-size:12.5px;color:var(--muted);line-height:1.65;text-align:center}
 .load-note{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.prompt-wrap{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.prompt-note{margin:0;font-size:12.5px;color:var(--muted);line-height:1.65}
 
 /* ── 토스트 ───────────────────────────────────── */
-.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:300;max-width:calc(100% - 32px);padding:12px 20px;border-radius:999px;background:#0b1220;color:#fff;font-size:14px;font-weight:700;line-height:1.4;text-align:center;box-shadow:var(--shadow-lg);opacity:0;transform:translate(-50%,14px);pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:300;max-width:calc(100% - 32px);padding:12px 20px;border-radius:3px;background:var(--ink);color:#fff;font-size:14px;font-weight:800;line-height:1.4;text-align:center;box-shadow:0 14px 30px -14px rgba(10,10,10,.5);opacity:0;transform:translate(-50%,14px);pointer-events:none;transition:opacity .2s ease,transform .2s ease}
 .toast.is-show{opacity:1;transform:translate(-50%,0)}
 
 /* ── 푸터 ─────────────────────────────────────── */
-.site-footer{background:var(--footer-bg);color:var(--footer-ink);padding:44px 0 calc(30px + env(safe-area-inset-bottom));font-size:14px;line-height:1.7}
-.footer-grid{display:grid;gap:24px}
-@media (min-width:820px){.footer-grid{grid-template-columns:1.25fr .75fr;align-items:start}}
-.footer-brand{display:flex;align-items:center;gap:9px;color:var(--footer-strong);font-weight:800;font-size:17px;letter-spacing:-.02em}
+.site-footer{background:#fff;border-top:3px solid var(--ink);padding:36px 0 calc(30px + env(safe-area-inset-bottom));font-size:14px;line-height:1.7}
+.footer-top{display:grid;gap:18px 24px}
+@media (min-width:860px){.footer-top{grid-template-columns:minmax(0,1fr) auto;align-items:center}}
+.footer-brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:900;font-size:18px;letter-spacing:-.03em}
 .footer-brand .brand-mark{width:28px;height:28px}
-.footer-info{margin-top:12px;font-size:13.5px;line-height:1.85;color:var(--footer-ink)}
-.footer-info .bar{color:rgba(255,255,255,.28);margin:0 5px}
-.footer-info a{color:var(--footer-strong);text-decoration:none;font-weight:700}
+.footer-brand small{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
+.footer-nav{display:flex;flex-wrap:wrap;gap:2px 18px}
+.footer-nav a{display:inline-flex;align-items:center;min-height:40px;color:var(--ink-2);text-decoration:none;font-size:13.5px;font-weight:700}
+.footer-nav a:hover{color:var(--red)}
+.footer-info{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;line-height:1.9;color:var(--muted);letter-spacing:-.01em}
+.footer-info .bar{color:#c0c0c0;margin:0 6px}
+.footer-info a{color:var(--ink);text-decoration:none;font-weight:800}
 .footer-info a:hover{text-decoration:underline}
-.footer-info .copy-chip{min-height:28px;padding:0 9px;margin-left:4px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#e8edf8;font-size:11.5px;vertical-align:middle}
-.footer-info .copy-chip:hover{border-color:#fff;color:#fff}
-.footer-info .copy-chip.is-copied{background:rgba(10,143,91,.28);border-color:rgba(16,185,129,.55);color:#8ce7bf}
-.footer-nav{display:flex;flex-wrap:wrap;gap:4px 18px}
-@media (min-width:820px){.footer-nav{justify-content:flex-end}}
-.footer-nav a{display:inline-flex;align-items:center;min-height:40px;color:var(--footer-ink);text-decoration:none;font-size:13.5px;font-weight:600}
-.footer-nav a:hover{color:var(--footer-strong)}
-.footer-bottom{grid-column:1/-1;padding-top:18px;border-top:1px solid var(--footer-line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font-size:12.5px;color:var(--footer-ink)}
+.footer-info .copy-chip{display:inline-flex;align-items:center;gap:4px;min-height:26px;padding:0 8px;margin-left:4px;border:1.5px solid var(--ink);border-radius:3px;background:#fff;color:var(--ink);font:inherit;font-size:11.5px;font-weight:800;line-height:1.3;cursor:pointer;vertical-align:middle}
+.footer-info .copy-chip:hover{background:var(--ink);color:#fff}
+.footer-info .copy-chip svg{width:12px;height:12px}
+.footer-info .copy-chip.is-copied{background:var(--red);border-color:var(--red);color:#fff}
+.footer-bottom{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:12.5px;color:var(--muted)}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -588,60 +562,42 @@ textarea.inp{min-height:110px;resize:vertical}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2d5bff"/><stop offset="1" stop-color="#568bff"/>
-    </linearGradient>
-    <symbol id="i-spark" viewBox="0 0 24 24">
-      <path d="M5 7.2h7.6a2.6 2.6 0 0 1 0 5.2H8.2a2.4 2.4 0 0 0 0 4.8h9.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-      <circle cx="18.4" cy="6.8" r="2.1" fill="currentColor"/>
-    </symbol>
-    <symbol id="i-file" viewBox="0 0 20 20">
-      <path d="M5.5 2.5h5.8l3.6 3.6v10a1.6 1.6 0 0 1-1.6 1.6H5.5a1.6 1.6 0 0 1-1.6-1.6V4.1a1.6 1.6 0 0 1 1.6-1.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M11 2.7v3.6h3.6M7 10.2h6M7 13.2h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-shield" viewBox="0 0 20 20">
-      <path d="M10 2.4l6 2.2v4.5c0 3.8-2.5 6.1-6 7.5-3.5-1.4-6-3.7-6-7.5V4.6l6-2.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-      <path d="M7.2 9.8l2 2 3.7-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-  </defs>
-</svg>
-
 <a class="skip" href="#main">본문으로 바로 가기</a>
 
 <header class="site-header" id="siteHeader">
   <div class="wrap header-in">
     <a class="brand" href="#/" aria-label="서버옆 AI, 홈으로">
       <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect width="32" height="32" rx="9" fill="url(#brandGrad)"/>
-        <path d="M8.6 11.2h9.2a3 3 0 0 1 0 6h-5.6a3 3 0 0 0 0 6h11.2" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="23.2" cy="10.6" r="2.3" fill="#fff"/>
+        <rect width="32" height="32" rx="8" fill="#0A0A0A"/>
+        <rect x="7" y="17.5" width="18" height="4.5" rx="1" fill="#ffffff"/>
+        <circle cx="22" cy="10.5" r="3.2" fill="#DC2626"/>
       </svg>
-      <span class="brand-name">서버옆 AI</span>
+      <span class="brand-text"><span class="brand-name">서버옆 AI</span><span class="brand-by">by 컴투게더</span></span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#/" data-nav="home">홈</a>
-      <a href="#/compare" data-nav="compare">비교·특징</a>
-      <a href="#/plans" data-nav="plans">설치·요금</a>
-      <a href="#/process" data-nav="process">도입 절차</a>
-      <a href="#/faq" data-nav="faq">자주 묻는 질문</a>
+      <a href="#/work" data-nav="work">하는 일</a>
+      <a href="#/security" data-nav="security">자료 보안</a>
+      <a href="#/plans" data-nav="plans">설치 방식</a>
+      <a href="#/process" data-nav="process">도입 순서</a>
+      <a href="#/faq" data-nav="faq">질문</a>
     </nav>
     <div class="header-actions">
-      <a class="btn btn-primary btn-sm header-cta" href="#/demo" data-nav="demo">데모 신청</a>
+      <a class="btn btn-primary btn-sm header-cta" href="#/demo" data-nav="demo">시범 도입 상담</a>
       <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="메뉴 열기">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path class="mt-top" d="M4 7h16"/><path class="mt-mid" d="M4 12h16"/><path class="mt-bot" d="M4 17h16"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="mt-top" d="M4 7h16"/><path class="mt-mid" d="M4 12h16"/><path class="mt-bot" d="M4 17h16"/></svg>
       </button>
     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu" hidden>
     <nav class="wrap" aria-label="모바일 메뉴">
       <a href="#/" data-nav="home">홈</a>
-      <a href="#/compare" data-nav="compare">비교·특징</a>
-      <a href="#/plans" data-nav="plans">설치·요금</a>
-      <a href="#/process" data-nav="process">도입 절차</a>
-      <a href="#/faq" data-nav="faq">자주 묻는 질문</a>
-      <a class="btn btn-primary btn-block" href="#/demo" data-nav="demo">데모 신청하기</a>
+      <a href="#/work" data-nav="work">하는 일</a>
+      <a href="#/security" data-nav="security">자료 보안</a>
+      <a href="#/plans" data-nav="plans">설치 방식</a>
+      <a href="#/process" data-nav="process">도입 순서</a>
+      <a href="#/faq" data-nav="faq">질문</a>
+      <a class="btn btn-primary btn-block" href="#/demo" data-nav="demo">4주 시범 도입 상담하기</a>
     </nav>
   </div>
 </header>
@@ -650,257 +606,235 @@ textarea.inp{min-height:110px;resize:vertical}
 
 <!-- ═══════════ 홈 (#/) ═══════════ -->
 <section class="page" id="page-home" data-page="home" aria-labelledby="hero-h" tabindex="-1">
-
   <div class="hero" id="top">
-    <div class="hero-bg" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="badge"><span class="pulse-dot" aria-hidden="true"></span>사내 전용 오프라인 AI 서버</span>
-        <h1 id="hero-h">신입직원도<br><span class="grad-text">부장처럼</span></h1>
-        <p class="hero-sub">지금 쓰시는 서버는 그대로 두고, 옆에 AI 하나만 붙이세요. 회사 자료는 밖으로 한 글자도 나가지 않습니다.</p>
+        <h1 id="hero-h">신입직원도<br>부장처럼</h1>
+        <p class="hero-sub">회사 안에 두는 AI 서버가 부장님이 쌓아 온 견적서와 노하우를 꺼내 줍니다.<strong>신입도 부장의 경험으로 일하고, 마지막 판단은 사람이 합니다.</strong></p>
         <div class="hero-cta">
-          <a class="btn btn-primary btn-lg" href="#/demo">4주 시범 도입 신청하기
+          <a class="btn btn-primary btn-lg" href="#/demo">4주 시범 도입 상담하기
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-ghost btn-lg" href="#/plans">요금 보기
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
+          <a class="btn btn-ghost btn-lg" href="#/work">무엇을 해 주나요</a>
         </div>
         <ul class="hero-points">
-          <li><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l4 4 8-9"/></svg>100% 사내 설치</li>
-          <li><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l4 4 8-9"/></svg>인원당 요금 없음</li>
-          <li><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l4 4 8-9"/></svg>랜선을 뽑아도 작동</li>
+          <li>회사 자료는 밖으로 나가지 않습니다</li>
+          <li>직원별 계정</li>
+          <li>10~50명 회사</li>
         </ul>
       </div>
 
       <div class="hero-mock" id="example">
         <div class="chat-shell">
-          <div class="chat-tabs" role="tablist" aria-label="작동 예시 시나리오">
-            <button class="chat-tab" type="button" role="tab" id="ctab-1" aria-controls="cpanel-1" aria-selected="true" tabindex="0">견적서 초안</button>
-            <button class="chat-tab" type="button" role="tab" id="ctab-2" aria-controls="cpanel-2" aria-selected="false" tabindex="-1">신입 응대</button>
-            <button class="chat-tab" type="button" role="tab" id="ctab-3" aria-controls="cpanel-3" aria-selected="false" tabindex="-1">오프라인 보안</button>
+          <div class="chat-top">
+            <span class="chat-brand"><i class="chat-led" aria-hidden="true"></i>서버옆 AI</span>
+            <span class="chat-scope">사내 전용</span>
           </div>
-
-          <div class="chat-window">
-            <div class="chat-head">
-              <div class="chat-id">
-                <span class="chat-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-spark"/></svg></span>
-                <span class="chat-name"><strong>서버옆 AI</strong><small><i class="status-dot" aria-hidden="true"></i>사내 문서 기반 · 오프라인</small></span>
-              </div>
-              <span class="chat-lock"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="9" width="11" height="8" rx="2"/><path d="M7 9V6.8a3 3 0 0 1 6 0V9"/></svg>사내 전용</span>
+          <div class="chat-body" role="group" aria-label="견적서 초안 예시">
+            <div class="msg user">
+              <span class="who">김신입, 입사 3일차</span>
+              <div class="bubble">작년에 한빛정밀에 낸 서버 견적서 기준으로 이번 견적 초안 잡아 주세요.</div>
             </div>
-
-            <!-- 시나리오 1 -->
-            <div class="chat-body" id="cpanel-1" role="tabpanel" aria-labelledby="ctab-1" tabindex="0">
-              <div class="msg user">
-                <div class="bubble"><span class="who">직원</span>삼성 노트북 30대 납품 견적서 초안 써 줘.</div>
-              </div>
-              <div class="msg ai">
-                <span class="ai-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-spark"/></svg></span>
-                <div class="ai-bubble">
-                  <p><strong>회사 견적서 양식 그대로 초안을 잡았어요.</strong> 사양·수량·단가는 최신 단가표를 참고했고, 최종 금액은 원본과 한 번 더 확인해 주세요.</p>
-                  <div class="docs">
-                    <span class="docs-label">참고한 사내 문서</span>
-                    <span class="doc-chip"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-file"/></svg>2026_납품견적_양식.xlsx</span>
-                    <span class="doc-chip"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-file"/></svg>노트북_사양_단가표.xlsx</span>
-                  </div>
+            <div class="msg ai">
+              <span class="who">서버옆 AI</span>
+              <div class="ai-bubble">
+                <p>회사 문서에서 한빛정밀 견적서 3건을 찾았어요. 가장 최근 구성으로 초안을 만들었어요.</p>
+                <div class="quote-table" role="table" aria-label="견적 초안 예시">
+                  <div class="qt-row qt-head" role="row"><span role="columnheader">품목</span><span role="columnheader">수량</span><span role="columnheader">상태</span></div>
+                  <div class="qt-row" role="row"><span role="cell">랙 서버 본체</span><span role="cell">1</span><span class="qt-warn" role="cell">가격 확인</span></div>
+                  <div class="qt-row" role="row"><span role="cell">SSD 2TB</span><span role="cell">4</span><span class="qt-warn" role="cell">가격 확인</span></div>
+                  <div class="qt-row" role="row"><span role="cell">설치·이전 작업</span><span role="cell">1식</span><span role="cell">작년과 같음</span></div>
                 </div>
-              </div>
-            </div>
-
-            <!-- 시나리오 2 -->
-            <div class="chat-body" id="cpanel-2" role="tabpanel" aria-labelledby="ctab-2" tabindex="0" hidden>
-              <div class="msg user">
-                <div class="bubble"><span class="who">직원</span>A/S 접수받을 때 고객한테 뭐라고 안내해?</div>
-              </div>
-              <div class="msg ai">
-                <span class="ai-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-spark"/></svg></span>
-                <div class="ai-bubble">
-                  <p><strong>A/S 안내 매뉴얼의 응대 순서대로 답하면 돼요.</strong> 먼저 접수 내용을 확인하고, 방문 가능 일정과 접수 번호를 안내해 주세요.</p>
-                  <div class="docs">
-                    <span class="docs-label">참고한 사내 문서</span>
-                    <span class="doc-chip"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-file"/></svg>AS_고객응대_매뉴얼.pdf</span>
-                    <span class="doc-chip"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-file"/></svg>자주묻는질문_2026.docx</span>
-                  </div>
+                <div class="src-chips" aria-label="참고한 사내 문서">
+                  <span class="src-chip">견적서_한빛정밀_2025-11</span>
+                  <span class="src-chip">품의서_서버교체</span>
+                  <span class="src-chip">+1건</span>
                 </div>
+                <p class="ai-note">금액과 수량은 원본과 꼭 대조해 주세요. 올해 단가는 부장님 확인이 필요해요.</p>
               </div>
             </div>
-
-            <!-- 시나리오 3 -->
-            <div class="chat-body" id="cpanel-3" role="tabpanel" aria-labelledby="ctab-3" tabindex="0" hidden>
-              <div class="msg user">
-                <div class="bubble"><span class="who">직원</span>인터넷 선을 뽑아도 똑같이 답해?</div>
-              </div>
-              <div class="msg ai">
-                <span class="ai-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-spark"/></svg></span>
-                <div class="ai-bubble">
-                  <p><strong>네, 똑같이 답합니다.</strong> 문서 검색과 답변 모두 사무실 안 AI 서버에서만 처리돼요. 외부로 나가는 데이터는 없고, 제외해 둔 급여 폴더는 아예 읽지 않습니다.</p>
-                  <div class="docs">
-                    <span class="docs-label">확인 결과</span>
-                    <span class="doc-chip secure"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-shield"/></svg>외부 전송 0건</span>
-                    <span class="doc-chip"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-file"/></svg>보안_설정_요약.txt</span>
-                  </div>
-                </div>
-              </div>
+            <div class="msg user">
+              <span class="who">김신입</span>
+              <div class="bubble">네, 부장님께 확인받고 보낼게요.</div>
             </div>
-
-            <div class="chat-foot" aria-hidden="true">
-              <span class="chat-field">무엇이든 물어보세요</span>
-              <span class="chat-send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
-            </div>
+          </div>
+          <div class="chat-foot">
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="9" width="11" height="8" rx="2"/><path d="M7 9V6.8a3 3 0 0 1 6 0V9"/></svg>
+            이 답은 회사 안 서버에서 만들었어요. 인터넷으로 보낸 자료 없음.
           </div>
         </div>
-        <span class="mock-float"><span class="pulse-dot" aria-hidden="true"></span>LAN 연결 <b>끊김</b> · 서버옆 AI <b>작동 중</b></span>
       </div>
     </div>
   </div>
 
-  <!-- 핵심 가치 3가지 -->
-  <section class="values" aria-labelledby="values-h">
+  <!-- 사내 AI 서버 블랙 섀시 일러스트 -->
+  <div class="rig-block">
     <div class="wrap">
-      <div class="sec-head">
-        <h2 id="values-h">왜 서버옆 AI인가</h2>
-        <p>회사 밖으로 자료를 보내지 않아도, 직원 누구나 회사 문서를 찾아 씁니다.</p>
+      <div class="rig">
+        <svg viewBox="0 0 600 104" role="img" aria-label="검은색 사내 AI 서버 섀시, 빨간 LED 점">
+          <rect x="0" y="4" width="600" height="96" rx="10" fill="#0A0A0A"/>
+          <rect x="26" y="30" width="120" height="8" rx="2" fill="#5f5f5f"/>
+          <rect x="26" y="46" width="164" height="8" rx="2" fill="#8a8a8a"/>
+          <rect x="26" y="62" width="92" height="8" rx="2" fill="#494949"/>
+          <text x="486" y="58" text-anchor="end" fill="#ffffff" font-size="22" font-weight="800" letter-spacing="-0.5" font-family="Pretendard, 'Apple SD Gothic Neo', sans-serif">사내 AI 서버</text>
+          <circle cx="548" cy="51" r="10" fill="#DC2626"/>
+        </svg>
+        <p class="rig-caption">화면 속 이름과 문서는 예시예요.</p>
       </div>
-      <div class="value-grid">
-        <article class="value">
-          <svg class="value-ico" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 5l12 4.5v9.3c0 7.6-4.9 12.2-12 15.2-7.1-3-12-7.6-12-15.2v-9.3L20 5z"/>
-            <rect x="15" y="18.6" width="10" height="8" rx="2"/>
-            <path d="M17.2 18.6v-2.2a2.8 2.8 0 0 1 5.6 0v2.2"/>
-          </svg>
-          <h3>100% 사내 오프라인 보안</h3>
-          <p>AI가 사무실 안 장비에서만 돌아갑니다. 문서와 대화는 그 장비에만 저장되고, 랜선을 뽑아도 그대로 작동합니다. 고객사끼리 데이터는 절대 섞이지 않습니다.</p>
-          <span class="value-line">랜선을 뽑아도 작동 · 고객사 간 데이터 분리</span>
-        </article>
+    </div>
+  </div>
 
-        <article class="value">
-          <svg class="value-ico" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M11 5.5h12.5L30 12v16a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3V8.5a3 3 0 0 1 3-3z"/>
-            <path d="M23.5 5.5V12H30"/>
-            <path d="M13 18.5h9M13 23.5h6"/>
-            <path d="M30.5 25l1.1 2.9 2.9 1.1-2.9 1.1-1.1 2.9-1.1-2.9-2.9-1.1 2.9-1.1 1.1-2.9z"/>
-          </svg>
-          <h3>우리 회사 문서 기반 답변</h3>
-          <p>견적서, 품의서, 작업지시서… 우리 회사 양식과 문서를 찾아 읽고 답합니다. 답변에는 참고한 사내 문서를 함께 보여 줘 바로 확인할 수 있습니다.</p>
-          <span class="value-line">견적서 · 품의서 · 작업지시서 + 참고 문서 표시</span>
-        </article>
-
-        <article class="value">
-          <svg class="value-ico" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12.5a3 3 0 0 1 3-3h7.5l3.2 3.8H32a3 3 0 0 1 3 3V29a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V12.5z"/>
-            <rect x="15.5" y="21" width="10" height="8" rx="2"/>
-            <path d="M17.5 21v-2.2a3 3 0 0 1 6 0V21"/>
-          </svg>
-          <h3>폴더별 접근 권한 분리</h3>
-          <p>인사·급여처럼 민감한 폴더는 AI가 읽을 폴더에서 빼 둘 수 있습니다. 거래처 담당자 연락처도 볼 권한이 있는 직원만 보게 나눌 수 있습니다.</p>
-          <span class="value-line">인사 · 급여 폴더는 읽지 않게 제외 가능</span>
-        </article>
+  <!-- 반전 블랙 컨트라스트 섹션 -->
+  <section class="contrast" aria-labelledby="contrast-h">
+    <div class="wrap contrast-grid">
+      <div class="contrast-left">
+        <h2 id="contrast-h">부장님이 그만두면,<br>견적서 쓰는 법도 같이 나갑니다</h2>
+        <div class="contrast-cta">
+          <a class="btn btn-light" href="#/work">무엇을 해 주나요
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-outline-light" href="#/plans">설치 방식과 요금</a>
+        </div>
+      </div>
+      <div class="contrast-right">
+        <div class="contrast-rule" aria-hidden="true"></div>
+        <div class="contrast-list">
+          <article class="contrast-item">
+            <h3>신입은 매번 선배를 붙잡고 묻습니다</h3>
+            <p>작년엔 어떻게 냈는지, 그 거래처는 무엇을 싫어하는지. 선배의 시간이 하루에 몇 번씩 끊깁니다.</p>
+          </article>
+          <article class="contrast-item">
+            <h3>문서는 있는데 아무도 못 찾습니다</h3>
+            <p>견적서, 품의서, 거래처 자료가 개인 PC와 메신저에 흩어져 있습니다.</p>
+          </article>
+          <article class="contrast-item">
+            <h3>바깥 AI에 회사 자료를 넣기는 불안합니다</h3>
+            <p>거래처 단가와 계약 내용을 외부 서비스에 올려도 되는지, 누구도 자신 있게 답하지 못합니다.</p>
+          </article>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 다음 페이지로 -->
-  <section class="next-sec" aria-labelledby="next-h">
-    <div class="wrap next-grid">
-      <div class="next-intro">
-        <h2 id="next-h">다음으로 볼 내용</h2>
-        <p>궁금한 페이지를 골라 바로 열어 보세요.</p>
-      </div>
-      <div class="next-list">
-        <a class="next-row" href="#/compare">
-          <span>
-            <span class="k">비교 · 특징</span>
-            <strong>외부 클라우드 AI vs 서버옆 AI</strong>
-            <small>데이터 유출부터 사내 양식 반영까지 항목별로 비교하고, 사내망 보안 구조를 확인합니다.</small>
-          </span>
-          <span class="next-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  <!-- 페이지 안내 인덱스 -->
+  <section class="index-sec" aria-labelledby="index-h">
+    <div class="wrap">
+      <div class="sec-rule" aria-hidden="true"></div>
+      <span class="eyebrow">다음으로 볼 내용</span>
+      <h2 id="index-h">페이지 안내</h2>
+      <div class="index-list">
+        <a class="index-row" href="#/work">
+          <span class="index-num" aria-hidden="true">02</span>
+          <span><strong>하는 일</strong><p>견적서·품의서·거래처 자료를 찾아 초안을 씁니다. 외부 클라우드 AI와의 비교표도 확인하세요.</p></span>
+          <span class="index-arrow" aria-hidden="true">→</span>
         </a>
-        <a class="next-row" href="#/plans">
-          <span>
-            <span class="k">설치 · 요금</span>
-            <strong>설치 방식과 요금</strong>
-            <small>기존 서버 연동형, 소형 올인원 패키지, 맥 스튜디오 저소음형. 회사당 관리비입니다.</small>
-          </span>
-          <span class="next-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <a class="index-row" href="#/security">
+          <span class="index-num" aria-hidden="true">03</span>
+          <span><strong>자료 보안</strong><p>회사 자료가 밖으로 나가지 않는 구조와 세 가지 원칙을 다이어그램으로 확인하세요.</p></span>
+          <span class="index-arrow" aria-hidden="true">→</span>
         </a>
-        <a class="next-row" href="#/process">
-          <span>
-            <span class="k">도입 절차</span>
-            <strong>10분 데모 → 4주 시범 → 본계약</strong>
-            <small>큰 계약부터 하지 않습니다. 4주 동안 직접 써 보고 결정하세요.</small>
-          </span>
-          <span class="next-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <a class="index-row" href="#/plans">
+          <span class="index-num" aria-hidden="true">04</span>
+          <span><strong>설치 방식</strong><p>서버가 없는 10명 이하 회사, 이미 서버가 있는 회사. 요금표와 비용 구성을 확인하세요.</p></span>
+          <span class="index-arrow" aria-hidden="true">→</span>
         </a>
-        <a class="next-row" href="#/faq">
-          <span>
-            <span class="k">자주 묻는 질문</span>
-            <strong>자주 묻는 질문</strong>
-            <small>ChatGPT·Copilot과의 차이, 자료 보안, 요금, 장비 고장까지 한곳에서 찾아보세요.</small>
-          </span>
-          <span class="next-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <a class="index-row" href="#/process">
+          <span class="index-num" aria-hidden="true">05</span>
+          <span><strong>도입 순서</strong><p>상담부터 매달 관리까지 5단계. 큰 계약 없이 4주 시범 도입부터 시작합니다.</p></span>
+          <span class="index-arrow" aria-hidden="true">→</span>
         </a>
-        <a class="next-row" href="#/demo">
-          <span>
-            <span class="k">데모 신청</span>
-            <strong>매장에서 직접 보여 드립니다</strong>
-            <small>10분이면 충분합니다. 문의 내용을 적어 추천 플랜을 확인해 보세요.</small>
-          </span>
-          <span class="next-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <a class="index-row" href="#/faq">
+          <span class="index-num" aria-hidden="true">06</span>
+          <span><strong>질문</strong><p>ChatGPT·Copilot과의 차이, 자료 보안, 한글 파일, 요금을 한곳에서 찾아보세요.</p></span>
+          <span class="index-arrow" aria-hidden="true">→</span>
         </a>
-      </div>
-
-      <div class="cta-band">
-        <div>
-          <strong>10분이면 충분합니다.</strong>
-          <p>매장에서 직접 쓰는 장비로 보여 드리거나, 회사로 찾아가 보여 드립니다.</p>
-        </div>
-        <div class="cta-band-actions">
-          <a class="btn btn-primary" href="#/demo">데모 신청하기</a>
-          <a class="btn btn-ghost" href="tel:027801444">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L4 20l1-4.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
-            02-780-1444 전화하기
-          </a>
-        </div>
+        <a class="index-row" href="#/demo">
+          <span class="index-num" aria-hidden="true">07</span>
+          <span><strong>시범 도입 상담</strong><p>먼저 매장에서 직접 물어보세요. 4주 시범 도입을 함께 계획합니다.</p></span>
+          <span class="index-arrow" aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
   </section>
 </section>
 
-<!-- ═══════════ 비교·특징 (#/compare) ═══════════ -->
-<section class="page" id="page-compare" data-page="compare" aria-labelledby="compare-h" tabindex="-1" hidden>
+<!-- ═══════════ 하는 일 (#/work) ═══════════ -->
+<section class="page" id="page-work" data-page="work" aria-labelledby="work-h" tabindex="-1" hidden>
   <div class="page-head">
-    <div class="wrap"><div class="page-head-in">
-      <span class="page-eyebrow">비교 · 특징</span>
-      <h2 id="compare-h">외부 클라우드 AI vs 서버옆 AI</h2>
-      <p>같은 질문을 해도, 회사 자료를 대하는 방식은 완전히 다릅니다.</p>
-    </div></div>
+    <div class="wrap head-split">
+      <div class="head-copy">
+        <span class="eyebrow">하는 일</span>
+        <h2 id="work-h">회사 문서를 찾아 주고,<br>초안을 써 줍니다</h2>
+      </div>
+      <p>직원은 평소 메신저처럼 묻기만 하면 됩니다. 서버옆 AI는 회사가 정한 폴더 안에서만 답을 찾고, 어떤 문서를 봤는지 함께 보여 줍니다.</p>
+    </div>
   </div>
 
   <div class="page-block">
     <div class="wrap">
+      <div class="use-list">
+        <article class="use-item">
+          <div class="ask-box">
+            <span class="ask-label">이렇게 묻습니다</span>
+            <p class="ask-q">“대성상사 작년 견적서 기준으로 올해 견적 초안 만들어 줘”</p>
+          </div>
+          <h3>견적서</h3>
+          <p>지난 견적서를 찾아 같은 구성으로 초안을 만듭니다. 단가와 수량은 사람이 원본과 대조합니다.</p>
+        </article>
+
+        <article class="use-item">
+          <div class="ask-box">
+            <span class="ask-label">이렇게 묻습니다</span>
+            <p class="ask-q">“장비 교체 품의서, 지난번 양식대로 써 줘”</p>
+          </div>
+          <h3>품의서·보고서</h3>
+          <p>회사 양식과 말투에 맞춘 초안을 만듭니다. 결재는 지금처럼 사람이 합니다.</p>
+        </article>
+
+        <article class="use-item">
+          <div class="ask-box">
+            <span class="ask-label">이렇게 묻습니다</span>
+            <p class="ask-q">“이 거래처 납품할 때 주의할 점 정리해 줘”</p>
+          </div>
+          <h3>거래처 자료</h3>
+          <p>흩어진 메일과 문서에서 거래처별 이력과 약속을 모아 보여 줍니다.</p>
+        </article>
+      </div>
+      <p class="tiny-note">질문 속 회사 이름은 예시입니다.</p>
+
+      <div class="principle-box">
+        <p><strong>AI는 꺼내 주고, 판단은 사람이 합니다.</strong> 서버옆 AI는 신입이 부장의 경험을 빌려 쓰게 해 주는 도구입니다.<span class="p-strong">결재와 최종 확인은 지금처럼 사람이 합니다.</span></p>
+      </div>
+    </div>
+  </div>
+
+  <section class="cmp-sec" aria-labelledby="cmp-h">
+    <div class="wrap">
+      <span class="eyebrow">외부 클라우드 AI vs 서버옆 AI</span>
+      <h2 id="cmp-h">같은 질문을 해도,<br>자료를 대하는 방식은 다릅니다</h2>
+      <p class="lead">회사 밖으로 자료를 보내지 않고, 우리 회사 양식 그대로 일합니다.</p>
+
       <div class="cmp-table" role="table" aria-label="외부 클라우드 AI와 서버옆 AI 비교">
         <div class="cmp-thead" role="row">
           <div class="cmp-th cmp-th-old" role="columnheader">
-            <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 30h17a7 7 0 0 0 1-13.9A10 10 0 0 0 10.6 18 6 6 0 0 0 12 30z"/></svg>
+            <svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 30h17a7 7 0 0 0 1-13.9A10 10 0 0 0 10.6 18 6 6 0 0 0 12 30z"/></svg>
             외부 클라우드 AI
           </div>
           <div class="cmp-th cmp-th-new" role="columnheader">
-            <span class="th-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-spark"/></svg></span>
             서버옆 AI
-            <span class="pill">사내 전용</span>
+            <span class="pill pill-rec">사내 전용</span>
           </div>
         </div>
 
         <div class="cmp-row" role="row">
           <div class="cmp-cell cmp-cell-old" role="cell">
             <span class="cmp-tag">외부 클라우드 AI</span>
-            <strong><span class="cmp-mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></span>데이터 유출</strong>
+            <strong><span class="cmp-mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></span>데이터 유출</strong>
             <p>회사 문서와 질문이 외부 서버로 전송됩니다.</p>
           </div>
           <div class="cmp-cell cmp-cell-new" role="cell">
             <span class="cmp-tag">서버옆 AI</span>
-            <strong><span class="cmp-mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.8l4 4 8-9"/></svg></span>데이터 유출 0건</strong>
+            <strong><span class="cmp-mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.8l4 4 8-9"/></svg></span>데이터 유출 0건</strong>
             <p>사내 장비에서만 처리합니다. 밖으로 나가는 데이터는 0건입니다.</p>
           </div>
         </div>
@@ -908,12 +842,12 @@ textarea.inp{min-height:110px;resize:vertical}
         <div class="cmp-row" role="row">
           <div class="cmp-cell cmp-cell-old" role="cell">
             <span class="cmp-tag">외부 클라우드 AI</span>
-            <strong><span class="cmp-mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></span>인원당 요금</strong>
+            <strong><span class="cmp-mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></span>인원당 요금</strong>
             <p>사람이 늘수록 매달 내는 비용도 함께 늘어납니다.</p>
           </div>
           <div class="cmp-cell cmp-cell-new" role="cell">
             <span class="cmp-tag">서버옆 AI</span>
-            <strong><span class="cmp-mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.8l4 4 8-9"/></svg></span>회사당 정액 관리</strong>
+            <strong><span class="cmp-mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.8l4 4 8-9"/></svg></span>회사당 정액 관리</strong>
             <p>인원수가 늘어도 월 관리비는 그대로입니다.</p>
           </div>
         </div>
@@ -921,12 +855,12 @@ textarea.inp{min-height:110px;resize:vertical}
         <div class="cmp-row" role="row">
           <div class="cmp-cell cmp-cell-old" role="cell">
             <span class="cmp-tag">외부 클라우드 AI</span>
-            <strong><span class="cmp-mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></span>사내 양식 반영</strong>
+            <strong><span class="cmp-mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></span>사내 양식 반영</strong>
             <p>범용 답변이라 우리 회사 견적서 양식과 따로 놉니다.</p>
           </div>
           <div class="cmp-cell cmp-cell-new" role="cell">
             <span class="cmp-tag">서버옆 AI</span>
-            <strong><span class="cmp-mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.8l4 4 8-9"/></svg></span>사내 양식 반영</strong>
+            <strong><span class="cmp-mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.8l4 4 8-9"/></svg></span>사내 양식 반영</strong>
             <p>우리 회사 견적서·품의서 양식 그대로 초안을 만듭니다.</p>
           </div>
         </div>
@@ -934,76 +868,126 @@ textarea.inp{min-height:110px;resize:vertical}
         <div class="cmp-row" role="row">
           <div class="cmp-cell cmp-cell-old" role="cell">
             <span class="cmp-tag">외부 클라우드 AI</span>
-            <strong><span class="cmp-mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></span>퇴사자 노하우</strong>
+            <strong><span class="cmp-mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></span>퇴사자 노하우</strong>
             <p>직원이 그만두면 개인 계정과 함께 사라집니다.</p>
           </div>
           <div class="cmp-cell cmp-cell-new" role="cell">
             <span class="cmp-tag">서버옆 AI</span>
-            <strong><span class="cmp-mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.8l4 4 8-9"/></svg></span>노하우 보존</strong>
+            <strong><span class="cmp-mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.8l4 4 8-9"/></svg></span>노하우 보존</strong>
             <p>노하우가 회사 문서에 남아, 신입도 첫날부터 그대로 씁니다.</p>
           </div>
         </div>
       </div>
 
-      <!-- 보안 구조 다이어그램 -->
-      <div class="arch">
-        <div class="arch-head">
-          <h3>모든 처리는 사내망 안에서</h3>
-          <span>사내 사무실 · 사내망 기준</span>
-        </div>
-        <div class="arch-zone">
-          <span class="arch-zone-label"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.4l6 2.2v4.5c0 3.8-2.5 6.1-6 7.5-3.5-1.4-6-3.7-6-7.5V4.6l6-2.2z"/></svg>사내 사무실 · 사내망</span>
-          <div class="arch-flow">
-            <div class="arch-node">
-              <span class="arch-node-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
-              <strong>직원 PC · 브라우저</strong>
-              <small>사내에서 질문하고 답변을 받습니다.</small>
-            </div>
-            <div class="arch-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-              <small>질문</small>
-            </div>
-            <div class="arch-node is-ai">
-              <span class="arch-node-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-spark"/></svg></span>
-              <strong>서버옆 AI 서버</strong>
-              <small>AI가 사무실 안 장비에서만 돌아갑니다.</small>
-            </div>
-            <div class="arch-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg>
-              <small>문서 찾기</small>
-            </div>
-            <div class="arch-node">
-              <span class="arch-node-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h4.2l2 2.4H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8z"/></svg></span>
-              <strong>기존 서버 · 공유 폴더</strong>
-              <small>지금 쓰시는 서버는 그대로 두고 연결합니다.</small>
-            </div>
-          </div>
-          <div class="arch-extra">
-            <span class="arch-chip"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l4 4 8-9"/></svg>문서와 대화는 사내 장비에만 저장</span>
-            <span class="arch-chip"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l4 4 8-9"/></svg>랜선을 뽑아도 그대로 작동</span>
-            <span class="arch-chip is-lock"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="9" width="11" height="8" rx="2"/><path d="M7 9V6.8a3 3 0 0 1 6 0V9"/></svg>인사·급여 폴더는 AI가 읽지 않게 제외 가능</span>
-          </div>
-        </div>
-        <div class="arch-out">
-          <span class="arch-block"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.4l6 2.2v4.5c0 3.8-2.5 6.1-6 7.5-3.5-1.4-6-3.7-6-7.5V4.6l6-2.2z"/><path d="M7.2 9.8l2 2 3.7-4"/></svg>밖으로 나가는 데이터 0건</span>
-          <span class="arch-cloud"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 30h17a7 7 0 0 0 1-13.9A10 10 0 0 0 10.6 18 6 6 0 0 0 12 30z"/></svg>외부 인터넷 · 클라우드 AI (외부 전송 0건)</span>
-        </div>
-        <p class="arch-note">고객사끼리 데이터는 절대 섞이지 않습니다.</p>
-      </div>
-
-      <ul class="tag-row" aria-label="핵심 특장점">
-        <li><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l4 4 8-9"/></svg>100% 사내 오프라인 보안</li>
-        <li><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l4 4 8-9"/></svg>우리 회사 문서 기반 답변</li>
-        <li><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l4 4 8-9"/></svg>폴더별 접근 권한 분리</li>
-      </ul>
-
       <div class="next-links">
         <span class="nl-label">다음 단계</span>
         <div class="nl-set">
+          <a class="btn btn-ghost" href="#/security">자료 보안 보기
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
           <a class="btn btn-ghost" href="#/plans">설치 방식·요금 보기
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-primary" href="#/demo">데모 신청하기
+          <a class="btn btn-primary" href="#/demo">4주 시범 도입 상담하기
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ═══════════ 자료 보안 (#/security) ═══════════ -->
+<section class="page" id="page-security" data-page="security" aria-labelledby="security-h" tabindex="-1" hidden>
+  <div class="page-head">
+    <div class="wrap head-split">
+      <div class="head-copy">
+        <span class="eyebrow">자료 보안</span>
+        <h2 id="security-h">회사 자료가 밖으로<br>나가지 않는 구조</h2>
+      </div>
+      <p>AI가 회사 안 서버에서 돌아갑니다. 질문도, 문서도, 답도 사무실 네트워크 안에서 끝납니다.</p>
+    </div>
+  </div>
+
+  <div class="security-block">
+    <div class="wrap">
+      <div class="arch" role="img" aria-label="우리 회사 사무실 안에서 직원 PC가 사내망으로 사내 AI 서버에 연결되고, 서버가 회사 문서 폴더를 읽기만 합니다. 외부 AI 서비스로는 보내지 않습니다.">
+        <div class="arch-zone">
+          <span class="arch-zone-label">우리 회사 사무실</span>
+          <div class="arch-blockout">
+            <span class="arch-x" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg></span>
+            외부 AI 서비스로 보내지 않아요
+          </div>
+          <div class="arch-cut" aria-hidden="true"></div>
+          <div class="arch-flow">
+            <div class="arch-node">
+              <svg class="arch-ico" viewBox="0 0 120 84" aria-hidden="true">
+                <rect x="14" y="6" width="92" height="58" rx="4" fill="#ffffff" stroke="#0A0A0A" stroke-width="4"/>
+                <rect x="30" y="22" width="38" height="6" fill="#0A0A0A"/>
+                <rect x="30" y="35" width="54" height="5" fill="#9a9a9a"/>
+                <rect x="30" y="46" width="28" height="5" fill="#9a9a9a"/>
+                <rect x="52" y="64" width="16" height="10" fill="#0A0A0A"/>
+                <rect x="34" y="74" width="52" height="5" rx="2" fill="#0A0A0A"/>
+              </svg>
+              <strong>직원 PC</strong>
+              <small>직원별 계정으로 로그인</small>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">
+              <span class="arch-arrow-label">사내망</span>
+              <svg viewBox="0 0 60 16" fill="none"><path d="M2 8h50M44 2l8 6-8 6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="arch-node">
+              <svg class="arch-ico" viewBox="0 0 160 84" aria-hidden="true">
+                <rect x="4" y="12" width="152" height="58" rx="6" fill="#0A0A0A"/>
+                <rect x="20" y="28" width="46" height="5" fill="#6a6a6a"/>
+                <rect x="20" y="40" width="64" height="5" fill="#8a8a8a"/>
+                <rect x="20" y="52" width="36" height="5" fill="#4f4f4f"/>
+                <circle cx="136" cy="41" r="7" fill="#DC2626"/>
+              </svg>
+              <strong>사내 AI 서버</strong>
+              <small>AI 모델과 채팅 화면이 여기서 돌아가요</small>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">
+              <span class="arch-arrow-label">읽기만</span>
+              <svg viewBox="0 0 60 16" fill="none"><path d="M2 8h50M44 2l8 6-8 6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="arch-node">
+              <svg class="arch-ico" viewBox="0 0 120 84" aria-hidden="true">
+                <path d="M14 20a4 4 0 0 1 4-4h24l8 9h52a4 4 0 0 1 4 4v36a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V20z" fill="#f4f4f4" stroke="#0A0A0A" stroke-width="4" stroke-linejoin="round"/>
+                <rect x="34" y="40" width="50" height="5" fill="#0A0A0A"/>
+                <rect x="34" y="52" width="36" height="5" fill="#8a8a8a"/>
+              </svg>
+              <strong>회사 문서 폴더</strong>
+              <small>AI가 읽을 폴더만 정해요</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="principles">
+        <article class="principle">
+          <h3>인터넷 밖으로 안 나갑니다</h3>
+          <p>AI 모델이 회사 서버 안에서 돌아가서, 질문과 문서를 외부 AI 회사로 보내지 않습니다. 랜선을 뽑아도 작동합니다.</p>
+        </article>
+        <article class="principle">
+          <h3>읽을 폴더는 회사가 정합니다</h3>
+          <p>처음 설치할 때 AI가 읽을 폴더를 함께 정합니다. 인사·급여 폴더는 넣지 않습니다.</p>
+        </article>
+        <article class="principle">
+          <h3>직원마다 계정이 따로 있습니다</h3>
+          <p>누가 무엇을 물었는지 회사 안에 기록이 남고, 퇴사자 계정은 바로 닫습니다.</p>
+        </article>
+      </div>
+      <div class="next-links">
+        <span class="nl-label">다음 단계</span>
+        <div class="nl-set">
+          <a class="btn btn-ghost" href="#/work">하는 일 보기
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#/plans">설치 방식·요금 보기
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-primary" href="#/demo">4주 시범 도입 상담하기
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
@@ -1015,91 +999,74 @@ textarea.inp{min-height:110px;resize:vertical}
 <!-- ═══════════ 설치·요금 (#/plans) ═══════════ -->
 <section class="page" id="page-plans" data-page="plans" aria-labelledby="plans-h" tabindex="-1" hidden>
   <div class="plans-banner">
-    <div class="wrap">
-      <span class="page-eyebrow">설치 · 요금</span>
-      <h2 id="plans-h">회사에 맞는 설치 방식</h2>
-      <p>서버가 있든 없든, 지금 환경 그대로 시작할 수 있습니다.</p>
+    <div class="wrap head-split">
+      <div class="head-copy">
+        <span class="eyebrow on-dark">설치 방식 · 요금</span>
+        <h2 id="plans-h">회사 상황에 맞춰 설치합니다</h2>
+      </div>
+      <p>서버가 없는 작은 회사도, 이미 서버를 쓰는 회사도 지금 쓰는 방식을 크게 바꾸지 않습니다.</p>
     </div>
   </div>
 
-  <div class="page-block">
+  <section class="setup-sec" aria-label="회사 상황별 설치 방식">
     <div class="wrap">
-      <div class="setup-grid">
-        <article class="setup-card is-rec">
-          <div class="setup-top">
-            <svg class="setup-ico" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="4" y="5" width="13" height="22" rx="3"/>
-              <path d="M8 11h5M8 16h5"/>
-              <circle cx="8.6" cy="22.4" r="1.2" fill="currentColor" stroke="none"/>
-              <rect x="20" y="11" width="8" height="16" rx="2.5"/>
-              <path d="M23 16h2M23 20h2"/>
-            </svg>
-            <h3>기존 서버 연동형</h3>
-            <span class="pill pill-rec">권장</span>
-          </div>
-          <p class="setup-desc">지금 쓰시는 서버는 그대로 두고, 옆에 AI 서버 한 대만 붙입니다. 공유 폴더를 연결하면 하던 방식 그대로 시작할 수 있습니다.</p>
-          <dl class="setup-spec">
-            <div><dt>추천 대상</dt><dd>서버·NAS가 있는 회사</dd></div>
-            <div><dt>규모</dt><dd>10~50명</dd></div>
-            <div><dt>구성</dt><dd>AI PC + 기존 공유 폴더 연결</dd></div>
-          </dl>
+      <div class="split-card">
+        <article class="split-col">
+          <span class="tag-dark">서버가 없는 10명 이하 회사</span>
+          <h3>파일 보관, 매일 백업, AI를 한 대로</h3>
+          <p>흩어진 파일을 한곳에 모으고 매일 자동으로 백업하는 것부터 시작합니다. AI는 그 위에 얹는 기능이에요.</p>
+          <ul class="dash-list">
+            <li>AI 장비 한 대가 공용 파일 저장소 역할도 함께</li>
+            <li>외장 디스크나 작은 NAS로 자동 백업</li>
+            <li>견적서 같은 문서 하나로 먼저 시작</li>
+          </ul>
+          <p class="split-quote">“직원이 그만둬도 견적서는 회사에 남고, 신입도 그 견적서로 바로 일합니다.”</p>
         </article>
 
-        <article class="setup-card">
-          <div class="setup-top">
-            <svg class="setup-ico" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="4" y="6" width="24" height="16" rx="3"/>
-              <path d="M12 27h8M16 22v5"/>
-              <path d="M10 14.5l3 3 5.5-6"/>
-            </svg>
-            <h3>소형 올인원 패키지</h3>
-            <span class="pill pill-plain">10명 이하</span>
-          </div>
-          <p class="setup-desc">AI PC 한 대로 파일 정리, 매일 자동 백업, 사내 AI를 한 번에 해결합니다. 직원이 그만둬도 견적서는 회사에 남습니다.</p>
-          <dl class="setup-spec">
-            <div><dt>추천 대상</dt><dd>서버가 없는 10명 이하 회사</dd></div>
-            <div><dt>구성</dt><dd>AI PC 1대 + 자동 백업</dd></div>
-            <div><dt>시작</dt><dd>매일 쓰는 문서 하나부터 연결</dd></div>
-          </dl>
-        </article>
-
-        <article class="setup-card">
-          <div class="setup-top">
-            <svg class="setup-ico" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="5" y="7" width="22" height="18" rx="5"/>
-              <circle cx="16" cy="16" r="2.6"/>
-              <path d="M16 21.5v1.8"/>
-            </svg>
-            <h3>맥 스튜디오 저소음형</h3>
-            <span class="pill pill-plain">조용한 사무실</span>
-          </div>
-          <p class="setup-desc">사무실이 조용해야 하거나 디자인·문서 작업이 많은 회사에 맞는 저소음·저전력 구성입니다. PC 서버와 같은 사내 AI를 맥 스튜디오에서 돌립니다.</p>
-          <dl class="setup-spec">
-            <div><dt>추천 대상</dt><dd>조용한 사무실 · 디자인·문서 회사</dd></div>
-            <div><dt>구성</dt><dd>Mac Studio (M5 Max · Ultra)</dd></div>
-            <div><dt>특징</dt><dd>낮은 소음과 전력 사용량</dd></div>
-          </dl>
+        <article class="split-col">
+          <span class="tag-dark">이미 서버가 있는 회사</span>
+          <h3>지금 쓰는 서버는 그대로, 옆에 AI 하나만</h3>
+          <p>기존 파일 서버나 NAS는 손대지 않습니다. 그래픽카드가 달린 AI 장비를 옆에 붙여 공유 폴더를 읽게 합니다.</p>
+          <ul class="dash-list">
+            <li>기존 서버와 데이터는 그대로 유지</li>
+            <li>AI 장비는 공유 폴더를 읽기 전용으로 연결</li>
+            <li>문제가 생겨도 기존 업무는 멈추지 않음</li>
+          </ul>
+          <p class="split-quote">“지금 쓰시는 서버는 그대로 두고, 옆에 AI 하나만 붙입니다.”</p>
         </article>
       </div>
-      <p class="setup-note">장비값이 한 번에 부담스러우시면 월 관리비에 나눠 내는 방법도 상담해 드립니다.</p>
+
+      <aside class="mac-card" aria-label="맥 스튜디오 저소음형 옵션">
+        <div>
+          <span class="tag-dark">조용한 사무실 · 디자인·문서 회사</span>
+          <h3>맥 스튜디오 저소음형</h3>
+          <p>사무실이 조용해야 하거나 디자인·문서 작업이 많은 회사에 맞는 저소음·저전력 구성입니다. PC 서버와 같은 사내 AI를 맥 스튜디오에서 돌립니다.</p>
+        </div>
+        <dl class="mac-spec">
+          <div><dt>추천 대상</dt><dd>조용한 사무실 · 디자인·문서 회사</dd></div>
+          <div><dt>구성</dt><dd>Mac Studio (M5 Max · Ultra)</dd></div>
+          <div><dt>특징</dt><dd>낮은 소음과 전력 사용량</dd></div>
+        </dl>
+      </aside>
     </div>
-  </div>
+  </section>
 
-  <div class="page-block-soft">
+  <section class="pricing-sec" aria-labelledby="pricing-h">
     <div class="wrap">
-      <div class="sec-head">
-        <h2 id="pricing-h">요금</h2>
-        <p>맞춤 견적 · 인원수 제한 없는 회사당 관리비. 인원당 과금은 없습니다 — 장비 한 대를 회사가 함께 씁니다.</p>
-      </div>
+      <div class="sec-rule" aria-hidden="true"></div>
+      <span class="eyebrow">요금</span>
+      <h2 id="pricing-h">회사당 관리비,<br>인원 제한 없음</h2>
+      <p class="lead">맞춤 견적 · 인원당 과금은 없습니다 — 장비 한 대를 회사가 함께 씁니다.</p>
+
       <div class="plans">
         <article class="plan">
           <h3 class="plan-name">Basic</h3>
           <p class="plan-for">10~20명 · 첫 도입에 맞는 기본 구성</p>
           <ul class="plan-list">
-            <li><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l4 4 8-9"/></svg>기본형 AI 서버</li>
-            <li><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l4 4 8-9"/></svg>문서 폴더 1개 연결 · 정리</li>
-            <li><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l4 4 8-9"/></svg>원격 점검</li>
-            <li><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l4 4 8-9"/></svg>설치 및 사용 교육 2회</li>
+            <li>기본형 AI 서버</li>
+            <li>문서 폴더 1개 연결 · 정리</li>
+            <li>원격 점검</li>
+            <li>설치 및 사용 교육 2회</li>
           </ul>
           <div class="plan-cta">
             <p class="plan-price"><strong>맞춤 견적</strong><span>회사당 관리비 · 인원 제한 없음</span></p>
@@ -1112,14 +1079,14 @@ textarea.inp{min-height:110px;resize:vertical}
           <h3 class="plan-name">Standard</h3>
           <p class="plan-for">20~50명 · 부서별 문서 운영</p>
           <ul class="plan-list">
-            <li><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l4 4 8-9"/></svg>표준형 AI 서버 또는 맥 스튜디오</li>
-            <li><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l4 4 8-9"/></svg>부서별 폴더 분리 · 접근 권한 설정</li>
-            <li><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l4 4 8-9"/></svg>틀린 답 월간 정리</li>
-            <li><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l4 4 8-9"/></svg>원격 점검 · 출장 지원</li>
+            <li>표준형 AI 서버 또는 맥 스튜디오</li>
+            <li>부서별 폴더 분리 · 접근 권한 설정</li>
+            <li>틀린 답 월간 정리</li>
+            <li>원격 점검 · 출장 지원</li>
           </ul>
           <div class="plan-cta">
             <p class="plan-price"><strong>맞춤 견적</strong><span>회사당 관리비 · 인원 제한 없음</span></p>
-            <a class="btn btn-primary btn-block" href="#/demo">상담 신청하기</a>
+            <a class="btn btn-red btn-block" href="#/demo">상담 신청하기</a>
           </div>
         </article>
 
@@ -1127,10 +1094,10 @@ textarea.inp{min-height:110px;resize:vertical}
           <h3 class="plan-name">Premium</h3>
           <p class="plan-for">50명 이상 · 전담 관리</p>
           <ul class="plan-list">
-            <li><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l4 4 8-9"/></svg>표준 구성 + NAS · UPS 백업</li>
-            <li><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l4 4 8-9"/></svg>분기별 말투 · 양식 맞춤</li>
-            <li><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l4 4 8-9"/></svg>새 모델 교체 및 적용</li>
-            <li><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l4 4 8-9"/></svg>정기 방문 점검</li>
+            <li>표준 구성 + NAS · UPS 백업</li>
+            <li>분기별 말투 · 양식 맞춤</li>
+            <li>새 모델 교체 및 적용</li>
+            <li>정기 방문 점검</li>
           </ul>
           <div class="plan-cta">
             <p class="plan-price"><strong>맞춤 견적</strong><span>회사당 관리비 · 인원 제한 없음</span></p>
@@ -1149,6 +1116,34 @@ textarea.inp{min-height:110px;resize:vertical}
           <span>장비값과 설치·교육이 설치비에 포함되고, 4주 시범 후 실제 사용에 맞춰 견적을 확정합니다.</span>
         </div>
       </div>
+
+      <div class="cost-box">
+        <h3>비용은 이렇게 나뉩니다</h3>
+        <dl class="cost-rows">
+          <div class="cost-row">
+            <dt>장비</dt>
+            <dd>AI 서버 PC 또는 맥 스튜디오, 필요하면 UPS·NAS</dd>
+            <dd class="cost-val">장비값 + 마진 · 맞춤 견적</dd>
+          </div>
+          <div class="cost-row">
+            <dt>설치비 (1회)</dt>
+            <dd>모델·채팅 화면 설치, 직원 계정, 문서 폴더 정리, 사용 교육 2회</dd>
+            <dd class="cost-val">1회 · 맞춤 견적</dd>
+          </div>
+          <div class="cost-row">
+            <dt>월 관리비</dt>
+            <dd>문서 정리, 틀린 답 고치기, 새 모델 교체, 백업과 점검</dd>
+            <dd class="cost-val">회사당 · 인원 제한 없음</dd>
+          </div>
+          <div class="cost-row">
+            <dt>4주 시범 도입</dt>
+            <dd>한 부서 5~10명, 문서 2~3종으로 먼저 사용</dd>
+            <dd class="cost-val">4주 후 견적 확정</dd>
+          </div>
+        </dl>
+        <p class="cost-note">AI 프로그램과 모델은 무료로 상업 이용이 가능한 공개 소프트웨어를 씁니다. 장비값은 월 관리비에 나눠 내는 방식도 상담할 수 있어요.</p>
+      </div>
+
       <p class="pricing-foot">참고: Copilot Business 1인 월 24,343원(2026년 12월 11일 마이크로소프트 한국 페이지 기준) — 30명이면 연 약 876만 원. 서버옆 AI는 회사당 관리비입니다.</p>
 
       <div class="next-links">
@@ -1157,56 +1152,87 @@ textarea.inp{min-height:110px;resize:vertical}
           <a class="btn btn-ghost" href="#/process">도입 절차 보기
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-primary" href="#/demo">데모 신청하기
+          <a class="btn btn-primary" href="#/demo">4주 시범 도입 상담하기
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 </section>
 
 <!-- ═══════════ 도입 절차 (#/process) ═══════════ -->
 <section class="page" id="page-process" data-page="process" aria-labelledby="process-h" tabindex="-1" hidden>
   <div class="page-head">
-    <div class="wrap"><div class="page-head-in">
-      <span class="page-eyebrow">도입 절차</span>
-      <h2 id="process-h">도입 절차</h2>
-      <p>큰 계약부터 하지 않습니다. 4주 동안 직접 써 보고 결정하세요.</p>
-    </div></div>
+    <div class="wrap">
+      <span class="eyebrow">도입 순서</span>
+      <h2 id="process-h">먼저 4주 써 보고<br>정하세요</h2>
+      <p>큰 계약부터 하지 않습니다. 컴투게더가 직접 방문해 설치하고, 이후 관리는 대부분 원격으로 합니다.</p>
+    </div>
   </div>
 
   <div class="page-block">
     <div class="wrap">
-      <ol class="timeline">
-        <li class="tl-item">
-          <span class="tl-dot" aria-hidden="true"></span>
-          <div class="tl-card">
-            <span class="tl-n" aria-hidden="true">01</span>
-            <span class="tl-meta">매장 또는 방문 · 10분</span>
-            <h3>10분 방문 데모</h3>
-            <p>사장님이 아시는 거래처 문서로 우리 회사 양식 그대로 초안이 나오는 걸 보여 드립니다. 랜선을 뽑고 작동하는 모습도 그 자리에서 확인하세요.</p>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div class="step-body">
+            <h3>상담</h3>
+            <p>어떤 문서를 가장 자주 찾는지, 서버가 있는지 여쭙습니다.</p>
           </div>
         </li>
-        <li class="tl-item">
-          <span class="tl-dot" aria-hidden="true"></span>
-          <div class="tl-card">
-            <span class="tl-n" aria-hidden="true">02</span>
-            <span class="tl-meta">부서 5~10명 · 문서 2~3종</span>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div class="step-body">
+            <h3>데모 보기</h3>
+            <p>컴투게더 매장에서 쓰는 화면으로 직접 물어보세요.</p>
+          </div>
+        </li>
+        <li class="step is-key">
+          <span class="step-num" aria-hidden="true">3</span>
+          <div class="step-body">
             <h3>4주 시범 도입</h3>
-            <p>견적서·작업지시서 같은 문서 2~3종만 먼저 넣고 매주 사용 현황을 함께 봅니다. 안 쓰이면 본계약 없이 마무리하셔도 됩니다.</p>
+            <p>한 부서, 한 가지 문서로 시작해 실제로 쓸모가 있는지 봅니다. 안 쓰이면 본계약 없이 마무리하셔도 됩니다.</p>
           </div>
         </li>
-        <li class="tl-item">
-          <span class="tl-dot" aria-hidden="true"></span>
-          <div class="tl-card">
-            <span class="tl-n" aria-hidden="true">03</span>
-            <span class="tl-meta">전담 매니저 · 정기 점검</span>
-            <h3>본계약 및 전담 관리</h3>
-            <p>시범 기간의 결과를 보고 설치비와 월 관리비를 정합니다. 이후 문서 정리, 답변 교정, 장비 관리는 전담 매니저가 맡아 드립니다.</p>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">4</span>
+          <div class="step-body">
+            <h3>설치와 교육</h3>
+            <p>장비 배치, 계정, 문서 연결, 직원 30분 교육까지 현장에서 합니다.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">5</span>
+          <div class="step-body">
+            <h3>매달 관리</h3>
+            <p>틀린 답을 고치고, 문서와 모델을 새로 맞춥니다.</p>
           </div>
         </li>
       </ol>
+
+      <div class="aftercare">
+        <h2>설치하고 끝이 아닙니다</h2>
+        <p>AI는 넣어 주는 문서만큼 똑똑해집니다. 매달 관리비에 이런 일이 들어갑니다.</p>
+        <div class="aftercare-list">
+          <article class="aftercare-item">
+            <h3>문서 정리</h3>
+            <p>새 견적서와 자료를 AI 폴더에 맞게 정리</p>
+          </article>
+          <article class="aftercare-item">
+            <h3>틀린 답 고치기</h3>
+            <p>직원이 표시한 틀린 답을 모아 바로잡기</p>
+          </article>
+          <article class="aftercare-item">
+            <h3>새 모델 교체</h3>
+            <p>더 나은 AI 모델이 나오면 시험 후 교체</p>
+          </article>
+          <article class="aftercare-item">
+            <h3>백업과 점검</h3>
+            <p>대화 기록과 설정을 매일 백업, 장비 점검</p>
+          </article>
+        </div>
+      </div>
 
       <div class="next-links">
         <span class="nl-label">다음 단계</span>
@@ -1214,7 +1240,7 @@ textarea.inp{min-height:110px;resize:vertical}
           <a class="btn btn-ghost" href="#/plans">요금 보기
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-primary" href="#/demo">데모 신청하기
+          <a class="btn btn-primary" href="#/demo">4주 시범 도입 상담하기
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
@@ -1226,14 +1252,14 @@ textarea.inp{min-height:110px;resize:vertical}
 <!-- ═══════════ 자주 묻는 질문 (#/faq) ═══════════ -->
 <section class="page" id="page-faq" data-page="faq" aria-labelledby="faq-h" tabindex="-1" hidden>
   <div class="page-head">
-    <div class="wrap"><div class="page-head-in">
-      <span class="page-eyebrow">자주 묻는 질문</span>
+    <div class="wrap">
+      <span class="eyebrow">질문</span>
       <h2 id="faq-h">자주 묻는 질문</h2>
-      <p>궁금한 점은 데모에서 직접 확인하실 수 있습니다.</p>
-    </div></div>
+      <p>첫 상담에서 가장 많이 나온 질문을 모았어요. 찾는 답이 없으면 데모 신청에서 직접 물어보세요.</p>
+    </div>
   </div>
 
-  <div class="page-block-soft faq-block">
+  <div class="page-block">
     <div class="wrap faq-wrap">
       <div class="faq-tools">
         <div class="faq-search">
@@ -1250,7 +1276,7 @@ textarea.inp{min-height:110px;resize:vertical}
           <button class="faq-chip" type="button" data-faq-cat="adopt" aria-pressed="false">도입·요금</button>
           <button class="faq-chip" type="button" data-faq-cat="ops" aria-pressed="false">사용·운영</button>
         </div>
-        <p class="faq-count" id="faqCount" aria-live="polite">전체 6개 질문</p>
+        <p class="faq-count" id="faqCount" aria-live="polite">전체 12개 질문</p>
       </div>
 
       <div class="faq-list" id="faqList">
@@ -1265,23 +1291,53 @@ textarea.inp{min-height:110px;resize:vertical}
         </div>
 
         <div class="faq-item" data-cat="ops" data-keywords="답변 틀림 오류 정확 참고 문서 교정">
-          <h3><button class="faq-q" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3"><span>답변이 틀릴 때는요?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></h3>
-          <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3" hidden><p>틀릴 수 있습니다. 그래서 답변에 참고한 사내 문서를 함께 보여 주고, 틀린 답은 매달 모아 고칩니다. 최종 판단은 직원이 합니다.</p></div>
+          <h3><button class="faq-q" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3"><span>AI가 틀린 답을 하면 어떻게 하나요?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+          <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3" hidden><p>틀릴 수 있습니다. 그래서 답변에 참고한 사내 문서를 함께 보여 주고, 직원이 “틀렸다”고 표시한 답은 매달 모아 고칩니다. 최종 판단은 직원이 합니다.</p></div>
+        </div>
+
+        <div class="faq-item" data-cat="ops" data-keywords="채팅 학습 배우다 훈련 학습">
+          <h3><button class="faq-q" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4"><span>채팅을 많이 하면 AI가 알아서 배우나요?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+          <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4" hidden><p>아니요. 채팅만 많이 한다고 알아서 배우지 않습니다. 업무 파일을 AI 문서 폴더에 넣어야 AI가 그 내용을 참고합니다. 새 문서를 정리해 넣는 일은 매달 관리에 들어갑니다.</p></div>
+        </div>
+
+        <div class="faq-item" data-cat="security" data-keywords="인사 급여 민감 자료 폴더 권한 접근">
+          <h3><button class="faq-q" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5"><span>인사·급여 같은 민감한 자료는요?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+          <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5" hidden><p>처음 설치할 때 AI가 읽을 폴더를 함께 정합니다. 인사·급여 폴더는 빼 두면 AI가 아예 읽지 않습니다. 폴더별로 볼 수 있는 직원을 나눌 수도 있습니다.</p></div>
+        </div>
+
+        <div class="faq-item" data-cat="ops" data-keywords="한글 HWP hwpx 파일 형식 엑셀 PDF 워드">
+          <h3><button class="faq-q" type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6"><span>한글(HWP) 파일도 읽나요?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+          <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6" hidden><p>한글(HWP) 파일은 그대로 읽기보다 PDF로 바꿔 두는 게 안전합니다. 엑셀·PDF·워드 문서는 잘 읽습니다.</p></div>
+        </div>
+
+        <div class="faq-item" data-cat="adopt" data-keywords="서버 NAS 기존 바꾸다 교체 연동">
+          <h3><button class="faq-q" type="button" id="faq-q7" aria-expanded="false" aria-controls="faq-a7"><span>지금 쓰는 서버나 NAS를 바꿔야 하나요?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+          <div class="faq-a" id="faq-a7" role="region" aria-labelledby="faq-q7" hidden><p>아니요. 지금 쓰시는 파일 서버나 NAS는 그대로 두고, 그래픽카드가 달린 AI 장비를 옆에 붙여 공유 폴더를 읽게 합니다. 기존 업무는 멈추지 않습니다.</p></div>
         </div>
 
         <div class="faq-item" data-cat="adopt" data-keywords="직원 사용 시범 도입 4주 계약">
-          <h3><button class="faq-q" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4"><span>직원들이 안 쓰면요?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></h3>
-          <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4" hidden><p>그래서 4주 시범 도입부터 시작합니다. 매주 사용 현황을 보여 드리고, 안 쓰이면 본계약을 하지 않으셔도 됩니다.</p></div>
+          <h3><button class="faq-q" type="button" id="faq-q8" aria-expanded="false" aria-controls="faq-a8"><span>직원들이 안 쓰면요?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+          <div class="faq-a" id="faq-a8" role="region" aria-labelledby="faq-q8" hidden><p>그래서 4주 시범 도입부터 시작합니다. 매주 사용 현황을 보여 드리고, 안 쓰이면 본계약을 하지 않으셔도 됩니다.</p></div>
         </div>
 
         <div class="faq-item" data-cat="adopt" data-keywords="요금 비용 가격 얼마 월 관리비 설치비 견적">
-          <h3><button class="faq-q" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5"><span>얼마예요?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></h3>
-          <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5" hidden><p>장비값과 설치비 한 번, 그리고 회사당 월 관리비입니다. 인원수 제한이 없고, 4주 시범 후에 실제 사용에 맞춰 견적을 확정합니다.</p></div>
+          <h3><button class="faq-q" type="button" id="faq-q9" aria-expanded="false" aria-controls="faq-a9"><span>얼마예요?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+          <div class="faq-a" id="faq-a9" role="region" aria-labelledby="faq-q9" hidden><p>장비값과 설치비 한 번, 그리고 회사당 월 관리비입니다. 인원수 제한이 없고, 4주 시범 후에 실제 사용에 맞춰 견적을 확정합니다.</p></div>
         </div>
 
         <div class="faq-item" data-cat="ops" data-keywords="고장 수리 장비 백업 출장 원격 교체">
-          <h3><button class="faq-q" type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6"><span>장비가 고장 나면요?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></h3>
-          <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6" hidden><p>원격으로 먼저 확인하고, 필요하면 출장갑니다. 문서는 백업되어 있어 장비를 바꿔도 그대로 이어집니다.</p></div>
+          <h3><button class="faq-q" type="button" id="faq-q10" aria-expanded="false" aria-controls="faq-a10"><span>장비가 고장 나면요?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+          <div class="faq-a" id="faq-a10" role="region" aria-labelledby="faq-q10" hidden><p>원격으로 먼저 확인하고, 필요하면 출장갑니다. 문서는 백업되어 있어 장비를 바꿔도 그대로 이어집니다.</p></div>
+        </div>
+
+        <div class="faq-item" data-cat="security" data-keywords="다른 회사 고객사 데이터 분리 섞이다 유출">
+          <h3><button class="faq-q" type="button" id="faq-q11" aria-expanded="false" aria-controls="faq-a11"><span>우리 자료를 다른 회사가 보는 건 아니죠?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+          <div class="faq-a" id="faq-a11" role="region" aria-labelledby="faq-q11" hidden><p>절대 아닙니다. 고객사끼리 데이터는 섞이지 않고, 계약서에도 적습니다. 컴투게더가 재사용하는 것은 설치 틀과 작업 노하우뿐입니다.</p></div>
+        </div>
+
+        <div class="faq-item" data-cat="ops" data-keywords="새 모델 교체 업그레이드 더 좋은 AI">
+          <h3><button class="faq-q" type="button" id="faq-q12" aria-expanded="false" aria-controls="faq-a12"><span>더 좋은 AI가 나오면요?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+          <div class="faq-a" id="faq-a12" role="region" aria-labelledby="faq-q12" hidden><p>관리비에 새 모델 교체가 들어 있습니다. 장비에서 돌아가는지 시험해 보고 바꿔 드립니다.</p></div>
         </div>
       </div>
 
@@ -1293,7 +1349,7 @@ textarea.inp{min-height:110px;resize:vertical}
       <div class="next-links">
         <span class="nl-label">다음 단계</span>
         <div class="nl-set">
-          <a class="btn btn-primary" href="#/demo">데모 신청하기
+          <a class="btn btn-primary" href="#/demo">4주 시범 도입 상담하기
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <a class="btn btn-ghost" href="tel:027801444">
@@ -1309,51 +1365,63 @@ textarea.inp{min-height:110px;resize:vertical}
 <!-- ═══════════ 데모 신청 (#/demo) ═══════════ -->
 <section class="page" id="page-demo" data-page="demo" aria-labelledby="apply-h" tabindex="-1" hidden>
   <div class="page-head">
-    <div class="wrap"><div class="page-head-in">
-      <span class="page-eyebrow">데모 신청</span>
-      <h2 id="apply-h">데모 신청</h2>
+    <div class="wrap">
+      <span class="eyebrow">시범 도입 상담</span>
+      <h2 id="apply-h">시범 도입 상담 · 데모 신청</h2>
       <p>10분이면 충분합니다. 아래 내용을 적어 주시면 원하시는 데모를 준비해 드립니다.</p>
-    </div></div>
+    </div>
   </div>
 
   <div class="page-block">
     <div class="wrap apply-grid">
-      <aside class="contact-card" aria-label="매장 안내와 연락처">
-        <span class="contact-panel-tag"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18s5.5-4.3 5.5-9A5.5 5.5 0 0 0 4.5 9c0 4.7 5.5 9 5.5 9z"/><circle cx="10" cy="9" r="2"/></svg>매장 안내 · 연락처</span>
-        <h3>매장에서 직접 보여 드립니다</h3>
-        <p>컴투게더 매장에서 직접 쓰는 장비로 보여 드리거나, 회사로 찾아가 보여 드립니다. 정해진 게 없어도 괜찮습니다. “우리 회사 문서가 뭔지부터 모르겠다”에서 시작하셔도 됩니다.</p>
+      <aside class="contact-panel" aria-label="매장 안내와 연락처">
+        <span class="eyebrow on-dark">매장 안내 · 연락처</span>
+        <h3>먼저 매장에서<br>직접 물어보세요</h3>
+        <p>컴투게더 매장의 서버옆 AI 화면으로 우리 회사 문서를 어떻게 찾는지 보여 드리고, 4주 시범 도입을 함께 계획합니다. 정해진 게 없어도 괜찮습니다.</p>
+        <div class="contact-rule" aria-hidden="true"></div>
         <dl class="contact-list">
-          <div><dt>매장</dt><dd>컴투게더</dd></div>
-          <div><dt>주소</dt><dd>서울특별시 용산구 청파로 77 원효전자상가 6동 2층 158호</dd></div>
-          <div><dt>전화</dt><dd>
-            <span class="phone-row">
-              <a href="tel:027801444">02-780-1444</a>
-              <button class="copy-chip" type="button" data-copy="02-780-1444" aria-label="전화번호 02-780-1444 복사">
-                <svg class="ic-copy" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="9" height="10" rx="2"/><path d="M4 13V6a2 2 0 0 1 2-2h7"/></svg>
-                <svg class="ic-check" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l4 4 8-9"/></svg>
-                <span class="copy-label">번호 복사</span>
-              </button>
-            </span>
-          </dd></div>
-          <div><dt>영업시간</dt><dd>월~금 10:30~17:00 (주말·공휴일 휴무)</dd></div>
+          <div class="contact-row">
+            <dt>전화</dt>
+            <dd>
+              <span class="phone-row">
+                <a href="tel:027801444">02-780-1444</a>
+                <button class="copy-chip" type="button" data-copy="02-780-1444" aria-label="전화번호 02-780-1444 복사">
+                  <svg class="ic-copy" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="9" height="10" rx="2"/><path d="M4 13V6a2 2 0 0 1 2-2h7"/></svg>
+                  <svg class="ic-check" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l4 4 8-9"/></svg>
+                  <span class="copy-label">복사</span>
+                </button>
+              </span>
+            </dd>
+          </div>
+          <div class="contact-row">
+            <dt>매장 주소</dt>
+            <dd>서울특별시 용산구 청파로 77 원효전자상가 6동 2층 158호</dd>
+          </div>
+          <div class="contact-row">
+            <dt>상담 시간</dt>
+            <dd>월~금 10:30~17:00 (주말·공휴일 휴무)</dd>
+          </div>
+          <div class="contact-row">
+            <dt>매장</dt>
+            <dd>컴투게더</dd>
+          </div>
+          <div class="contact-row">
+            <dt>사업자등록번호</dt>
+            <dd>233-12-00578</dd>
+          </div>
         </dl>
         <div class="contact-actions">
-          <a class="btn btn-primary btn-block" href="tel:027801444">
+          <a class="btn btn-light btn-block" href="tel:027801444">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L4 20l1-4.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
             전화로 데모 문의하기 · 02-780-1444
           </a>
-          <button class="btn btn-ghost btn-block" type="button" data-copy="02-780-1444">
-            <svg class="ic-copy ico" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="9" height="10" rx="2"/><path d="M4 13V6a2 2 0 0 1 2-2h7"/></svg>
-            <svg class="ic-check ico" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l4 4 8-9"/></svg>
-            <span class="copy-label">전화번호 복사</span>
-          </button>
         </div>
         <div class="demo-list">
           <h4>데모에서 직접 보여 드리는 것</h4>
           <ul>
-            <li><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l4 4 8-9"/></svg>랜선을 뽑고도 작동하는 오프라인 AI</li>
-            <li><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l4 4 8-9"/></svg>우리 회사 양식 그대로 나오는 견적서 초안</li>
-            <li><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l4 4 8-9"/></svg>인사·급여 폴더를 제외한 접근 권한 분리</li>
+            <li>랜선을 뽑고도 작동하는 오프라인 AI</li>
+            <li>우리 회사 양식 그대로 나오는 견적서 초안</li>
+            <li>인사·급여 폴더를 제외한 접근 권한 분리</li>
           </ul>
         </div>
       </aside>
@@ -1412,38 +1480,38 @@ textarea.inp{min-height:110px;resize:vertical}
 </main>
 
 <footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div>
+  <div class="wrap">
+    <div class="footer-top">
       <div class="footer-brand">
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="9" fill="url(#brandGrad)"/>
-          <path d="M8.6 11.2h9.2a3 3 0 0 1 0 6h-5.6a3 3 0 0 0 0 6h11.2" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="23.2" cy="10.6" r="2.3" fill="#fff"/>
+          <rect width="32" height="32" rx="8" fill="#0A0A0A"/>
+          <rect x="7" y="17.5" width="18" height="4.5" rx="1" fill="#ffffff"/>
+          <circle cx="22" cy="10.5" r="3.2" fill="#DC2626"/>
         </svg>
-        서버옆 AI · 컴투게더
+        서버옆 AI <small>by 컴투게더</small>
       </div>
-      <p class="footer-info">
-        컴투게더 <span class="bar">|</span> 사업자등록번호 233-12-00578 <span class="bar">|</span> 서울특별시 용산구 청파로 77 원효전자상가 6동 2층 158호<br>
-        <a href="tel:027801444">02-780-1444</a>
-        <button class="copy-chip" type="button" data-copy="02-780-1444" aria-label="전화번호 02-780-1444 복사">
-          <svg class="ic-copy" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="9" height="10" rx="2"/><path d="M4 13V6a2 2 0 0 1 2-2h7"/></svg>
-          <svg class="ic-check" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l4 4 8-9"/></svg>
-          <span class="copy-label">복사</span>
-        </button>
-        <span class="bar">|</span> 월~금 10:30~17:00 (주말·공휴일 휴무)
-      </p>
+      <nav class="footer-nav" aria-label="바닥글 메뉴">
+        <a href="#/">홈</a>
+        <a href="#/work">하는 일</a>
+        <a href="#/security">자료 보안</a>
+        <a href="#/plans">설치 방식</a>
+        <a href="#/process">도입 순서</a>
+        <a href="#/faq">질문</a>
+        <a href="#/demo">시범 도입 상담</a>
+      </nav>
     </div>
-    <nav class="footer-nav" aria-label="바닥글 메뉴">
-      <a href="#/">홈</a>
-      <a href="#/compare">비교·특징</a>
-      <a href="#/plans">설치·요금</a>
-      <a href="#/process">도입 절차</a>
-      <a href="#/faq">자주 묻는 질문</a>
-      <a href="#/demo">데모 신청</a>
-    </nav>
+    <p class="footer-info">
+      서버옆 AI by 컴투게더 <span class="bar">|</span> 사업자등록번호 233-12-00578 <span class="bar">|</span> 서울특별시 용산구 청파로 77 원효전자상가 6동 2층 158호 <span class="bar">|</span> <a href="tel:027801444">02-780-1444</a>
+      <button class="copy-chip" type="button" data-copy="02-780-1444" aria-label="전화번호 02-780-1444 복사">
+        <svg class="ic-copy" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="9" height="10" rx="2"/><path d="M4 13V6a2 2 0 0 1 2-2h7"/></svg>
+        <svg class="ic-check" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l4 4 8-9"/></svg>
+        <span class="copy-label">복사</span>
+      </button>
+      <span class="bar">|</span> 월~금 10:30~17:00 (주말·공휴일 휴무)
+    </p>
     <div class="footer-bottom">
-      <span>© 2026 서버옆 AI · 컴투게더</span>
-      <span>회사 자료는 밖으로 한 글자도 나가지 않습니다.</span>
+      <span>© 2026 서버옆 AI by 컴투게더</span>
+      <span>회사 자료는 밖으로 나가지 않습니다.</span>
     </div>
   </div>
 </footer>
@@ -1559,15 +1627,16 @@ textarea.inp{min-height:110px;resize:vertical}
   }
 
   /* ── 해시 라우팅: 페이지 전환 ── */
-  var ROUTES = { '/':'home', '/compare':'compare', '/plans':'plans', '/process':'process', '/faq':'faq', '/demo':'demo' };
-  var LEGACY = { 'top':'home', 'home':'home', 'example':'home', 'compare':'compare', 'features':'compare', 'setup':'plans', 'pricing':'plans', 'process':'process', 'faq':'faq', 'apply':'demo' };
+  var ROUTES = { '/':'home', '/work':'work', '/compare':'work', '/security':'security', '/plans':'plans', '/process':'process', '/faq':'faq', '/demo':'demo' };
+  var LEGACY = { 'top':'home', 'home':'home', 'example':'home', 'compare':'work', 'features':'work', 'setup':'plans', 'pricing':'plans', 'process':'process', 'faq':'faq', 'apply':'demo' };
   var TITLES = {
     home: '서버옆 AI — 신입직원도 부장처럼',
-    compare: '비교·특징 — 서버옆 AI',
+    work: '하는 일 — 서버옆 AI',
+    security: '자료 보안 — 서버옆 AI',
     plans: '설치 방식·요금 — 서버옆 AI',
-    process: '도입 절차 — 서버옆 AI',
-    faq: '자주 묻는 질문 — 서버옆 AI',
-    demo: '데모 신청 — 서버옆 AI'
+    process: '도입 순서 — 서버옆 AI',
+    faq: '질문 — 서버옆 AI',
+    demo: '시범 도입 상담 — 서버옆 AI'
   };
   var pageEls = $$('.page');
   var currentRoute = null;
@@ -1633,9 +1702,17 @@ textarea.inp{min-height:110px;resize:vertical}
         try { history.replaceState(null, '', canonicalHash(route)); } catch (err) {}
       }
     }
+    normalizeAliasHash();
     showRoute(route, { initial: true });
   }
+  function normalizeAliasHash(){
+    var h = location.hash || '';
+    if (h === '#/compare'){
+      try { history.replaceState(null, '', '#/work'); } catch (err) {}
+    }
+  }
   window.addEventListener('hashchange', function(){
+    normalizeAliasHash();
     showRoute(resolveRoute(), { initial: false });
   });
   initialRouting();
@@ -1799,8 +1876,8 @@ textarea.inp{min-height:110px;resize:vertical}
           '<p class="rec-body">' + esc(rec.body) + '</p>' +
         '</div>' +
         '<div class="result-actions">' +
-          '<button class="btn btn-soft btn-block" type="button" data-copy-inquiry="true">' +
-            '<svg class="ic-copy ico" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="9" height="10" rx="2"/><path d="M4 13V6a2 2 0 0 1 2-2h7"/></svg>' +
+          '<button class="btn btn-red btn-block" type="button" data-copy-inquiry="true">' +
+            '<svg class="ic-copy ico" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="9" height="10" rx="2"/><path d="M4 13V6a2 2 0 0 1 2-2h7"/></svg>' +
             '<svg class="ic-check ico" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6l4 4 8-9"/></svg>' +
             '<span class="copy-label">작성 내용 복사하기</span>' +
           '</button>' +
