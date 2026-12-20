@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="서버옆 AI — 신입직원도 부장처럼">
 <meta name="twitter:description" content="회사 안에 두는 사내 AI 서버. 부장님이 쌓아 온 견적서와 노하우를 꺼내 줍니다. 회사 자료는 밖으로 나가지 않고, 직원별 계정으로 씁니다.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%230A0A0A'/%3E%3Crect%20x='7'%20y='17.5'%20width='18'%20height='4.5'%20rx='1'%20fill='%23FFFFFF'/%3E%3Ccircle%20cx='22'%20cy='10.5'%20r='3.2'%20fill='%23DC2626'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22fg%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%237fd6ff%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%232463ff%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22fb%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%231a1d26%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23050608%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%2232%22%20height=%2232%22%20rx=%228%22%20fill=%22url%28%23fb%29%22/%3E%3Crect%20x=%224.5%22%20y=%2217%22%20width=%2214%22%20height=%224.2%22%20rx=%221.2%22%20fill=%22%23fff%22/%3E%3Crect%20x=%224.5%22%20y=%2222.6%22%20width=%2214%22%20height=%224.2%22%20rx=%221.2%22%20fill=%22%23fff%22%20fill-opacity=%22.5%22/%3E%3Ccircle%20cx=%2216.3%22%20cy=%2219.1%22%20r=%221%22%20fill=%22%23DC2626%22/%3E%3Ccircle%20cx=%2216.3%22%20cy=%2224.7%22%20r=%221%22%20fill=%22%23DC2626%22/%3E%3Ccircle%20cx=%2222.6%22%20cy=%2210.6%22%20r=%227.4%22%20fill=%22url%28%23fg%29%22/%3E%3Cg%20transform=%22translate%2818.7%207.5%29%20scale%28.62%29%22%3E%3Cpath%20fill=%22%23fff%22%20fill-rule=%22evenodd%22%20d=%22M0%2010L3.6%200h2L9.2%2010H7.15L6.42%207.75H2.78L2.05%2010zM3.3%205.95h2.6L4.6%202.15zM10.6%200h2.1v10h-2.1z%22/%3E%3C/g%3E%3C/svg%3E">
 <style>
 /*
   서버옆 AI — 화이트·블랙·레드 스위스 에디토리얼.
@@ -590,6 +590,85 @@ h1,h2,h3,h4,p{margin:0}
 .footer-info .copy-chip.is-copied{background:var(--red);border-color:var(--red);color:#fff}
 .footer-bottom{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:12.5px;color:var(--muted)}
 
+
+/* ── 홈 첫 화면: 움직이는 배경 ──────────────────
+   직접 그린 캔버스 애니메이션(데이터센터 복도를 지나가는 LED, 바닥 격자, 신경망 연결선)과
+   흐릿하게 움직이는 빛. 영상·외부 이미지 파일 없음. 화면 밖이거나 탭이 숨겨지면 멈추고,
+   기기의 '움직임 줄이기' 설정이면 멈춘 한 장면만 그린다. 글과 채팅 카드는 그대로. */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#04060b;color:#fff;padding:clamp(52px,7vw,104px) 0 clamp(52px,6vw,92px)}
+.hero-fx{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(90px);mix-blend-mode:screen;will-change:transform}
+.hero-blob.b1{width:52vmax;height:52vmax;left:-20vmax;top:-30vmax;background:#1d6bff;opacity:.32;animation:heroBlobA 24s ease-in-out infinite alternate}
+.hero-blob.b2{width:46vmax;height:46vmax;right:-20vmax;bottom:-30vmax;background:#DC2626;opacity:.2;animation:heroBlobB 28s ease-in-out infinite alternate}
+.hero-blob.b3{width:30vmax;height:30vmax;left:38%;top:30%;background:#22c3ee;opacity:.14;animation:heroBlobA 19s ease-in-out infinite alternate-reverse}
+@keyframes heroBlobA{to{transform:translate(12vmax,9vmax) scale(1.12)}}
+@keyframes heroBlobB{to{transform:translate(-10vmax,-8vmax) scale(.9)}}
+.hero-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-fx::after{content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(90deg,rgba(4,6,11,.82) 0%,rgba(4,6,11,.5) 38%,rgba(4,6,11,.08) 62%,rgba(4,6,11,0) 100%),
+    linear-gradient(180deg,rgba(4,6,11,.35) 0%,rgba(4,6,11,0) 25%,rgba(4,6,11,0) 75%,rgba(4,6,11,.7) 100%)}
+@media (max-width:999px){.hero-fx::after{background:linear-gradient(180deg,rgba(4,6,11,.72) 0%,rgba(4,6,11,.45) 45%,rgba(4,6,11,.25) 100%)}}
+.hero h1{color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.5)}
+.hero-sub{color:rgba(255,255,255,.78)}
+.hero-sub strong{color:#fff}
+.hero-points{border-top-color:rgba(255,255,255,.85)}
+.hero-points li{color:#fff}
+.hero .chat-shell{border-color:rgba(255,255,255,.9);box-shadow:0 0 0 6px rgba(255,255,255,.06),0 40px 90px -30px rgba(29,107,255,.65),0 0 60px -10px rgba(34,195,238,.25)}
+.hero-motion{position:absolute;right:clamp(12px,2vw,24px);bottom:clamp(12px,2vw,22px);z-index:2;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:1px solid rgba(255,255,255,.22);border-radius:50%;background:rgba(10,12,20,.45);color:#fff;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background-color .15s}
+@media (hover:hover){.hero-motion:hover{background:rgba(255,255,255,.14)}}
+.hero-motion svg{width:16px;height:16px}
+.hero-motion .ic-play{display:none}
+.hero-motion[aria-pressed="true"] .ic-play{display:block}
+.hero-motion[aria-pressed="true"] .ic-pause{display:none}
+.hero :focus-visible{outline-color:#fff}
+.hero.is-still .hero-blob{animation-play-state:paused}
+
+/* ── 홈: 사내 AI 서버 섀시 (빛나는 입체풍) ── */
+.rig svg .rig-sweep{animation:rigSweep 5.5s ease-in-out infinite}
+@keyframes rigSweep{0%{transform:translateX(-260px)}60%,100%{transform:translateX(760px)}}
+.rig svg .rig-led{animation:rigLed 2.4s ease-in-out infinite}
+@keyframes rigLed{50%{opacity:.55}}
+
+/* ── 홈: 페이지 안내 → 그림 카드 격자 ───────────
+   글·링크·순서는 그대로, 각 항목에 직접 그린 입체풍 그림을 붙인다. */
+.index-list{border-top:0;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:640px){.index-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.index-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+.index-list .index-row{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 1fr;align-items:start;gap:4px 14px;min-height:clamp(300px,30vw,360px);padding:clamp(22px,2.4vw,28px);border:1px solid #e3e5ea;border-radius:20px;background:#fff;box-shadow:0 1px 0 rgba(10,10,10,.02);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+@media (hover:hover){.index-list .index-row:hover{background:#fff;transform:translateY(-4px);box-shadow:0 24px 50px -28px rgba(20,40,90,.35);border-color:#cfd5e0}}
+.index-list .index-num{font-size:15px;font-weight:900;letter-spacing:.02em;line-height:1.5;padding-top:3px}
+.index-list .index-row > span:nth-child(2){min-width:0}
+.index-list .index-row p{max-width:22em}
+.index-list .index-arrow{font-size:20px;color:#9aa1ad;transition:transform .2s ease,color .2s}
+@media (hover:hover){.index-list .index-row:hover .index-arrow{transform:translateX(4px);color:var(--ink)}}
+.index-art{grid-column:1/-1;align-self:end;justify-self:center;display:block;width:100%;max-width:320px;margin:10px auto -6px;pointer-events:none}
+.index-art svg{width:100%;height:auto;overflow:visible}
+.index-list .index-row.is-dark{background:#05070d;border-color:#05070d}
+.index-list .index-row.is-dark strong{color:#fff}
+.index-list .index-row.is-dark p{color:#aab2c0}
+.index-list .index-row.is-dark .index-arrow{color:#6f7787}
+@media (hover:hover){.index-list .index-row.is-dark:hover{background:#05070d;border-color:#05070d}.index-list .index-row.is-dark:hover .index-arrow{color:#fff}}
+.index-list .index-row.is-glow{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(140deg,#5fc8ff,#1d4ed8 55%,#DC2626) border-box}
+.index-list .index-row.is-dark .index-art.full{position:absolute;inset:0;max-width:none;margin:0;z-index:-1}
+.index-list .index-row.is-dark .index-art.full svg{width:100%;height:100%}
+.ia-float{animation:iaFloat 6s ease-in-out infinite}
+.ia-spin{transform-box:fill-box;transform-origin:center;animation:iaSpin 18s linear infinite}
+.ia-blink{animation:iaBlink 2.2s ease-in-out infinite}
+.ia-blink.d2{animation-delay:.7s}.ia-blink.d3{animation-delay:1.4s}
+.ia-orbit{animation:iaOrbit 9s linear infinite}
+.ia-streak{animation:iaStreak 7s ease-in-out infinite}
+.ia-streak.d2{animation-delay:-2.4s}.ia-streak.d3{animation-delay:-4.6s}
+@keyframes iaFloat{50%{transform:translateY(-7px)}}
+@keyframes iaSpin{to{transform:rotate(360deg)}}
+@keyframes iaBlink{50%{opacity:.35}}
+@keyframes iaOrbit{to{stroke-dashoffset:-400}}
+@keyframes iaStreak{0%,100%{opacity:.35;transform:translateX(-30px)}50%{opacity:1;transform:translateX(30px)}}
+@media (max-width:639px){.index-list .index-row{min-height:0}.index-art{max-width:280px}}
+
+/* ── 로고: 글자 'AI' 강조 ── */
+.brand-ai{background:linear-gradient(100deg,#2463ff,#5fc8ff 55%,#DC2626);-webkit-background-clip:text;background-clip:text;color:transparent}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
@@ -602,12 +681,8 @@ h1,h2,h3,h4,p{margin:0}
 <header class="site-header" id="siteHeader">
   <div class="wrap header-in">
     <a class="brand" href="#/" aria-label="서버옆 AI, 홈으로">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect width="32" height="32" rx="8" fill="#0A0A0A"/>
-        <rect x="7" y="17.5" width="18" height="4.5" rx="1" fill="#ffffff"/>
-        <circle cx="22" cy="10.5" r="3.2" fill="#DC2626"/>
-      </svg>
-      <span class="brand-text"><span class="brand-name">서버옆 AI</span><span class="brand-by">by 컴투게더</span></span>
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lgAg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fd6ff"/><stop offset="1" stop-color="#2463ff"/></linearGradient><linearGradient id="lgAb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1d26"/><stop offset="1" stop-color="#050608"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lgAb)"/><rect x="4.5" y="17" width="14" height="4.2" rx="1.2" fill="#fff"/><rect x="4.5" y="22.6" width="14" height="4.2" rx="1.2" fill="#fff" fill-opacity=".5"/><circle cx="16.3" cy="19.1" r="1" fill="#DC2626"/><circle cx="16.3" cy="24.7" r="1" fill="#DC2626"/><circle cx="22.6" cy="10.6" r="7.4" fill="url(#lgAg)"/><g transform="translate(18.7 7.5) scale(.62)"><path fill="#fff" fill-rule="evenodd" d="M0 10L3.6 0h2L9.2 10H7.15L6.42 7.75H2.78L2.05 10zM3.3 5.95h2.6L4.6 2.15zM10.6 0h2.1v10h-2.1z"/></g></svg>
+      <span class="brand-text"><span class="brand-name">서버옆 <span class="brand-ai">AI</span></span><span class="brand-by">by 컴투게더</span></span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#/" data-nav="home">홈</a>
@@ -642,6 +717,8 @@ h1,h2,h3,h4,p{margin:0}
 <!-- ═══════════ 홈 (#/) ═══════════ -->
 <section class="page" id="page-home" data-page="home" aria-labelledby="hero-h" tabindex="-1">
   <div class="hero" id="top">
+    <div class="hero-fx" aria-hidden="true"><i class="hero-blob b1"></i><i class="hero-blob b2"></i><i class="hero-blob b3"></i><canvas class="hero-canvas" id="heroCanvas"></canvas></div>
+    <button class="hero-motion" id="heroMotion" type="button" aria-pressed="false" aria-label="배경 움직임 멈추기"><svg class="ic-pause" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><rect x="5.5" y="4.5" width="3" height="11" rx="1"/><rect x="11.5" y="4.5" width="3" height="11" rx="1"/></svg><svg class="ic-play" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M6.5 4.6v10.8a.6.6 0 0 0 .9.5l8.4-5.4a.6.6 0 0 0 0-1L7.4 4.1a.6.6 0 0 0-.9.5z"/></svg></button>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1 id="hero-h">신입직원도<br>부장처럼</h1>
@@ -701,12 +778,28 @@ h1,h2,h3,h4,p{margin:0}
     <div class="wrap">
       <div class="rig">
         <svg viewBox="0 0 600 104" role="img" aria-label="검은색 사내 AI 서버 섀시, 빨간 LED 점">
-          <rect x="0" y="4" width="600" height="96" rx="10" fill="#0A0A0A"/>
-          <rect x="26" y="30" width="120" height="8" rx="2" fill="#5f5f5f"/>
-          <rect x="26" y="46" width="164" height="8" rx="2" fill="#8a8a8a"/>
-          <rect x="26" y="62" width="92" height="8" rx="2" fill="#494949"/>
+          <defs>
+            <linearGradient id="rgBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23262f"/><stop offset=".5" stop-color="#0d0f14"/><stop offset="1" stop-color="#050608"/></linearGradient>
+            <linearGradient id="rgEdge" x1="0" x2="1"><stop offset="0" stop-color="rgba(95,200,255,.0)"/><stop offset=".5" stop-color="rgba(95,200,255,.9)"/><stop offset="1" stop-color="rgba(220,38,38,.0)"/></linearGradient>
+            <linearGradient id="rgSweep" x1="0" x2="1"><stop offset="0" stop-color="rgba(255,255,255,0)"/><stop offset=".5" stop-color="rgba(191,230,255,.22)"/><stop offset="1" stop-color="rgba(255,255,255,0)"/></linearGradient>
+            <linearGradient id="rgVent" x1="0" x2="1"><stop offset="0" stop-color="#5fc8ff"/><stop offset="1" stop-color="rgba(59,130,246,.3)"/></linearGradient>
+            <radialGradient id="rgLed"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ff4d4d"/><stop offset="1" stop-color="rgba(220,38,38,0)"/></radialGradient>
+            <clipPath id="rgClip"><rect x="0" y="4" width="600" height="96" rx="10"/></clipPath>
+          </defs>
+          <ellipse cx="300" cy="100" rx="270" ry="6" fill="#1d4ed8" opacity=".18"/>
+          <rect x="0" y="4" width="600" height="96" rx="10" fill="url(#rgBody)"/>
+          <g clip-path="url(#rgClip)">
+            <rect class="rig-sweep" x="0" y="4" width="160" height="96" fill="url(#rgSweep)"/>
+            <rect x="0" y="4" width="600" height="1.5" fill="url(#rgEdge)"/>
+          </g>
+          <rect x="0.5" y="4.5" width="599" height="95" rx="9.5" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+          <rect x="26" y="30" width="120" height="8" rx="4" fill="url(#rgVent)" opacity=".75"/>
+          <rect x="26" y="46" width="164" height="8" rx="4" fill="#8a8a8a" opacity=".55"/>
+          <rect x="26" y="62" width="92" height="8" rx="4" fill="url(#rgVent)" opacity=".45"/>
           <text x="486" y="58" text-anchor="end" fill="#ffffff" font-size="22" font-weight="800" letter-spacing="-0.5" font-family="Pretendard, 'Apple SD Gothic Neo', sans-serif">사내 AI 서버</text>
+          <circle class="rig-led" cx="548" cy="51" r="22" fill="url(#rgLed)" opacity=".6"/>
           <circle cx="548" cy="51" r="10" fill="#DC2626"/>
+          <circle cx="545" cy="48" r="3" fill="#fff" opacity=".7"/>
         </svg>
         <p class="rig-caption">화면 속 이름과 문서는 예시예요.</p>
       </div>
@@ -746,35 +839,181 @@ h1,h2,h3,h4,p{margin:0}
       <span class="eyebrow">다음으로 볼 내용</span>
       <h2 id="index-h">페이지 안내</h2>
       <div class="index-list">
-        <a class="index-row" href="#/work">
+        <a class="index-row is-glow" href="#/work">
           <span class="index-num" aria-hidden="true">02</span>
           <span><strong>하는 일</strong><p>견적서·품의서·거래처 자료를 찾아 초안을 씁니다. 외부 클라우드 AI와의 비교표도 확인하세요.</p></span>
           <span class="index-arrow" aria-hidden="true">→</span>
+          <span class="index-art" aria-hidden="true"><svg viewBox="0 0 320 190" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="ia1o" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#f2fbff"/><stop offset=".3" stop-color="#7fd6ff"/><stop offset=".68" stop-color="#2463ff"/><stop offset="1" stop-color="#0c2585"/></radialGradient>
+    <radialGradient id="ia1g"><stop offset="0" stop-color="rgba(108,201,255,.55)"/><stop offset="1" stop-color="rgba(108,201,255,0)"/></radialGradient>
+    <linearGradient id="ia1r" gradientUnits="userSpaceOnUse" x1="24" y1="0" x2="296" y2="0"><stop offset="0" stop-color="rgba(127,214,255,0)"/><stop offset=".5" stop-color="#3b82f6"/><stop offset="1" stop-color="rgba(220,38,38,.7)"/></linearGradient>
+    <radialGradient id="ia1s" cx="40%" cy="35%"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#8fe0ff"/><stop offset="1" stop-color="#2463ff"/></radialGradient>
+    <filter id="ia1b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <circle cx="160" cy="96" r="96" fill="url(#ia1g)"/>
+  <circle cx="160" cy="96" r="86" fill="none" stroke="#9fdcff" stroke-opacity=".35"/>
+  <circle cx="160" cy="96" r="72" fill="none" stroke="#7fc8ff" stroke-opacity=".5" stroke-width="1.2"/>
+  <path class="ia-orbit" d="M24 96a136 34 0 1 0 272 0a136 34 0 1 0 -272 0z" transform="rotate(-10 160 96)" fill="none" stroke="url(#ia1r)" stroke-width="1.6" stroke-dasharray="120 20 6 20" stroke-linecap="round"/>
+  <g class="ia-float">
+    <circle cx="160" cy="96" r="56" fill="url(#ia1o)"/>
+    <ellipse cx="142" cy="70" rx="26" ry="14" fill="#fff" opacity=".55" filter="url(#ia1b)"/>
+    <g stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".95">
+      <path d="M136 84l24-12 24 12M136 84l24 26 24-26M136 84l0 26 24 0 24 0 0-26M160 72v38" fill="none" stroke-opacity=".7"/>
+    </g>
+    <g fill="#fff"><circle cx="160" cy="72" r="5"/><circle cx="136" cy="84" r="4.4"/><circle cx="184" cy="84" r="4.4"/><circle cx="136" cy="110" r="4"/><circle cx="184" cy="110" r="4"/><circle cx="160" cy="110" r="5"/></g>
+    <circle cx="160" cy="110" r="5" fill="#DC2626"/>
+  </g>
+  <g class="ia-blink"><circle cx="40" cy="104" r="12" fill="#fff" stroke="#bfe6ff" stroke-width="3"/><circle cx="40" cy="104" r="6" fill="url(#ia1s)"/></g>
+  <g class="ia-blink d2"><circle cx="276" cy="80" r="11" fill="#fff" stroke="#bfe6ff" stroke-width="3"/><circle cx="276" cy="80" r="5.5" fill="url(#ia1s)"/></g>
+  <circle class="ia-blink d3" cx="214" cy="26" r="9" fill="url(#ia1s)" opacity=".9"/>
+  <circle class="ia-blink" cx="118" cy="168" r="7" fill="url(#ia1s)" opacity=".8"/>
+</svg></span>
         </a>
         <a class="index-row" href="#/security">
           <span class="index-num" aria-hidden="true">03</span>
           <span><strong>자료 보안</strong><p>회사 자료가 밖으로 나가지 않는 구조와 세 가지 원칙을 다이어그램으로 확인하세요.</p></span>
           <span class="index-arrow" aria-hidden="true">→</span>
+          <span class="index-art" aria-hidden="true"><svg viewBox="0 0 320 190" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="ia2a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfeaff"/><stop offset=".55" stop-color="#5aa8ff"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+    <linearGradient id="ia2b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.95)"/><stop offset="1" stop-color="rgba(156,201,255,.35)"/></linearGradient>
+    <radialGradient id="ia2g"><stop offset="0" stop-color="rgba(124,196,255,.5)"/><stop offset="1" stop-color="rgba(124,196,255,0)"/></radialGradient>
+    <linearGradient id="ia2r" x1="0" x2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="rgba(59,130,246,.1)"/></linearGradient>
+    <filter id="ia2s" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+  </defs>
+  <circle cx="0" cy="0" r="1" transform="translate(160 98) scale(120 90)" fill="url(#ia2g)"/>
+  <ellipse cx="160" cy="104" rx="132" ry="46" transform="rotate(-14 160 104)" fill="none" stroke="#bfdcff" stroke-width="1"/>
+  <g class="ia-float">
+    <path d="M160 18l62 22v44c0 40-27 66-62 84-35-18-62-44-62-84V40z" fill="#3b82f6" opacity=".35" filter="url(#ia2s)"/>
+    <path d="M160 18l62 22v44c0 40-27 66-62 84-35-18-62-44-62-84V40z" fill="url(#ia2a)"/>
+    <path d="M160 30l50 18v36c0 33-22 55-50 70-28-15-50-37-50-70V48z" fill="url(#ia2b)" opacity=".55"/>
+    <path d="M160 18l62 22v44c0 40-27 66-62 84" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/>
+    <rect x="141" y="86" width="38" height="30" rx="6" fill="#fff"/>
+    <path d="M148 86v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="160" cy="99" r="4.5" fill="#1d4ed8"/><rect x="158" y="101" width="4" height="8" rx="2" fill="#1d4ed8"/>
+  </g>
+  <path d="M30 136c40 30 190 34 262-44" fill="none" stroke="url(#ia2r)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="292" cy="92" r="4" fill="#3b82f6"/>
+  <g class="ia-blink"><circle cx="70" cy="60" r="3" fill="#3b82f6"/><circle cx="262" cy="150" r="3.5" fill="#6366f1"/></g>
+  <g class="ia-blink d2"><circle cx="252" cy="44" r="2.5" fill="#22c3ee"/><circle cx="84" cy="150" r="2.5" fill="#DC2626"/></g>
+  <g class="ia-blink d3"><circle cx="54" cy="104" r="2" fill="#6366f1"/><circle cx="236" cy="118" r="2" fill="#22c3ee"/></g>
+</svg></span>
         </a>
-        <a class="index-row" href="#/plans">
+        <a class="index-row is-dark" href="#/plans">
           <span class="index-num" aria-hidden="true">04</span>
           <span><strong>설치 방식</strong><p>서버가 없는 10명 이하 회사, 이미 서버가 있는 회사. 요금표와 비용 구성을 확인하세요.</p></span>
           <span class="index-arrow" aria-hidden="true">→</span>
+          <span class="index-art" aria-hidden="true"><svg viewBox="0 0 320 190" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="ia3beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(29,78,216,0)"/><stop offset=".7" stop-color="rgba(47,107,255,.55)"/><stop offset="1" stop-color="rgba(95,200,255,.9)"/></linearGradient>
+    <linearGradient id="ia3top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b5263"/><stop offset="1" stop-color="#20242e"/></linearGradient>
+    <linearGradient id="ia3front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f3b"/><stop offset="1" stop-color="#0d0f15"/></linearGradient>
+    <linearGradient id="ia3side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#171a22"/><stop offset="1" stop-color="#07080c"/></linearGradient>
+    <radialGradient id="ia3led"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#5fc8ff"/><stop offset="1" stop-color="rgba(95,200,255,0)"/></radialGradient>
+    <radialGradient id="ia3red"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#ff4d4d"/><stop offset="1" stop-color="rgba(255,77,77,0)"/></radialGradient>
+  </defs>
+  <g opacity=".9">
+    <rect x="60" y="0" width="14" height="190" fill="url(#ia3beam)"/><rect x="96" y="0" width="6" height="190" fill="url(#ia3beam)" opacity=".6"/>
+    <rect x="214" y="0" width="10" height="190" fill="url(#ia3beam)" opacity=".8"/><rect x="250" y="0" width="18" height="190" fill="url(#ia3beam)" opacity=".5"/>
+  </g>
+  <ellipse cx="160" cy="176" rx="130" ry="14" fill="#2f6bff" opacity=".35"/>
+  <g class="ia-float">
+    <g transform="translate(0 92)">
+      <path d="M86 20l74-20 74 20-74 20z" fill="url(#ia3top)"/><path d="M86 20v26l74 20V40z" fill="url(#ia3front)"/><path d="M234 20v26l-74 20V40z" fill="url(#ia3side)"/>
+      <path d="M100 34l44 12M100 42l30 8" stroke="#5c6476" stroke-width="2.5" stroke-linecap="round"/>
+      <circle class="ia-blink" cx="210" cy="40" r="7" fill="url(#ia3led)"/><circle class="ia-blink d2" cx="196" cy="44" r="6" fill="url(#ia3red)"/>
+    </g>
+    <g transform="translate(0 54)">
+      <path d="M86 20l74-20 74 20-74 20z" fill="url(#ia3top)"/><path d="M86 20v26l74 20V40z" fill="url(#ia3front)"/><path d="M234 20v26l-74 20V40z" fill="url(#ia3side)"/>
+      <path d="M100 34l44 12M100 42l30 8" stroke="#5c6476" stroke-width="2.5" stroke-linecap="round"/>
+      <circle class="ia-blink d3" cx="210" cy="40" r="7" fill="url(#ia3led)"/><circle class="ia-blink" cx="196" cy="44" r="6" fill="url(#ia3led)"/>
+    </g>
+    <g transform="translate(0 16)">
+      <path d="M86 20l74-20 74 20-74 20z" fill="url(#ia3top)"/><path d="M86 20v26l74 20V40z" fill="url(#ia3front)"/><path d="M234 20v26l-74 20V40z" fill="url(#ia3side)"/>
+      <path d="M100 34l44 12M100 42l30 8" stroke="#5c6476" stroke-width="2.5" stroke-linecap="round"/>
+      <circle class="ia-blink d2" cx="210" cy="40" r="7" fill="url(#ia3led)"/><circle class="ia-blink d3" cx="196" cy="44" r="6" fill="url(#ia3red)"/>
+      <path d="M86 20l74-20 74 20" fill="none" stroke="#8ea2c8" stroke-opacity=".6"/>
+    </g>
+  </g>
+</svg></span>
         </a>
         <a class="index-row" href="#/process">
           <span class="index-num" aria-hidden="true">05</span>
           <span><strong>도입 순서</strong><p>상담부터 매달 관리까지 5단계. 큰 계약 없이 4주 시범 도입부터 시작합니다.</p></span>
           <span class="index-arrow" aria-hidden="true">→</span>
+          <span class="index-art" aria-hidden="true"><svg viewBox="0 0 320 190" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="ia4p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#eef2f8"/></linearGradient>
+    <linearGradient id="ia4b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fd6ff"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+    <linearGradient id="ia4l" gradientUnits="userSpaceOnUse" x1="46" y1="0" x2="274" y2="0"><stop offset="0" stop-color="#3b82f6"/><stop offset=".72" stop-color="#3b82f6"/><stop offset=".73" stop-color="#d5dbe6"/></linearGradient>
+    <filter id="ia4sh" x="-20%" y="-40%" width="140%" height="200%"><feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#1e3a8a" flood-opacity=".18"/></filter>
+  </defs>
+  <path d="M46 96H274" stroke="url(#ia4l)" stroke-width="4" stroke-linecap="round"/>
+  <g filter="url(#ia4sh)">
+    <rect x="22" y="72" width="62" height="48" rx="24" fill="url(#ia4p)"/>
+    <rect x="94" y="72" width="62" height="48" rx="24" fill="url(#ia4p)"/>
+    <rect x="166" y="72" width="62" height="48" rx="24" fill="url(#ia4b)"/>
+    <rect x="238" y="72" width="62" height="48" rx="24" fill="url(#ia4p)"/>
+  </g>
+  <path d="M43 96l7 7 13-14" fill="none" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M115 96l7 7 13-14" fill="none" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="ia-blink" cx="197" cy="96" r="13" fill="#fff" opacity=".28"/>
+  <circle cx="197" cy="96" r="7" fill="#fff"/>
+  <circle cx="269" cy="96" r="6" fill="none" stroke="#b7c0cf" stroke-width="3"/>
+  <rect x="182" y="132" width="30" height="6" rx="3" fill="#DC2626" opacity=".85"/>
+  <g class="ia-float"><rect x="128" y="22" width="64" height="34" rx="12" fill="#0A0A0A"/><path d="M152 56l8 9 8-9z" fill="#0A0A0A"/><rect x="140" y="33" width="40" height="5" rx="2.5" fill="#5fc8ff"/><rect x="140" y="43" width="26" height="5" rx="2.5" fill="#fff" opacity=".6"/></g>
+</svg></span>
         </a>
         <a class="index-row" href="#/faq">
           <span class="index-num" aria-hidden="true">06</span>
           <span><strong>질문</strong><p>ChatGPT·Copilot과의 차이, 자료 보안, 한글 파일, 요금을 한곳에서 찾아보세요.</p></span>
           <span class="index-arrow" aria-hidden="true">→</span>
+          <span class="index-art" aria-hidden="true"><svg viewBox="0 0 320 190" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="ia5a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fdcff"/><stop offset=".55" stop-color="#3b82f6"/><stop offset="1" stop-color="#1e3aa8"/></linearGradient>
+    <linearGradient id="ia5w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#eef2f8"/></linearGradient>
+    <radialGradient id="ia5g"><stop offset="0" stop-color="rgba(143,199,255,.45)"/><stop offset="1" stop-color="rgba(143,199,255,0)"/></radialGradient>
+    <filter id="ia5sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#1e3a8a" flood-opacity=".22"/></filter>
+  </defs>
+  <circle cx="0" cy="0" r="1" transform="translate(160 100) scale(130 80)" fill="url(#ia5g)"/>
+  <g filter="url(#ia5sh)">
+    <g class="ia-float">
+      <path d="M62 34h112a22 22 0 0 1 22 22v34a22 22 0 0 1-22 22h-70l-22 20v-20H62a22 22 0 0 1-22-22V56a22 22 0 0 1 22-22z" fill="url(#ia5a)"/>
+      <path d="M62 34h112a22 22 0 0 1 22 22" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
+      <path d="M106 64a12 12 0 1 1 18 10c-4 2.5-6 4.5-6 9" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="118" cy="96" r="4" fill="#fff"/>
+    </g>
+    <g class="ia-float" style="animation-delay:-3s">
+      <path d="M170 92h88a20 20 0 0 1 20 20v18a20 20 0 0 1-20 20h-6v18l-20-18h-62a20 20 0 0 1-20-20v-18a20 20 0 0 1 20-20z" fill="url(#ia5w)"/>
+      <circle class="ia-blink" cx="194" cy="121" r="6" fill="#3b82f6"/><circle class="ia-blink d2" cx="214" cy="121" r="6" fill="#3b82f6"/><circle class="ia-blink d3" cx="234" cy="121" r="6" fill="#DC2626"/>
+    </g>
+  </g>
+</svg></span>
         </a>
-        <a class="index-row" href="#/demo">
+        <a class="index-row is-dark" href="#/demo">
           <span class="index-num" aria-hidden="true">07</span>
           <span><strong>시범 도입 상담</strong><p>먼저 매장에서 직접 물어보세요. 4주 시범 도입을 함께 계획합니다.</p></span>
           <span class="index-arrow" aria-hidden="true">→</span>
+          <span class="index-art full" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="ia6s1" x1="0" x2="1"><stop offset="0" stop-color="rgba(29,78,216,0)"/><stop offset=".6" stop-color="#3b82f6"/><stop offset="1" stop-color="rgba(159,224,255,0)"/></linearGradient>
+    <linearGradient id="ia6s2" x1="0" x2="1"><stop offset="0" stop-color="rgba(220,38,38,0)"/><stop offset=".6" stop-color="#ef4444"/><stop offset="1" stop-color="rgba(255,208,208,0)"/></linearGradient>
+    <radialGradient id="ia6g" cx="80%" cy="90%" r="80%"><stop offset="0" stop-color="rgba(29,78,216,.55)"/><stop offset="1" stop-color="rgba(5,7,13,0)"/></radialGradient>
+    <filter id="ia6b"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <rect width="400" height="400" fill="url(#ia6g)"/>
+  <g transform="rotate(-32 200 200)" filter="url(#ia6b)">
+    <rect class="ia-streak" x="40" y="250" width="300" height="5" rx="2.5" fill="url(#ia6s1)"/>
+    <rect class="ia-streak d2" x="90" y="275" width="360" height="9" rx="4.5" fill="url(#ia6s1)" opacity=".8"/>
+    <rect class="ia-streak d3" x="0" y="300" width="280" height="3" rx="1.5" fill="url(#ia6s2)"/>
+    <rect class="ia-streak" x="120" y="322" width="340" height="14" rx="7" fill="url(#ia6s1)" opacity=".6"/>
+    <rect class="ia-streak d2" x="20" y="350" width="260" height="4" rx="2" fill="url(#ia6s1)"/>
+    <rect class="ia-streak d3" x="140" y="372" width="300" height="6" rx="3" fill="url(#ia6s2)" opacity=".7"/>
+    <rect class="ia-streak" x="60" y="398" width="380" height="10" rx="5" fill="url(#ia6s1)" opacity=".7"/>
+    <rect class="ia-streak d2" x="0" y="426" width="320" height="4" rx="2" fill="url(#ia6s1)"/>
+  </g>
+</svg></span>
         </a>
       </div>
     </div>
@@ -1783,6 +2022,188 @@ h1,h2,h3,h4,p{margin:0}
       applyFaqFilter();
     });
   });
+
+  /* ── 홈 첫 화면: 움직이는 배경 (캔버스) ── */
+  (function(){
+    var hero = document.querySelector('.hero');
+    var cv = document.getElementById('heroCanvas');
+    var btn = document.getElementById('heroMotion');
+    if (!hero || !cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d');
+    var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches:false };
+    var W = 0, H = 0, dpr = 1, cx = 0, cy = 0, f = 1, wallX = 1;
+    var leds = [], nodes = [], pulses = [], slices = [];
+    var ZF = 9, SPEED = .42, t = 0, last = 0, raf = 0;
+    var isSmall = false, onScreen = true, userStill = false, mx = 0, my = 0, px = 0, py = 0;
+
+    function sprite(rgb){
+      var c = document.createElement('canvas'); c.width = c.height = 64;
+      var g = c.getContext('2d'), gr = g.createRadialGradient(32,32,0,32,32,32);
+      gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.16,'rgba('+rgb+',1)');
+      gr.addColorStop(.45,'rgba('+rgb+',.28)'); gr.addColorStop(1,'rgba('+rgb+',0)');
+      g.fillStyle = gr; g.fillRect(0,0,64,64); return c;
+    }
+    var SP = [sprite('92,196,255'), sprite('60,235,205'), sprite('240,64,64')];
+
+    function rnd(a,b){ return a + Math.random()*(b-a); }
+    function newLed(z){
+      var r = Math.random();
+      return { side: Math.random() < .5 ? -1 : 1, y: -.44 + Math.floor(rnd(0,17))*.058 + rnd(-.004,.004), z: z == null ? rnd(.3,ZF) : z,
+        c: r < .8 ? 0 : (r < .9 ? 1 : 2), ph: rnd(0,6.28), rate: rnd(.6,3.2), fast: Math.random() < .12, dx: rnd(0,.05) };
+    }
+    function build(){
+      var r = cv.getBoundingClientRect();
+      W = Math.max(1, r.width); H = Math.max(1, r.height);
+      var small = W < 700; isSmall = small;
+      dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75);
+      cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      cx = W*(small ? .5 : .56); cy = H*.5; f = H*.62;
+      wallX = (W/2)/f*1.5;
+      var n = Math.round(Math.min(small ? 240 : 560, W*H/2000));
+      leds = []; for (var i=0;i<n;i++) leds.push(newLed());
+      slices = []; for (var s=.3; s<ZF; s+=.7) slices.push(s);
+      var nn = Math.round(Math.min(small ? 26 : 54, W*H/16000));
+      nodes = []; for (var k=0;k<nn;k++) nodes.push({ x: rnd(0,W), y: rnd(0,H), vx: rnd(-.12,.12), vy: rnd(-.1,.1), r: rnd(1,2.2) });
+      pulses = [];
+    }
+    function P(x,y,z){ return [cx + px + x*f/z, cy + py + y*f/z]; }
+    function depthA(z){ var a = 1 - z/ZF; if (z < .5) a *= (z-.3)/.2; return Math.max(0, a); }
+
+    function draw(dt){
+      t += dt;
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.clearRect(0,0,W,H);
+      var i, z, a, p, q;
+      // 바닥·천장 격자 (복도)
+      ctx.lineWidth = 1;
+      var floorY = .62, ceilY = -.62, top = -.5, bot = .56;
+      for (var sw=-1; sw<=1; sw+=2){
+        var n1 = P(sw*wallX,top,.3), n2 = P(sw*wallX,bot,.3), f1 = P(sw*wallX,top,ZF), f2 = P(sw*wallX,bot,ZF);
+        var wg = ctx.createLinearGradient(n1[0],0,f1[0],0);
+        wg.addColorStop(0,'rgba(30,60,120,.22)'); wg.addColorStop(1,'rgba(30,60,120,0)');
+        ctx.fillStyle = wg; ctx.beginPath(); ctx.moveTo(n1[0],n1[1]); ctx.lineTo(f1[0],f1[1]); ctx.lineTo(f2[0],f2[1]); ctx.lineTo(n2[0],n2[1]); ctx.closePath(); ctx.fill();
+      }
+      for (i=0;i<slices.length;i++){
+        z = slices[i] = slices[i] - SPEED*dt;
+        if (z < .3) z = slices[i] = z + Math.ceil(ZF/.7)*.7 - .0001;
+        if (z > ZF) continue;
+        a = depthA(z);
+        ctx.strokeStyle = 'rgba(92,170,255,' + (a*.34).toFixed(3) + ')';
+        p = P(-wallX,floorY,z); q = P(wallX,floorY,z);
+        ctx.beginPath(); ctx.moveTo(p[0],p[1]); ctx.lineTo(q[0],q[1]); ctx.stroke();
+        ctx.strokeStyle = 'rgba(140,190,255,' + (a*.26).toFixed(3) + ')';
+        p = P(-.22,ceilY,z); q = P(.22,ceilY,z);
+        if (!isSmall){ ctx.save(); ctx.strokeStyle = 'rgba(170,205,255,' + (a*.3).toFixed(3) + ')'; ctx.lineWidth = Math.max(1, 14/z); ctx.beginPath(); ctx.moveTo(p[0],p[1]); ctx.lineTo(q[0],q[1]); ctx.stroke(); ctx.restore(); }
+        for (var sd=-1; sd<=1; sd+=2){
+          p = P(sd*wallX,top,z); q = P(sd*wallX,bot,z);
+          ctx.beginPath(); ctx.moveTo(p[0],p[1]); ctx.lineTo(q[0],q[1]); ctx.stroke();
+        }
+      }
+      ctx.strokeStyle = 'rgba(92,170,255,.16)';
+      for (var gx=-4; gx<=4; gx++){
+        p = P(gx/4*wallX,floorY,.3); q = P(gx/4*wallX,floorY,ZF);
+        ctx.beginPath(); ctx.moveTo(p[0],p[1]); ctx.lineTo(q[0],q[1]); ctx.stroke();
+      }
+      ctx.strokeStyle = 'rgba(140,190,255,.12)';
+      [top,bot,ceilY].forEach(function(yy){
+        for (var sd2=-1; sd2<=1; sd2+=2){
+          p = P(sd2*wallX,yy,.3); q = P(sd2*wallX,yy,ZF);
+          ctx.beginPath(); ctx.moveTo(p[0],p[1]); ctx.lineTo(q[0],q[1]); ctx.stroke();
+        }
+      });
+      // 랙 LED
+      ctx.globalCompositeOperation = 'lighter';
+      for (i=0;i<leds.length;i++){
+        var L = leds[i];
+        L.z -= SPEED*dt;
+        if (L.z < .3){ leds[i] = L = newLed(ZF); }
+        a = depthA(L.z);
+        var b = L.fast ? (Math.sin(t*14+L.ph) > 0 ? 1 : .25) : .35 + .65*Math.max(0, Math.sin(t*L.rate+L.ph));
+        p = P(L.side*(wallX-L.dx), L.y, L.z);
+        var s = Math.min(34, Math.max(4.5, 5.6*f/L.z*.02));
+        ctx.globalAlpha = Math.min(1, a*b);
+        ctx.drawImage(SP[L.c], p[0]-s/2, p[1]-s/2, s, s);
+      }
+      // 신경망 연결선과 흐르는 빛
+      var maxD = Math.min(170, Math.max(110, W/9)), maxD2 = maxD*maxD;
+      for (i=0;i<nodes.length;i++){
+        var N = nodes[i];
+        N.x += N.vx*dt*60; N.y += N.vy*dt*60;
+        if (N.x < -20) N.x = W+20; if (N.x > W+20) N.x = -20;
+        if (N.y < -20) N.y = H+20; if (N.y > H+20) N.y = -20;
+      }
+      ctx.lineWidth = .8;
+      for (i=0;i<nodes.length;i++){
+        for (var j=i+1;j<nodes.length;j++){
+          var dx = nodes[i].x-nodes[j].x, dy = nodes[i].y-nodes[j].y, d2 = dx*dx+dy*dy;
+          if (d2 < maxD2){
+            ctx.globalAlpha = (1 - d2/maxD2)*.32;
+            ctx.strokeStyle = '#5cc4ff';
+            ctx.beginPath(); ctx.moveTo(nodes[i].x,nodes[i].y); ctx.lineTo(nodes[j].x,nodes[j].y); ctx.stroke();
+            if (pulses.length < 14 && Math.random() < .0016) pulses.push({ a:i, b:j, k:0, red: Math.random() < .25 });
+          }
+        }
+      }
+      for (i=0;i<nodes.length;i++){
+        ctx.globalAlpha = .85;
+        var ns = nodes[i].r*7;
+        ctx.drawImage(SP[0], nodes[i].x-ns/2, nodes[i].y-ns/2, ns, ns);
+      }
+      for (i=pulses.length-1;i>=0;i--){
+        var Pp = pulses[i]; Pp.k += dt/1.1;
+        if (Pp.k >= 1){ pulses.splice(i,1); continue; }
+        var A = nodes[Pp.a], B = nodes[Pp.b];
+        var x = A.x + (B.x-A.x)*Pp.k, y = A.y + (B.y-A.y)*Pp.k;
+        ctx.globalAlpha = Math.sin(Pp.k*Math.PI);
+        ctx.drawImage(SP[Pp.red ? 2 : 1], x-9, y-9, 18, 18);
+      }
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    function frame(now){
+      raf = 0;
+      var dt = last ? Math.min(.05, (now-last)/1000) : .016; last = now;
+      px += (mx-px)*.04; py += (my-py)*.04;
+      draw(dt);
+      if (shouldRun()) raf = requestAnimationFrame(frame);
+    }
+    function shouldRun(){ return onScreen && !userStill && !mq.matches && !document.hidden; }
+    function sync(){
+      var still = !shouldRun();
+      hero.classList.toggle('is-still', userStill || mq.matches);
+      if (!still && !raf){ last = 0; raf = requestAnimationFrame(frame); }
+      if (still && raf){ cancelAnimationFrame(raf); raf = 0; }
+    }
+    function still(){ t = 4; draw(0); }
+
+    build();
+    if (mq.matches) still();
+    sync();
+    if (btn){
+      if (mq.matches) btn.hidden = true;
+      btn.addEventListener('click', function(){
+        userStill = !userStill;
+        btn.setAttribute('aria-pressed', userStill ? 'true' : 'false');
+        btn.setAttribute('aria-label', userStill ? '배경 움직임 다시 켜기' : '배경 움직임 멈추기');
+        sync();
+      });
+    }
+    var rt = 0;
+    function onResize(){ clearTimeout(rt); rt = setTimeout(function(){ build(); if (!shouldRun()) still(); }, 120); }
+    if ('ResizeObserver' in window) new ResizeObserver(onResize).observe(hero); else window.addEventListener('resize', onResize);
+    if ('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ onScreen = es[0].isIntersecting; if (onScreen && W < 2) onResize(); sync(); }).observe(hero);
+    }
+    document.addEventListener('visibilitychange', sync);
+    if (mq.addEventListener) mq.addEventListener('change', function(){ if (mq.matches) still(); if (btn) btn.hidden = mq.matches; sync(); });
+    if (window.matchMedia && window.matchMedia('(hover:hover)').matches){
+      hero.addEventListener('pointermove', function(e){
+        var r = hero.getBoundingClientRect();
+        mx = ((e.clientX - r.left)/r.width - .5)*-36; my = ((e.clientY - r.top)/r.height - .5)*-20;
+      }, { passive:true });
+    }
+  })();
 
 })();
 </script>
