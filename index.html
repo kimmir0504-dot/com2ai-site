@@ -681,6 +681,18 @@ h1,h2,h3,h4,p{margin:0}
 @media (max-width:380px){.brand-mark{width:40px;height:40px}.brand-name{font-size:23px}.brand-by{font-size:13.5px}}
 .footer-brand .brand-mark{width:36px;height:36px}
 
+/* ── 서버 그림 설명 ── */
+.rig{max-width:1180px}
+.rig svg{max-width:960px}
+.rig-title{display:flex;align-items:center;gap:9px;margin:0 0 14px;font-size:clamp(19px,2.2vw,24px);font-weight:900;letter-spacing:-.03em;color:var(--ink)}
+.rig-dot{width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18);flex:none}
+.rig-notes{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media (min-width:760px){.rig-notes{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+.rig-notes li{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid #e3e5ea;border-radius:14px;background:#fff;font-size:15px;font-weight:700;line-height:1.45;letter-spacing:-.02em;color:var(--ink)}
+.rig-ico{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;background:linear-gradient(140deg,#5fc8ff,#1d4ed8);color:#fff;flex:none}
+.rig-ico svg{width:20px;height:20px}
+.rig-notes li:last-child .rig-ico{background:linear-gradient(140deg,#ff6b6b,#DC2626)}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
@@ -789,30 +801,41 @@ h1,h2,h3,h4,p{margin:0}
   <div class="rig-block">
     <div class="wrap">
       <div class="rig">
+        <p class="rig-title"><span class="rig-dot" aria-hidden="true"></span>회사 안에 두는 AI 서버</p>
         <svg viewBox="0 0 600 104" role="img" aria-label="검은색 사내 AI 서버 섀시, 빨간 LED 점">
           <defs>
-            <linearGradient id="rgBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23262f"/><stop offset=".5" stop-color="#0d0f14"/><stop offset="1" stop-color="#050608"/></linearGradient>
-            <linearGradient id="rgEdge" x1="0" x2="1"><stop offset="0" stop-color="rgba(95,200,255,.0)"/><stop offset=".5" stop-color="rgba(95,200,255,.9)"/><stop offset="1" stop-color="rgba(220,38,38,.0)"/></linearGradient>
-            <linearGradient id="rgSweep" x1="0" x2="1"><stop offset="0" stop-color="rgba(255,255,255,0)"/><stop offset=".5" stop-color="rgba(191,230,255,.22)"/><stop offset="1" stop-color="rgba(255,255,255,0)"/></linearGradient>
-            <linearGradient id="rgVent" x1="0" x2="1"><stop offset="0" stop-color="#5fc8ff"/><stop offset="1" stop-color="rgba(59,130,246,.3)"/></linearGradient>
+            <linearGradient id="rgBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2e38"/><stop offset=".5" stop-color="#14171e"/><stop offset="1" stop-color="#08090c"/></linearGradient>
+            <linearGradient id="rgEar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f4b"/><stop offset="1" stop-color="#1a1d24"/></linearGradient>
+            <linearGradient id="rgBay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232733"/><stop offset="1" stop-color="#111319"/></linearGradient>
+            <linearGradient id="rgSweep" x1="0" x2="1"><stop offset="0" stop-color="rgba(255,255,255,0)"/><stop offset=".5" stop-color="rgba(191,230,255,.18)"/><stop offset="1" stop-color="rgba(255,255,255,0)"/></linearGradient>
             <radialGradient id="rgLed"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ff4d4d"/><stop offset="1" stop-color="rgba(220,38,38,0)"/></radialGradient>
-            <clipPath id="rgClip"><rect x="0" y="4" width="600" height="96" rx="10"/></clipPath>
+            <pattern id="rgVent" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="2.4" fill="#05060a"/></pattern>
+            <clipPath id="rgClip"><rect x="0" y="4" width="600" height="96" rx="8"/></clipPath>
           </defs>
-          <ellipse cx="300" cy="100" rx="270" ry="6" fill="#1d4ed8" opacity=".18"/>
-          <rect x="0" y="4" width="600" height="96" rx="10" fill="url(#rgBody)"/>
-          <g clip-path="url(#rgClip)">
-            <rect class="rig-sweep" x="0" y="4" width="160" height="96" fill="url(#rgSweep)"/>
-            <rect x="0" y="4" width="600" height="1.5" fill="url(#rgEdge)"/>
-          </g>
-          <rect x="0.5" y="4.5" width="599" height="95" rx="9.5" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
-          <rect x="26" y="30" width="120" height="8" rx="4" fill="url(#rgVent)" opacity=".75"/>
-          <rect x="26" y="46" width="164" height="8" rx="4" fill="#8a8a8a" opacity=".55"/>
-          <rect x="26" y="62" width="92" height="8" rx="4" fill="url(#rgVent)" opacity=".45"/>
-          <text x="486" y="58" text-anchor="end" fill="#ffffff" font-size="22" font-weight="800" letter-spacing="-0.5" font-family="Pretendard, 'Apple SD Gothic Neo', sans-serif">사내 AI 서버</text>
-          <circle class="rig-led" cx="548" cy="51" r="22" fill="url(#rgLed)" opacity=".6"/>
-          <circle cx="548" cy="51" r="10" fill="#DC2626"/>
-          <circle cx="545" cy="48" r="3" fill="#fff" opacity=".7"/>
+          <ellipse cx="300" cy="101" rx="270" ry="4" fill="#1d4ed8" opacity=".15"/>
+          <rect x="0" y="4" width="600" height="96" rx="8" fill="url(#rgBody)"/>
+          <rect x="0" y="4" width="20" height="96" rx="6" fill="url(#rgEar)"/>
+          <rect x="580" y="4" width="20" height="96" rx="6" fill="url(#rgEar)"/>
+          <circle cx="10" cy="22" r="3.2" fill="#0b0c10"/><circle cx="10" cy="86" r="3.2" fill="#0b0c10"/>
+          <circle cx="590" cy="22" r="3.2" fill="#0b0c10"/><circle cx="590" cy="86" r="3.2" fill="#0b0c10"/>
+          <g><rect x="34" y="14" width="44" height="34" rx="3" fill="url(#rgBay)" stroke="#3a3f4c" stroke-width="1"/><rect x="39" y="20" width="26" height="3" rx="1.5" fill="#5b6273"/><rect x="39" y="26" width="26" height="3" rx="1.5" fill="#5b6273"/><rect x="39" y="32" width="26" height="3" rx="1.5" fill="#5b6273"/><rect x="39" y="39" width="34" height="4" rx="2" fill="#7a8193"/><circle cx="71" cy="22" r="2.6" fill="#3b82f6"/></g><g><rect x="84" y="14" width="44" height="34" rx="3" fill="url(#rgBay)" stroke="#3a3f4c" stroke-width="1"/><rect x="89" y="20" width="26" height="3" rx="1.5" fill="#5b6273"/><rect x="89" y="26" width="26" height="3" rx="1.5" fill="#5b6273"/><rect x="89" y="32" width="26" height="3" rx="1.5" fill="#5b6273"/><rect x="89" y="39" width="34" height="4" rx="2" fill="#7a8193"/><circle class="rig-led" style="animation-delay:0.3s" cx="121" cy="22" r="2.6" fill="#22c55e"/></g><g><rect x="134" y="14" width="44" height="34" rx="3" fill="url(#rgBay)" stroke="#3a3f4c" stroke-width="1"/><rect x="139" y="20" width="26" height="3" rx="1.5" fill="#5b6273"/><rect x="139" y="26" width="26" height="3" rx="1.5" fill="#5b6273"/><rect x="139" y="32" width="26" height="3" rx="1.5" fill="#5b6273"/><rect x="139" y="39" width="34" height="4" rx="2" fill="#7a8193"/><circle cx="171" cy="22" r="2.6" fill="#22c55e"/></g><g><rect x="184" y="14" width="44" height="34" rx="3" fill="url(#rgBay)" stroke="#3a3f4c" stroke-width="1"/><rect x="189" y="20" width="26" height="3" rx="1.5" fill="#5b6273"/><rect x="189" y="26" width="26" height="3" rx="1.5" fill="#5b6273"/><rect x="189" y="32" width="26" height="3" rx="1.5" fill="#5b6273"/><rect x="189" y="39" width="34" height="4" rx="2" fill="#7a8193"/><circle class="rig-led" style="animation-delay:0.9s" cx="221" cy="22" r="2.6" fill="#3b82f6"/></g><g><rect x="34" y="54" width="44" height="34" rx="3" fill="url(#rgBay)" stroke="#3a3f4c" stroke-width="1"/><rect x="39" y="60" width="26" height="3" rx="1.5" fill="#5b6273"/><rect x="39" y="66" width="26" height="3" rx="1.5" fill="#5b6273"/><rect x="39" y="72" width="26" height="3" rx="1.5" fill="#5b6273"/><rect x="39" y="79" width="34" height="4" rx="2" fill="#7a8193"/><circle cx="71" cy="62" r="2.6" fill="#22c55e"/></g><g><rect x="84" y="54" width="44" height="34" rx="3" fill="url(#rgBay)" stroke="#3a3f4c" stroke-width="1"/><rect x="89" y="60" width="26" height="3" rx="1.5" fill="#5b6273"/><rect x="89" y="66" width="26" height="3" rx="1.5" fill="#5b6273"/><rect x="89" y="72" width="26" height="3" rx="1.5" fill="#5b6273"/><rect x="89" y="79" width="34" height="4" rx="2" fill="#7a8193"/><circle class="rig-led" style="animation-delay:1.5s" cx="121" cy="62" r="2.6" fill="#22c55e"/></g><g><rect x="134" y="54" width="44" height="34" rx="3" fill="url(#rgBay)" stroke="#3a3f4c" stroke-width="1"/><rect x="139" y="60" width="26" height="3" rx="1.5" fill="#5b6273"/><rect x="139" y="66" width="26" height="3" rx="1.5" fill="#5b6273"/><rect x="139" y="72" width="26" height="3" rx="1.5" fill="#5b6273"/><rect x="139" y="79" width="34" height="4" rx="2" fill="#7a8193"/><circle cx="171" cy="62" r="2.6" fill="#3b82f6"/></g><g><rect x="184" y="54" width="44" height="34" rx="3" fill="url(#rgBay)" stroke="#3a3f4c" stroke-width="1"/><rect x="189" y="60" width="26" height="3" rx="1.5" fill="#5b6273"/><rect x="189" y="66" width="26" height="3" rx="1.5" fill="#5b6273"/><rect x="189" y="72" width="26" height="3" rx="1.5" fill="#5b6273"/><rect x="189" y="79" width="34" height="4" rx="2" fill="#7a8193"/><circle class="rig-led" style="animation-delay:2.1s" cx="221" cy="62" r="2.6" fill="#22c55e"/></g>
+          <rect x="246" y="14" width="114" height="74" rx="4" fill="#1c2029"/>
+          <rect x="246" y="14" width="114" height="74" rx="4" fill="url(#rgVent)"/>
+          <g clip-path="url(#rgClip)"><rect class="rig-sweep" x="0" y="4" width="160" height="96" fill="url(#rgSweep)"/></g>
+          <rect x="0.5" y="4.5" width="599" height="95" rx="7.5" fill="none" stroke="rgba(255,255,255,.1)"/>
+          <text x="486" y="50" text-anchor="end" fill="#ffffff" font-size="22" font-weight="800" letter-spacing="-0.5" font-family="Pretendard, 'Apple SD Gothic Neo', sans-serif">사내 AI 서버</text>
+          <circle class="rig-led" cx="384" cy="70" r="3" fill="#22c55e"/><circle class="rig-led" style="animation-delay:.8s" cx="396" cy="70" r="3" fill="#3b82f6"/><circle cx="408" cy="70" r="3" fill="#22c55e"/>
+          <rect x="420" y="67" width="66" height="6" rx="3" fill="#2b303b"/>
+          <circle cx="548" cy="51" r="16" fill="#0b0c10" stroke="#3a3f4b" stroke-width="2"/>
+          <circle class="rig-led" cx="548" cy="51" r="18" fill="url(#rgLed)" opacity=".45"/>
+          <circle cx="548" cy="51" r="8" fill="#DC2626"/>
+          <circle cx="545.5" cy="48.5" r="2.4" fill="#fff" opacity=".7"/>
         </svg>
+        <ul class="rig-notes">
+          <li><span class="rig-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><path d="M10 14l2-5 2 5M10.7 12.4h2.6"/></svg></span><span>AI 모델과 채팅 화면이 여기서 돌아가요</span></li>
+          <li><span class="rig-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><span>직원은 평소 메신저처럼 묻기만 하면 됩니다</span></li>
+          <li><span class="rig-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span>회사 자료는 밖으로 나가지 않습니다 · 랜선을 뽑아도 작동합니다</span></li>
+        </ul>
         <p class="rig-caption">화면 속 이름과 문서는 예시예요.</p>
       </div>
     </div>
@@ -844,192 +867,6 @@ h1,h2,h3,h4,p{margin:0}
     </div>
   </section>
 
-  <!-- 페이지 안내 인덱스 -->
-  <section class="index-sec" aria-labelledby="index-h">
-    <div class="wrap">
-      <div class="sec-rule" aria-hidden="true"></div>
-      <span class="eyebrow">다음으로 볼 내용</span>
-      <h2 id="index-h">페이지 안내</h2>
-      <div class="index-list">
-        <a class="index-row is-glow" href="#/work">
-          <span class="index-num" aria-hidden="true">02</span>
-          <span><strong>하는 일</strong><p>견적서·품의서·거래처 자료를 찾아 초안을 씁니다. 외부 클라우드 AI와의 비교표도 확인하세요.</p></span>
-          <span class="index-arrow" aria-hidden="true">→</span>
-          <span class="index-art" aria-hidden="true"><svg viewBox="0 0 320 190" aria-hidden="true" focusable="false">
-  <defs>
-    <radialGradient id="ia1o" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#f2fbff"/><stop offset=".3" stop-color="#7fd6ff"/><stop offset=".68" stop-color="#2463ff"/><stop offset="1" stop-color="#0c2585"/></radialGradient>
-    <radialGradient id="ia1g"><stop offset="0" stop-color="rgba(108,201,255,.55)"/><stop offset="1" stop-color="rgba(108,201,255,0)"/></radialGradient>
-    <linearGradient id="ia1r" gradientUnits="userSpaceOnUse" x1="24" y1="0" x2="296" y2="0"><stop offset="0" stop-color="rgba(127,214,255,0)"/><stop offset=".5" stop-color="#3b82f6"/><stop offset="1" stop-color="rgba(220,38,38,.7)"/></linearGradient>
-    <radialGradient id="ia1s" cx="40%" cy="35%"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#8fe0ff"/><stop offset="1" stop-color="#2463ff"/></radialGradient>
-    <filter id="ia1b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
-  </defs>
-  <circle cx="160" cy="96" r="96" fill="url(#ia1g)"/>
-  <circle cx="160" cy="96" r="86" fill="none" stroke="#9fdcff" stroke-opacity=".35"/>
-  <circle cx="160" cy="96" r="72" fill="none" stroke="#7fc8ff" stroke-opacity=".5" stroke-width="1.2"/>
-  <path class="ia-orbit" d="M24 96a136 34 0 1 0 272 0a136 34 0 1 0 -272 0z" transform="rotate(-10 160 96)" fill="none" stroke="url(#ia1r)" stroke-width="1.6" stroke-dasharray="120 20 6 20" stroke-linecap="round"/>
-  <g class="ia-float">
-    <circle cx="160" cy="96" r="56" fill="url(#ia1o)"/>
-    <ellipse cx="142" cy="70" rx="26" ry="14" fill="#fff" opacity=".55" filter="url(#ia1b)"/>
-    <g stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".95">
-      <path d="M136 84l24-12 24 12M136 84l24 26 24-26M136 84l0 26 24 0 24 0 0-26M160 72v38" fill="none" stroke-opacity=".7"/>
-    </g>
-    <g fill="#fff"><circle cx="160" cy="72" r="5"/><circle cx="136" cy="84" r="4.4"/><circle cx="184" cy="84" r="4.4"/><circle cx="136" cy="110" r="4"/><circle cx="184" cy="110" r="4"/><circle cx="160" cy="110" r="5"/></g>
-    <circle cx="160" cy="110" r="5" fill="#DC2626"/>
-  </g>
-  <g class="ia-blink"><circle cx="40" cy="104" r="12" fill="#fff" stroke="#bfe6ff" stroke-width="3"/><circle cx="40" cy="104" r="6" fill="url(#ia1s)"/></g>
-  <g class="ia-blink d2"><circle cx="276" cy="80" r="11" fill="#fff" stroke="#bfe6ff" stroke-width="3"/><circle cx="276" cy="80" r="5.5" fill="url(#ia1s)"/></g>
-  <circle class="ia-blink d3" cx="214" cy="26" r="9" fill="url(#ia1s)" opacity=".9"/>
-  <circle class="ia-blink" cx="118" cy="168" r="7" fill="url(#ia1s)" opacity=".8"/>
-</svg></span>
-        </a>
-        <a class="index-row" href="#/security">
-          <span class="index-num" aria-hidden="true">03</span>
-          <span><strong>자료 보안</strong><p>회사 자료가 밖으로 나가지 않는 구조와 세 가지 원칙을 다이어그램으로 확인하세요.</p></span>
-          <span class="index-arrow" aria-hidden="true">→</span>
-          <span class="index-art" aria-hidden="true"><svg viewBox="0 0 320 190" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="ia2a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfeaff"/><stop offset=".55" stop-color="#5aa8ff"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
-    <linearGradient id="ia2b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.95)"/><stop offset="1" stop-color="rgba(156,201,255,.35)"/></linearGradient>
-    <radialGradient id="ia2g"><stop offset="0" stop-color="rgba(124,196,255,.5)"/><stop offset="1" stop-color="rgba(124,196,255,0)"/></radialGradient>
-    <linearGradient id="ia2r" x1="0" x2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="rgba(59,130,246,.1)"/></linearGradient>
-    <filter id="ia2s" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
-  </defs>
-  <circle cx="0" cy="0" r="1" transform="translate(160 98) scale(120 90)" fill="url(#ia2g)"/>
-  <ellipse cx="160" cy="104" rx="132" ry="46" transform="rotate(-14 160 104)" fill="none" stroke="#bfdcff" stroke-width="1"/>
-  <g class="ia-float">
-    <path d="M160 18l62 22v44c0 40-27 66-62 84-35-18-62-44-62-84V40z" fill="#3b82f6" opacity=".35" filter="url(#ia2s)"/>
-    <path d="M160 18l62 22v44c0 40-27 66-62 84-35-18-62-44-62-84V40z" fill="url(#ia2a)"/>
-    <path d="M160 30l50 18v36c0 33-22 55-50 70-28-15-50-37-50-70V48z" fill="url(#ia2b)" opacity=".55"/>
-    <path d="M160 18l62 22v44c0 40-27 66-62 84" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/>
-    <rect x="141" y="86" width="38" height="30" rx="6" fill="#fff"/>
-    <path d="M148 86v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="160" cy="99" r="4.5" fill="#1d4ed8"/><rect x="158" y="101" width="4" height="8" rx="2" fill="#1d4ed8"/>
-  </g>
-  <path d="M30 136c40 30 190 34 262-44" fill="none" stroke="url(#ia2r)" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="292" cy="92" r="4" fill="#3b82f6"/>
-  <g class="ia-blink"><circle cx="70" cy="60" r="3" fill="#3b82f6"/><circle cx="262" cy="150" r="3.5" fill="#6366f1"/></g>
-  <g class="ia-blink d2"><circle cx="252" cy="44" r="2.5" fill="#22c3ee"/><circle cx="84" cy="150" r="2.5" fill="#DC2626"/></g>
-  <g class="ia-blink d3"><circle cx="54" cy="104" r="2" fill="#6366f1"/><circle cx="236" cy="118" r="2" fill="#22c3ee"/></g>
-</svg></span>
-        </a>
-        <a class="index-row is-dark" href="#/plans">
-          <span class="index-num" aria-hidden="true">04</span>
-          <span><strong>설치 방식</strong><p>서버가 없는 10명 이하 회사, 이미 서버가 있는 회사. 요금표와 비용 구성을 확인하세요.</p></span>
-          <span class="index-arrow" aria-hidden="true">→</span>
-          <span class="index-art" aria-hidden="true"><svg viewBox="0 0 320 190" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="ia3beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(29,78,216,0)"/><stop offset=".7" stop-color="rgba(47,107,255,.55)"/><stop offset="1" stop-color="rgba(95,200,255,.9)"/></linearGradient>
-    <linearGradient id="ia3top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b5263"/><stop offset="1" stop-color="#20242e"/></linearGradient>
-    <linearGradient id="ia3front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f3b"/><stop offset="1" stop-color="#0d0f15"/></linearGradient>
-    <linearGradient id="ia3side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#171a22"/><stop offset="1" stop-color="#07080c"/></linearGradient>
-    <radialGradient id="ia3led"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#5fc8ff"/><stop offset="1" stop-color="rgba(95,200,255,0)"/></radialGradient>
-    <radialGradient id="ia3red"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#ff4d4d"/><stop offset="1" stop-color="rgba(255,77,77,0)"/></radialGradient>
-  </defs>
-  <g opacity=".9">
-    <rect x="60" y="0" width="14" height="190" fill="url(#ia3beam)"/><rect x="96" y="0" width="6" height="190" fill="url(#ia3beam)" opacity=".6"/>
-    <rect x="214" y="0" width="10" height="190" fill="url(#ia3beam)" opacity=".8"/><rect x="250" y="0" width="18" height="190" fill="url(#ia3beam)" opacity=".5"/>
-  </g>
-  <ellipse cx="160" cy="176" rx="130" ry="14" fill="#2f6bff" opacity=".35"/>
-  <g class="ia-float">
-    <g transform="translate(0 92)">
-      <path d="M86 20l74-20 74 20-74 20z" fill="url(#ia3top)"/><path d="M86 20v26l74 20V40z" fill="url(#ia3front)"/><path d="M234 20v26l-74 20V40z" fill="url(#ia3side)"/>
-      <path d="M100 34l44 12M100 42l30 8" stroke="#5c6476" stroke-width="2.5" stroke-linecap="round"/>
-      <circle class="ia-blink" cx="210" cy="40" r="7" fill="url(#ia3led)"/><circle class="ia-blink d2" cx="196" cy="44" r="6" fill="url(#ia3red)"/>
-    </g>
-    <g transform="translate(0 54)">
-      <path d="M86 20l74-20 74 20-74 20z" fill="url(#ia3top)"/><path d="M86 20v26l74 20V40z" fill="url(#ia3front)"/><path d="M234 20v26l-74 20V40z" fill="url(#ia3side)"/>
-      <path d="M100 34l44 12M100 42l30 8" stroke="#5c6476" stroke-width="2.5" stroke-linecap="round"/>
-      <circle class="ia-blink d3" cx="210" cy="40" r="7" fill="url(#ia3led)"/><circle class="ia-blink" cx="196" cy="44" r="6" fill="url(#ia3led)"/>
-    </g>
-    <g transform="translate(0 16)">
-      <path d="M86 20l74-20 74 20-74 20z" fill="url(#ia3top)"/><path d="M86 20v26l74 20V40z" fill="url(#ia3front)"/><path d="M234 20v26l-74 20V40z" fill="url(#ia3side)"/>
-      <path d="M100 34l44 12M100 42l30 8" stroke="#5c6476" stroke-width="2.5" stroke-linecap="round"/>
-      <circle class="ia-blink d2" cx="210" cy="40" r="7" fill="url(#ia3led)"/><circle class="ia-blink d3" cx="196" cy="44" r="6" fill="url(#ia3red)"/>
-      <path d="M86 20l74-20 74 20" fill="none" stroke="#8ea2c8" stroke-opacity=".6"/>
-    </g>
-  </g>
-</svg></span>
-        </a>
-        <a class="index-row" href="#/process">
-          <span class="index-num" aria-hidden="true">05</span>
-          <span><strong>도입 순서</strong><p>상담부터 매달 관리까지 5단계. 큰 계약 없이 4주 시범 도입부터 시작합니다.</p></span>
-          <span class="index-arrow" aria-hidden="true">→</span>
-          <span class="index-art" aria-hidden="true"><svg viewBox="0 0 320 190" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="ia4p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#eef2f8"/></linearGradient>
-    <linearGradient id="ia4b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fd6ff"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
-    <linearGradient id="ia4l" gradientUnits="userSpaceOnUse" x1="46" y1="0" x2="274" y2="0"><stop offset="0" stop-color="#3b82f6"/><stop offset=".72" stop-color="#3b82f6"/><stop offset=".73" stop-color="#d5dbe6"/></linearGradient>
-    <filter id="ia4sh" x="-20%" y="-40%" width="140%" height="200%"><feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#1e3a8a" flood-opacity=".18"/></filter>
-  </defs>
-  <path d="M46 96H274" stroke="url(#ia4l)" stroke-width="4" stroke-linecap="round"/>
-  <g filter="url(#ia4sh)">
-    <rect x="22" y="72" width="62" height="48" rx="24" fill="url(#ia4p)"/>
-    <rect x="94" y="72" width="62" height="48" rx="24" fill="url(#ia4p)"/>
-    <rect x="166" y="72" width="62" height="48" rx="24" fill="url(#ia4b)"/>
-    <rect x="238" y="72" width="62" height="48" rx="24" fill="url(#ia4p)"/>
-  </g>
-  <path d="M43 96l7 7 13-14" fill="none" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M115 96l7 7 13-14" fill="none" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle class="ia-blink" cx="197" cy="96" r="13" fill="#fff" opacity=".28"/>
-  <circle cx="197" cy="96" r="7" fill="#fff"/>
-  <circle cx="269" cy="96" r="6" fill="none" stroke="#b7c0cf" stroke-width="3"/>
-  <rect x="182" y="132" width="30" height="6" rx="3" fill="#DC2626" opacity=".85"/>
-  <g class="ia-float"><rect x="128" y="22" width="64" height="34" rx="12" fill="#0A0A0A"/><path d="M152 56l8 9 8-9z" fill="#0A0A0A"/><rect x="140" y="33" width="40" height="5" rx="2.5" fill="#5fc8ff"/><rect x="140" y="43" width="26" height="5" rx="2.5" fill="#fff" opacity=".6"/></g>
-</svg></span>
-        </a>
-        <a class="index-row" href="#/faq">
-          <span class="index-num" aria-hidden="true">06</span>
-          <span><strong>질문</strong><p>ChatGPT·Copilot과의 차이, 자료 보안, 한글 파일, 요금을 한곳에서 찾아보세요.</p></span>
-          <span class="index-arrow" aria-hidden="true">→</span>
-          <span class="index-art" aria-hidden="true"><svg viewBox="0 0 320 190" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="ia5a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fdcff"/><stop offset=".55" stop-color="#3b82f6"/><stop offset="1" stop-color="#1e3aa8"/></linearGradient>
-    <linearGradient id="ia5w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#eef2f8"/></linearGradient>
-    <radialGradient id="ia5g"><stop offset="0" stop-color="rgba(143,199,255,.45)"/><stop offset="1" stop-color="rgba(143,199,255,0)"/></radialGradient>
-    <filter id="ia5sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#1e3a8a" flood-opacity=".22"/></filter>
-  </defs>
-  <circle cx="0" cy="0" r="1" transform="translate(160 100) scale(130 80)" fill="url(#ia5g)"/>
-  <g filter="url(#ia5sh)">
-    <g class="ia-float">
-      <path d="M62 34h112a22 22 0 0 1 22 22v34a22 22 0 0 1-22 22h-70l-22 20v-20H62a22 22 0 0 1-22-22V56a22 22 0 0 1 22-22z" fill="url(#ia5a)"/>
-      <path d="M62 34h112a22 22 0 0 1 22 22" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
-      <path d="M106 64a12 12 0 1 1 18 10c-4 2.5-6 4.5-6 9" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-      <circle cx="118" cy="96" r="4" fill="#fff"/>
-    </g>
-    <g class="ia-float" style="animation-delay:-3s">
-      <path d="M170 92h88a20 20 0 0 1 20 20v18a20 20 0 0 1-20 20h-6v18l-20-18h-62a20 20 0 0 1-20-20v-18a20 20 0 0 1 20-20z" fill="url(#ia5w)"/>
-      <circle class="ia-blink" cx="194" cy="121" r="6" fill="#3b82f6"/><circle class="ia-blink d2" cx="214" cy="121" r="6" fill="#3b82f6"/><circle class="ia-blink d3" cx="234" cy="121" r="6" fill="#DC2626"/>
-    </g>
-  </g>
-</svg></span>
-        </a>
-        <a class="index-row is-dark" href="#/demo">
-          <span class="index-num" aria-hidden="true">07</span>
-          <span><strong>시범 도입 상담</strong><p>먼저 매장에서 직접 물어보세요. 4주 시범 도입을 함께 계획합니다.</p></span>
-          <span class="index-arrow" aria-hidden="true">→</span>
-          <span class="index-art full" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="ia6s1" x1="0" x2="1"><stop offset="0" stop-color="rgba(29,78,216,0)"/><stop offset=".6" stop-color="#3b82f6"/><stop offset="1" stop-color="rgba(159,224,255,0)"/></linearGradient>
-    <linearGradient id="ia6s2" x1="0" x2="1"><stop offset="0" stop-color="rgba(220,38,38,0)"/><stop offset=".6" stop-color="#ef4444"/><stop offset="1" stop-color="rgba(255,208,208,0)"/></linearGradient>
-    <radialGradient id="ia6g" cx="80%" cy="90%" r="80%"><stop offset="0" stop-color="rgba(29,78,216,.55)"/><stop offset="1" stop-color="rgba(5,7,13,0)"/></radialGradient>
-    <filter id="ia6b"><feGaussianBlur stdDeviation="2"/></filter>
-  </defs>
-  <rect width="400" height="400" fill="url(#ia6g)"/>
-  <g transform="rotate(-32 200 200)" filter="url(#ia6b)">
-    <rect class="ia-streak" x="40" y="250" width="300" height="5" rx="2.5" fill="url(#ia6s1)"/>
-    <rect class="ia-streak d2" x="90" y="275" width="360" height="9" rx="4.5" fill="url(#ia6s1)" opacity=".8"/>
-    <rect class="ia-streak d3" x="0" y="300" width="280" height="3" rx="1.5" fill="url(#ia6s2)"/>
-    <rect class="ia-streak" x="120" y="322" width="340" height="14" rx="7" fill="url(#ia6s1)" opacity=".6"/>
-    <rect class="ia-streak d2" x="20" y="350" width="260" height="4" rx="2" fill="url(#ia6s1)"/>
-    <rect class="ia-streak d3" x="140" y="372" width="300" height="6" rx="3" fill="url(#ia6s2)" opacity=".7"/>
-    <rect class="ia-streak" x="60" y="398" width="380" height="10" rx="5" fill="url(#ia6s1)" opacity=".7"/>
-    <rect class="ia-streak d2" x="0" y="426" width="320" height="4" rx="2" fill="url(#ia6s1)"/>
-  </g>
-</svg></span>
-        </a>
-      </div>
-    </div>
-  </section>
 </section>
 
 <!-- ═══════════ 하는 일 (#/work) ═══════════ -->
