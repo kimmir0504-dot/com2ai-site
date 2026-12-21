@@ -858,6 +858,125 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
   .use-list > .use-note{grid-row:3;grid-column:1 / -1;margin:14px 0 14px}
   .use-item .ask-q{min-height:0}
 }
+/* ── 시연 신청 ── */
+.nav a.nav-trial{color:var(--red)}
+.mobile-menu nav a.nav-trial{color:var(--red)}
+.step-link{display:inline-flex;align-items:center;margin-top:12px;min-height:44px;padding:8px 16px;border:2px solid var(--red);border-radius:3px;background:var(--red);color:#fff;font-size:15px;font-weight:800;text-decoration:none;letter-spacing:-.01em}
+@media (hover:hover){.step-link:hover{background:#b91c1c;border-color:#b91c1c}}
+.trial-ways{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:760px){.trial-ways{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+.trial-way{position:relative;padding:clamp(20px,2.6vw,28px);border:2px solid var(--ink);border-radius:10px;background:#fff;min-width:0}
+.trial-way.is-online{background:var(--ink);color:#fff}
+.trial-tag{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-size:16px;font-weight:900}
+.trial-way h3{margin-top:12px;font-size:clamp(20px,2.3vw,24px);font-weight:900;letter-spacing:-.035em;line-height:1.25}
+.trial-way p{margin-top:8px;font-size:clamp(15px,1.6vw,16px);line-height:1.68;letter-spacing:-.01em;color:var(--ink-2)}
+.trial-way.is-online p{color:#e6e6e6}
+.trial-flow{list-style:none;margin:clamp(20px,2.6vw,28px) 0 0;padding:0;display:grid;gap:10px;grid-template-columns:minmax(0,1fr);counter-reset:tf}
+@media (min-width:760px){.trial-flow{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.trial-flow li{counter-increment:tf;padding:14px 16px;border-radius:8px;background:var(--soft);font-size:14.5px;line-height:1.6;color:var(--ink-2);letter-spacing:-.01em;min-width:0}
+.trial-flow b{display:flex;align-items:center;gap:8px;margin-bottom:3px;font-size:15.5px;font-weight:900;color:var(--ink)}
+.trial-flow b::before{content:counter(tf);display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;flex:none}
+.trial-warn{margin-top:14px;padding:12px 14px;border-left:4px solid var(--red);background:#fff5f5;font-size:14.5px;font-weight:700;line-height:1.6;color:var(--ink);letter-spacing:-.01em}
+.trial-card{margin-top:clamp(24px,3vw,34px);padding:clamp(22px,3.2vw,36px);border:2.5px solid var(--ink);border-radius:14px;background:#fff;min-width:0}
+.trial-card h3{font-size:clamp(21px,2.4vw,25px);font-weight:900;letter-spacing:-.035em;line-height:1.25;color:var(--ink)}
+.trial-form{margin-top:18px;display:grid;gap:16px}
+.tf-grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:700px){.tf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tf-field{display:grid;gap:6px;min-width:0;margin:0;padding:0;border:0}
+.tf-label{font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.01em;padding:0}
+.tf-label.req::after,.req-dot{content:"";display:inline-block;width:6px;height:6px;margin-left:5px;border-radius:50%;background:var(--red);vertical-align:middle}
+.trial-form input[type=text],.trial-form input[type=tel],.trial-form select,.trial-form textarea{width:100%;min-height:48px;padding:10px 12px;border:2px solid var(--line);border-radius:6px;background:#fff;font:inherit;font-size:16px;color:var(--ink)}
+.trial-form textarea{min-height:110px;resize:vertical;line-height:1.6}
+.trial-form input:focus,.trial-form select:focus,.trial-form textarea:focus{outline:none;border-color:var(--ink)}
+.trial-form .is-bad{border-color:var(--red)!important;background:#fff5f5}
+.tf-mode{display:flex;flex-wrap:wrap;gap:10px}
+.tf-mode legend{width:100%;margin-bottom:6px}
+.tf-choice{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:2px solid var(--line);border-radius:6px;background:#fff;font-size:15.5px;font-weight:700;cursor:pointer}
+.tf-choice input{width:18px;height:18px;accent-color:var(--red);margin:0;flex:none}
+.tf-choice:has(input:checked){border-color:var(--ink)}
+.tf-choice em{font-style:normal}
+.tf-consent{padding:14px 16px;border-radius:8px;background:var(--soft)}
+.tf-consent-h{font-size:14px;font-weight:900;color:var(--ink)}
+.tf-consent ul{margin:8px 0 10px;padding-left:18px;font-size:14px;line-height:1.7;color:var(--ink-2)}
+.tf-consent .tf-choice{border:0;padding:4px 0;background:transparent;min-height:36px}
+.tf-msg{font-size:15px;font-weight:800;line-height:1.6;color:var(--ink);min-height:1em}
+.tf-msg.is-bad{color:var(--red)}
+.tf-msg.is-ok{color:#15803d}
+.step-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.step-links .step-link{margin-top:0}
+.step-link.is-ghost{background:#fff;color:var(--ink);border-color:var(--ink)}
+@media (hover:hover){.step-link.is-ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}}
+@media (min-width:980px) and (max-width:1179px){.nav a{padding:0 8px;font-size:14.5px}.nav a::after{left:8px;right:8px}}
+.trial-now{display:inline-flex;margin-top:16px}
+.tf-msg a{color:var(--red)}
+.tf-msg a.tf-alt{margin-top:10px;color:#fff}
+/* ── 인터넷 시연 (#/try) ── */
+.try-app{border:2.5px solid var(--ink);border-radius:14px;background:#fff;overflow:hidden;min-width:0}
+.try-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 18px;background:var(--ink);color:#fff}
+.try-logo{display:inline-flex;align-items:center;gap:6px;font-size:20px;font-weight:900;letter-spacing:-.04em}
+.try-logo i{font-style:normal;padding:1px 7px;border-radius:6px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);font-size:16px;line-height:1.35}
+.try-logo small{margin-left:2px;font-size:12.5px;font-weight:700;color:#9ca3af;letter-spacing:0}
+.try-sample{padding:3px 10px;border-radius:999px;background:var(--red);font-size:12.5px;font-weight:800}
+.try-user{margin-left:auto;font-size:13px;font-weight:700;color:#d1d5db}
+.try-tabs{display:flex;gap:0;border-bottom:2px solid var(--ink);overflow-x:auto}
+.try-tabs button{flex:1 0 auto;min-height:50px;padding:10px 16px;border:0;border-right:1px solid var(--line);background:var(--soft);font:inherit;font-size:15.5px;font-weight:800;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.try-tabs button:last-child{border-right:0}
+.try-tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:inset 0 -4px 0 var(--red)}
+.try-panel{padding:clamp(14px,2vw,20px)}
+.try-ask{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.try-ask{grid-template-columns:300px minmax(0,1fr);gap:20px}}
+.try-qs-h{font-size:14px;font-weight:900;color:var(--ink)}
+.try-cats{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.try-cats button{min-height:34px;padding:4px 11px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font:inherit;font-size:13px;font-weight:800;color:var(--ink-2);cursor:pointer}
+.try-cats button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.try-qlist{display:grid;gap:6px;margin-top:10px;max-height:260px;overflow-y:auto;padding-right:2px}
+@media (min-width:900px){.try-qlist{max-height:540px}}
+.try-qlist button{display:block;width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--soft);font:inherit;font-size:14px;font-weight:700;line-height:1.45;color:var(--ink);text-align:left;cursor:pointer;letter-spacing:-.01em}
+@media (hover:hover){.try-qlist button:hover{border-color:var(--ink);background:#fff}}
+.try-qlist button.is-done{color:var(--muted)}
+.try-chat{display:flex;flex-direction:column;min-width:0;border:1.5px solid var(--line);border-radius:10px;background:#f7f8fa}
+.try-log{flex:1;display:flex;flex-direction:column;gap:12px;padding:14px;height:460px;overflow-y:auto}
+@media (min-width:900px){.try-log{height:560px}}
+.tm{display:flex;flex-direction:column;gap:4px;max-width:92%}
+.tm.me{align-self:flex-end;align-items:flex-end}
+.tm-who{font-size:12px;font-weight:800;color:var(--muted)}
+.tm.me .tm-b{padding:10px 14px;border-radius:12px 12px 2px 12px;background:var(--ink);color:#fff;font-size:15px;font-weight:700;line-height:1.5}
+.tm.ai .tm-b{padding:12px 14px;border-radius:2px 12px 12px 12px;border:1.5px solid var(--line);background:#fff;min-width:0;max-width:100%}
+.tm.ai{max-width:100%}
+.tm-dots{display:inline-flex;gap:4px;padding:4px 0}
+.tm-dots i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:tmDot 1s infinite ease-in-out}
+.tm-dots i:nth-child(2){animation-delay:.15s}.tm-dots i:nth-child(3){animation-delay:.3s}
+@keyframes tmDot{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.ans-deny{margin-top:8px;padding:10px 12px;border-radius:6px;background:#fff5f5;border-left:4px solid var(--red);font-size:14px;line-height:1.6;color:var(--ink)}
+.try-chat .ans-docs{margin-top:10px}
+.try-chat .ans-doc::before,.try-folder li::before{content:"";width:9px;height:11px;margin-right:2px;border:1.5px solid currentColor;border-radius:1px;flex:none}
+.tm-more{margin-top:8px;font-size:13.5px;font-weight:700}
+.tm-more a{color:var(--red)}
+.try-input{display:flex;gap:8px;padding:10px;border-top:1.5px solid var(--line);background:#fff;border-radius:0 0 10px 10px}
+.try-input input{flex:1;min-width:0;min-height:48px;padding:10px 12px;border:2px solid var(--line);border-radius:6px;font:inherit;font-size:16px}
+.try-input input:focus{outline:none;border-color:var(--ink)}
+.try-input .btn{min-height:48px;padding:8px 18px;font-size:15px}
+.try-docs-note{font-size:14.5px;line-height:1.65;color:var(--ink-2);letter-spacing:-.01em}
+.try-docs-note a{color:var(--red);font-weight:800}
+.try-folders{display:grid;gap:12px;margin-top:12px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:760px){.try-folders{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.try-folder{border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.try-folder h4{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:900;color:var(--ink)}
+.try-folder h4 span{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--muted)}
+.try-folder ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.try-folder li{display:flex;align-items:center;gap:6px;font-size:13.5px;line-height:1.5;color:#1d4ed8;font-weight:600;overflow-wrap:anywhere}
+.try-folder.is-locked{background:var(--soft)}
+.try-folder.is-locked p{margin-top:6px;font-size:13.5px;line-height:1.6;color:var(--ink-2)}
+.try-lock{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--ink);color:#fff;font-size:11.5px;font-weight:800}
+.try-frame{margin-top:12px;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:#f3f4f6}
+.try-frame iframe{display:block;width:100%;height:860px;border:0}
+@media (max-width:699px){.try-frame iframe{height:980px}}
+.try-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:clamp(20px,2.6vw,28px);padding:clamp(20px,2.8vw,30px);border-radius:12px;background:var(--ink);color:#fff}
+.try-cta h3{font-size:clamp(20px,2.4vw,25px);font-weight:900;letter-spacing:-.035em;line-height:1.3}
+.try-cta p{margin-top:6px;max-width:40em;font-size:15px;line-height:1.65;color:#d1d5db}
+.try-cta .btn{flex:none}
+@media (max-width:599px){.try-cta .btn{width:100%}}
+
 </style>
 </head>
 <body>
@@ -877,6 +996,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
       <a href="#/plans" data-nav="plans">설치 방식</a>
       <a href="#/process" data-nav="process">도입 순서</a>
       <a href="#/faq" data-nav="faq">질문</a>
+      <a class="nav-trial" href="#/try" data-nav="try">시연해 보기</a>
     </nav>
     <div class="header-actions">
       <a class="btn btn-primary btn-sm header-cta" href="#/demo" data-nav="demo">시범 도입 상담</a>
@@ -894,6 +1014,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
       <a href="#/plans" data-nav="plans">설치 방식</a>
       <a href="#/process" data-nav="process">도입 순서</a>
       <a href="#/faq" data-nav="faq">질문</a>
+      <a class="nav-trial" href="#/try" data-nav="try">시연해 보기</a>
       <a class="btn btn-primary btn-block" href="#/demo" data-nav="demo">4주 시범 도입 상담하기</a>
     </nav>
   </div>
@@ -915,6 +1036,10 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
           <li>직원별 계정</li>
           <li>10~50명 회사</li>
         </ul>
+        <div class="hero-cta">
+          <a class="btn btn-red" href="#/try">지금 바로 시연해 보기 →</a>
+          <a class="btn btn-ghost" href="#/work">서비스 보기</a>
+        </div>
       </div>
 
       <div class="hero-mock" id="example">
@@ -1472,8 +1597,9 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
         <li class="step">
           <span class="step-num" aria-hidden="true">2</span>
           <div class="step-body">
-            <h3>데모 보기</h3>
-            <p>컴투게더 매장에서 쓰는 화면으로 직접 물어보세요.</p>
+            <h3>시연해 보기</h3>
+            <p>컴투게더 매장에 오시거나, 인터넷으로 접속해 직접 자료를 넣고 물어보세요. 미리 넣어 둔 가상 회사 문서로도 해 볼 수 있습니다.</p>
+            <div class="step-links"><a class="step-link" href="#/try">지금 바로 해 보기 →</a><a class="step-link is-ghost" href="#/trial">시연 신청하기</a></div>
           </div>
         </li>
         <li class="step is-key">
@@ -1756,6 +1882,150 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
   </div>
 </section>
 
+<!-- ═══════════ 인터넷 시연 (#/try) ═══════════ -->
+<section class="page" id="page-try" data-page="try" aria-labelledby="try-h" tabindex="-1" hidden>
+  <div class="page-head">
+    <div class="wrap head-split">
+      <div class="head-copy">
+        <span class="eyebrow">시연해 보기</span>
+        <h2 id="try-h">지금 바로<br>물어보세요</h2>
+      </div>
+      <p>실제 납품 화면과 같은 모양입니다. 가상 회사 ‘다올정보통신’의 5년치 문서가 들어 있다고 보고, 아래 질문을 눌러 보세요. 우리 회사 자료로 해 보려면 시연 신청을 해 주세요.</p>
+    </div>
+  </div>
+
+  <div class="page-block">
+    <div class="wrap">
+      <div class="try-app">
+        <div class="try-top">
+          <span class="try-logo"><b>컴투</b><i>AI</i><small>by 컴투게더</small></span>
+          <span class="try-sample">체험용 예시 화면</span>
+          <span class="try-user">영업팀 김신입</span>
+        </div>
+        <div class="try-tabs" role="tablist" aria-label="시연 화면">
+          <button type="button" role="tab" id="tt-ask" aria-controls="tp-ask" aria-selected="true">AI에게 묻기</button>
+          <button type="button" role="tab" id="tt-docs" aria-controls="tp-docs" aria-selected="false" tabindex="-1">회사 문서함</button>
+          <button type="button" role="tab" id="tt-sign" aria-controls="tp-sign" aria-selected="false" tabindex="-1">전자결재</button>
+        </div>
+
+        <div class="try-panel" id="tp-ask" role="tabpanel" aria-labelledby="tt-ask">
+          <div class="try-ask">
+            <aside class="try-qs" aria-label="예시 질문">
+              <p class="try-qs-h">눌러서 물어보기</p>
+              <div class="try-cats" id="tryCats"></div>
+              <div class="try-qlist" id="tryQs"></div>
+            </aside>
+            <div class="try-chat">
+              <div class="try-log" id="tryLog" aria-live="polite">
+                <div class="tm ai"><span class="tm-who">컴투 AI</span><div class="tm-b"><p class="ans-lead">안녕하세요. 회사 문서에서 찾아 답해 드려요.</p><p class="ans-warn">왼쪽 질문을 누르거나 아래에 직접 적어 보세요.</p></div></div>
+              </div>
+              <form class="try-input" id="tryForm" autocomplete="off">
+                <input type="text" id="tryText" placeholder="예) 출장비 규정 알려 줘" aria-label="질문 적기" maxlength="120">
+                <button type="submit" class="btn btn-primary">보내기</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="try-panel" id="tp-docs" role="tabpanel" aria-labelledby="tt-docs" hidden>
+          <p class="try-docs-note">AI는 이 폴더 안의 문서만 보고 답합니다. 폴더마다 볼 수 있는 사람을 정할 수 있어요.</p>
+          <div class="try-folders" id="tryFolders"></div>
+        </div>
+
+        <div class="try-panel" id="tp-sign" role="tabpanel" aria-labelledby="tt-sign" hidden>
+          <p class="try-docs-note">품의서, 지출결의서, 휴가신청서를 써서 올리고 팀장·대표 순서로 승인해 보세요. 입력한 내용은 이 기기 브라우저에만 남습니다. <a href="approval-demo.html" target="_blank" rel="noopener">새 창에서 크게 보기 →</a></p>
+          <div class="try-frame"><iframe data-src="approval-demo.html" title="전자결재 시연" loading="lazy"></iframe></div>
+        </div>
+      </div>
+
+      <div class="try-cta">
+        <div>
+          <h3>우리 회사 자료로 해 보고 싶다면</h3>
+          <p>시연 신청을 하시면 매장에서, 또는 인터넷으로 실제 AI 서버에 우리 회사 견적서를 넣고 물어볼 수 있습니다.</p>
+        </div>
+        <a class="btn btn-red btn-lg" href="#/trial">시연 신청하기 →</a>
+      </div>
+      <p class="tiny-note">이 화면의 답은 체험용으로 미리 만들어 둔 예시입니다. 회사 이름, 숫자, 문서 이름은 모두 지어낸 것입니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 시연 신청 (#/trial) ═══════════ -->
+<section class="page" id="page-trial" data-page="trial" aria-labelledby="trial-h" tabindex="-1" hidden>
+  <div class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">시연 신청</span>
+      <h2 id="trial-h">말로 듣지 말고<br>직접 물어보세요</h2>
+      <p>매장에 오셔도 되고, 사무실에서 인터넷으로 접속해도 됩니다. 실제로 돌아가는 서버옆 AI에 우리 회사 자료를 넣고 물어보세요.</p>
+      <a class="btn btn-ghost trial-now" href="#/try">신청 없이 예시 화면부터 해 보기 →</a>
+    </div>
+  </div>
+
+  <div class="page-block">
+    <div class="wrap">
+      <div class="trial-ways">
+        <article class="trial-way">
+          <span class="trial-tag">1</span>
+          <h3>매장 방문 시연</h3>
+          <p>용산 원효전자상가 컴투게더 매장의 AI 서버로 직접 물어봅니다. 랜선을 뽑고도 답하는 모습까지 보여 드립니다.</p>
+        </article>
+        <article class="trial-way is-online">
+          <span class="trial-tag">2</span>
+          <h3>인터넷 시연</h3>
+          <p>사무실에서 인터넷으로 매장 AI 서버에 접속합니다. 견적서 같은 자료를 직접 넣어 보거나, 미리 넣어 둔 5년치 가상 회사 문서로 물어볼 수 있습니다.</p>
+        </article>
+      </div>
+
+      <ol class="trial-flow" aria-label="인터넷 시연 순서">
+        <li><b>신청</b>아래 칸을 채워 보내 주세요.</li>
+        <li><b>주소·계정 받기</b>신청하시면 체험 주소와 회사 전용 계정을 보내 드립니다.</li>
+        <li><b>직접 해 보기</b>자료를 넣고 평소 말투로 물어보세요.</li>
+        <li><b>자료 삭제</b>체험이 끝나면 넣은 자료와 계정을 지웁니다.</li>
+      </ol>
+
+      <p class="trial-warn">체험에는 주민등록번호, 계좌번호, 개인 건강 정보처럼 민감한 자료는 넣지 마세요. 회사마다 계정이 따로라 다른 회사는 자료를 볼 수 없습니다.</p>
+
+      <div class="trial-card">
+        <h3>시연 신청</h3>
+        <p class="form-sub">빨간 점이 있는 칸은 꼭 적어 주세요. 영업일 기준 하루 안에 연락드립니다.</p>
+        <form class="trial-form" id="trialForm" novalidate>
+          <div class="tf-grid">
+            <label class="tf-field"><span class="tf-label req">이름</span><input type="text" name="name" autocomplete="name" required></label>
+            <label class="tf-field"><span class="tf-label req">회사명</span><input type="text" name="company" autocomplete="organization" required></label>
+            <label class="tf-field"><span class="tf-label req">연락처</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required></label>
+            <label class="tf-field"><span class="tf-label">인원 규모</span>
+              <select name="size">
+                <option value="">고르세요</option>
+                <option>10명 미만</option>
+                <option>10~30명</option>
+                <option>30~50명</option>
+                <option>50명 이상</option>
+              </select>
+            </label>
+          </div>
+          <fieldset class="tf-field tf-mode">
+            <legend class="tf-label req">원하는 시연</legend>
+            <label class="tf-choice"><input type="radio" name="mode" value="매장 방문" required><span>매장 방문 시연</span></label>
+            <label class="tf-choice"><input type="radio" name="mode" value="인터넷 시연"><span>인터넷 시연</span></label>
+          </fieldset>
+          <label class="tf-field"><span class="tf-label">남길 말</span><textarea name="memo" rows="4" placeholder="예) 영업팀 견적서로 해 보고 싶어요. 다음 주 화요일 오후가 좋아요."></textarea></label>
+          <div class="tf-consent">
+            <p class="tf-consent-h">개인정보 수집·이용 안내</p>
+            <ul>
+              <li>모으는 것: 이름, 회사명, 연락처, 인원 규모</li>
+              <li>쓰는 곳: 시연 일정과 체험 계정 안내 연락</li>
+              <li>보관: 시연 안내가 끝나면 지웁니다. 요청하시면 바로 지웁니다.</li>
+            </ul>
+            <label class="tf-choice"><input type="checkbox" name="agree" required><span>위 내용을 읽었고 동의합니다 <em class="req-dot" aria-hidden="true"></em></span></label>
+          </div>
+          <button class="btn btn-red btn-lg btn-block" type="submit">시연 신청하기</button>
+          <p class="tf-msg" id="trialMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ═══════════ 데모 신청 (#/demo) ═══════════ -->
 <section class="page" id="page-demo" data-page="demo" aria-labelledby="apply-h" tabindex="-1" hidden>
   <div class="page-head">
@@ -1852,6 +2122,8 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
         <a href="#/plans">설치 방식</a>
         <a href="#/process">도입 순서</a>
         <a href="#/faq">질문</a>
+        <a href="#/try">시연해 보기</a>
+        <a href="#/trial">시연 신청</a>
         <a href="#/demo">시범 도입 상담</a>
       </nav>
     </div>
@@ -1981,7 +2253,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
   }
 
   /* ── 해시 라우팅: 페이지 전환 ── */
-  var ROUTES = { '/':'home', '/work':'work', '/note':'note', '/compare':'work', '/security':'security', '/plans':'plans', '/process':'process', '/faq':'faq', '/demo':'demo' };
+  var ROUTES = { '/':'home', '/work':'work', '/note':'note', '/compare':'work', '/security':'security', '/plans':'plans', '/process':'process', '/faq':'faq', '/demo':'demo', '/trial':'trial', '/try':'try' };
   var LEGACY = { 'top':'home', 'home':'home', 'example':'home', 'compare':'work', 'features':'work', 'setup':'plans', 'pricing':'plans', 'process':'process', 'faq':'faq', 'apply':'demo' };
   var TITLES = {
     home: '서버옆 AI — 신입직원도 부장처럼',
@@ -1991,7 +2263,9 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
     plans: '설치 방식·요금 — 서버옆 AI',
     process: '도입 순서 — 서버옆 AI',
     faq: '질문 — 서버옆 AI',
-    demo: '시범 도입 상담 — 서버옆 AI'
+    demo: '시범 도입 상담 — 서버옆 AI',
+    trial: '시연 신청 — 서버옆 AI',
+    'try': '시연해 보기 — 서버옆 AI'
   };
   var pageEls = $$('.page');
   var currentRoute = null;
@@ -2619,6 +2893,101 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
     idx[k] = (idx[k] + Number(b.getAttribute('data-dir')) + n) % n; show(k);
   });
 })();
+</script>
+<script>
+/* ── 시연 신청: 비공개 구글 시트로 저장 (구글 설문지 연결 후 동작) ── */
+(function(){
+  /* 구글 설문지 주소와 칸 번호를 여기에 넣으면 저장이 됩니다. 비어 있으면 저장하지 않고 전화 안내만 보여 줍니다. */
+  var TRIAL_FORM = { action: '', entry: { name:'', company:'', phone:'', size:'', mode:'', memo:'' } };
+  var f = document.getElementById('trialForm'); if (!f) return;
+  var msg = document.getElementById('trialMsg');
+  function say(t, cls){ msg.textContent = t; msg.className = 'tf-msg' + (cls ? ' ' + cls : ''); }
+  f.addEventListener('input', function(e){ if (e.target.classList) e.target.classList.remove('is-bad'); });
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var bad = [];
+    ['name','company','phone'].forEach(function(n){ var el = f.elements[n]; if (!el.value.trim()) { el.classList.add('is-bad'); bad.push(el); } });
+    if (!f.querySelector('input[name=mode]:checked')) bad.push(f.querySelector('input[name=mode]'));
+    if (!f.elements.agree.checked) bad.push(f.elements.agree);
+    if (bad.length) { say('빨간 점이 있는 칸과 개인정보 동의를 확인해 주세요.', 'is-bad'); bad[0].focus(); return; }
+    if (!TRIAL_FORM.action) { msg.className = 'tf-msg'; msg.innerHTML = '지금은 아래 상담 신청서로 보내 주시거나 <a href="tel:027801444">02-780-1444</a>로 전화 주세요. 바로 시연 일정을 잡아 드립니다.<br><a class="btn btn-primary tf-alt" href="https://docs.google.com/forms/d/e/1FAIpQLSfyHbJlmYlKT84EdMN4FlO4hAKWi914jn6XnX0Cq0epTAoc9A/viewform" target="_blank" rel="noopener noreferrer">상담 신청서 열기 →</a>'; return; }
+    var data = new FormData();
+    Object.keys(TRIAL_FORM.entry).forEach(function(k){
+      var id = TRIAL_FORM.entry[k]; if (!id) return;
+      var v = k === 'mode' ? f.querySelector('input[name=mode]:checked').value : f.elements[k].value;
+      data.append(id, v);
+    });
+    var btn = f.querySelector('button[type=submit]'); btn.disabled = true; say('보내는 중이에요…');
+    fetch(TRIAL_FORM.action, { method:'POST', mode:'no-cors', body:data })
+      .then(function(){ f.reset(); say('신청됐어요. 영업일 기준 하루 안에 연락드리고, 인터넷 시연은 체험 주소와 계정을 보내 드립니다.', 'is-ok'); })
+      .catch(function(){ say('보내지 못했어요. 02-780-1444로 전화 주세요.', 'is-bad'); })
+      .then(function(){ btn.disabled = false; });
+  });
+})();
+
+/* ── 인터넷 시연: 미리 만든 예시 답 (실제 AI 서버 연결 없음) ── */
+(function(){
+  var D = {"items": [{"cat": "견적서", "q": "대성상사 작년 견적서 기준으로 올해 견적 초안 만들어 줘", "a": "<p class=\"ans-lead\">2025년 11월 대성상사 견적서와 같은 구성으로 초안을 만들었어요.<\/p><table class=\"ans-t\"><thead><tr><th>품목<\/th><th>수량<\/th><th>단가<\/th><\/tr><\/thead><tbody><tr><td>사무용 PC<\/td><td>10대<\/td><td>850,000<\/td><\/tr><tr><td>27인치 모니터<\/td><td>10대<\/td><td>210,000<\/td><\/tr><tr><td>설치·이전 작업<\/td><td>1식<\/td><td>300,000<\/td><\/tr><\/tbody><tfoot><tr><td colspan=\"2\">합계 (VAT 별도)<\/td><td>10,900,000<\/td><\/tr><\/tfoot><\/table><p class=\"ans-warn\">단가는 지난 견적 기준입니다. 올해 단가는 담당자가 확인해 주세요.<\/p><div class=\"ans-docs\"><span class=\"ans-docs-h\">참고한 문서<\/span><span class=\"ans-doc\">대성상사_견적서_2025-11.xlsx<\/span><\/div>", "kw": "대성상사 견적 작년"}, {"cat": "견적서", "q": "한결물산 노트북 견적, 지난번 단가로 다시 뽑아 줘", "a": "<p class=\"ans-lead\">2025년 9월 한결물산 견적서와 같은 구성으로 초안을 만들었어요.<\/p><table class=\"ans-t\"><thead><tr><th>품목<\/th><th>수량<\/th><th>단가<\/th><\/tr><\/thead><tbody><tr><td>업무용 노트북<\/td><td>20대<\/td><td>1,150,000<\/td><\/tr><tr><td>노트북 가방<\/td><td>20개<\/td><td>35,000<\/td><\/tr><tr><td>윈도우 설치<\/td><td>20대<\/td><td>20,000<\/td><\/tr><\/tbody><tfoot><tr><td colspan=\"2\">합계 (VAT 별도)<\/td><td>24,100,000<\/td><\/tr><\/tfoot><\/table><p class=\"ans-warn\">단가는 지난 견적 기준입니다. 올해 단가는 담당자가 확인해 주세요.<\/p><div class=\"ans-docs\"><span class=\"ans-docs-h\">참고한 문서<\/span><span class=\"ans-doc\">한결물산_견적서_2025-09.xlsx<\/span><\/div>", "kw": "한결물산 노트북 견적 단가"}, {"cat": "견적서", "q": "우리물류 라벨 프린터 소모품 견적 다시 만들어 줘", "a": "<p class=\"ans-lead\">2025년 10월 우리물류 견적서와 같은 구성으로 초안을 만들었어요.<\/p><table class=\"ans-t\"><thead><tr><th>품목<\/th><th>수량<\/th><th>단가<\/th><\/tr><\/thead><tbody><tr><td>라벨 프린터<\/td><td>2대<\/td><td>390,000<\/td><\/tr><tr><td>라벨지<\/td><td>50롤<\/td><td>15,000<\/td><\/tr><tr><td>리본<\/td><td>20개<\/td><td>12,000<\/td><\/tr><\/tbody><tfoot><tr><td colspan=\"2\">합계 (VAT 별도)<\/td><td>1,770,000<\/td><\/tr><\/tfoot><\/table><p class=\"ans-warn\">단가는 지난 견적 기준입니다. 올해 단가는 담당자가 확인해 주세요.<\/p><div class=\"ans-docs\"><span class=\"ans-docs-h\">참고한 문서<\/span><span class=\"ans-doc\">우리물류_견적서_2025-10.xlsx<\/span><\/div>", "kw": "우리물류 라벨 프린터 견적"}, {"cat": "견적서", "q": "한빛학원 강의실 PC 교체 견적 만들어 줘", "a": "<p class=\"ans-lead\">2025년 1월 한빛학원 견적서와 같은 구성으로 초안을 만들었어요.<\/p><table class=\"ans-t\"><thead><tr><th>품목<\/th><th>수량<\/th><th>단가<\/th><\/tr><\/thead><tbody><tr><td>데스크탑<\/td><td>15대<\/td><td>720,000<\/td><\/tr><tr><td>키보드·마우스<\/td><td>15세트<\/td><td>30,000<\/td><\/tr><tr><td>설치 작업<\/td><td>1식<\/td><td>400,000<\/td><\/tr><\/tbody><tfoot><tr><td colspan=\"2\">합계 (VAT 별도)<\/td><td>11,650,000<\/td><\/tr><\/tfoot><\/table><p class=\"ans-warn\">단가는 지난 견적 기준입니다. 올해 단가는 담당자가 확인해 주세요.<\/p><div class=\"ans-docs\"><span class=\"ans-docs-h\">참고한 문서<\/span><span class=\"ans-doc\">한빛학원_견적서_2025-01.xlsx<\/span><\/div>", "kw": "한빛학원 PC 견적 강의실"}, {"cat": "품의서·보고서", "q": "장비 교체 품의서, 지난번 양식대로 써 줘", "a": "<p class=\"ans-lead\">지난번 품의서 양식대로 초안을 썼어요.<\/p><dl class=\"ans-dl\"><div><dt>제목<\/dt><dd>사무실 PC 교체의 건<\/dd><\/div><div><dt>목적<\/dt><dd>7년 된 PC 10대가 느려져 문서 작업이 자주 멈춤<\/dd><\/div><div><dt>내용<\/dt><dd>사무용 PC 10대 교체, 예산 10,900,000원 (VAT 별도)<\/dd><\/div><div><dt>일정<\/dt><dd>결재 후 2주 안에 설치, 주말 작업<\/dd><\/div><\/dl><p class=\"ans-warn\">결재는 지금처럼 사람이 합니다.<\/p><div class=\"ans-docs\"><span class=\"ans-docs-h\">참고한 문서<\/span><span class=\"ans-doc\">장비교체_품의서_2024.docx<\/span><span class=\"ans-doc\">품의서_양식.docx<\/span><\/div>", "kw": "장비 교체 품의서"}, {"cat": "품의서·보고서", "q": "출장 보고서, 지난번 양식대로 정리해 줘", "a": "<p class=\"ans-lead\">출장 보고서 양식에 맞춰 정리했어요.<\/p><dl class=\"ans-dl\"><div><dt>제목<\/dt><dd>부산 거래처 방문 출장 보고<\/dd><\/div><div><dt>일정<\/dt><dd>12월 18일~19일, 1박 2일<\/dd><\/div><div><dt>내용<\/dt><dd>거래처 2곳 방문, 내년 납품 단가 협의<\/dd><\/div><div><dt>결과<\/dt><dd>1곳이 단가 3% 인하 요청, 다음 주 회신 약속<\/dd><\/div><\/dl><p class=\"ans-warn\">숫자와 약속은 담당자가 한 번 더 확인해 주세요.<\/p><div class=\"ans-docs\"><span class=\"ans-docs-h\">참고한 문서<\/span><span class=\"ans-doc\">출장보고서_양식.docx<\/span><span class=\"ans-doc\">부산출장_메모.txt<\/span><\/div>", "kw": "출장 보고서 부산"}, {"cat": "품의서·보고서", "q": "이번 주 주간 업무 보고서 써 줘", "a": "<p class=\"ans-lead\">이번 주 기록을 모아 주간 보고서로 정리했어요.<\/p><dl class=\"ans-dl\"><div><dt>기간<\/dt><dd>12월 15일~19일<\/dd><\/div><div><dt>완료<\/dt><dd>견적 12건, 납품 5건<\/dd><\/div><div><dt>진행<\/dt><dd>학원 PC 15대 설치 일정 조율 중<\/dd><\/div><div><dt>다음 주<\/dt><dd>연말 재고 조사, 거래처 연하장 발송<\/dd><\/div><\/dl><p class=\"ans-warn\">빠진 일이 있으면 직접 더해 주세요.<\/p><div class=\"ans-docs\"><span class=\"ans-docs-h\">참고한 문서<\/span><span class=\"ans-doc\">주간업무보고_양식.docx<\/span><span class=\"ans-doc\">업무일지_12월.xlsx<\/span><\/div>", "kw": "주간 업무 보고"}, {"cat": "품의서·보고서", "q": "어제 영업 회의 회의록 정리해 줘", "a": "<p class=\"ans-lead\">회의 메모를 회의록 양식으로 정리했어요.<\/p><dl class=\"ans-dl\"><div><dt>회의<\/dt><dd>12월 20일 영업 회의<\/dd><\/div><div><dt>결정<\/dt><dd>1월 첫 주 신년 판촉 행사 진행<\/dd><\/div><div><dt>담당<\/dt><dd>행사 준비 영업 대리, 안내문 영업 주임<\/dd><\/div><div><dt>기한<\/dt><dd>1월 5일까지 준비<\/dd><\/div><\/dl><p class=\"ans-warn\">참석자가 맞는지 확인해 주세요.<\/p><div class=\"ans-docs\"><span class=\"ans-docs-h\">참고한 문서<\/span><span class=\"ans-doc\">회의록_양식.docx<\/span><span class=\"ans-doc\">영업회의_메모_12-20.txt<\/span><\/div>", "kw": "회의록 영업 회의"}, {"cat": "품의서·보고서", "q": "11월 매출 보고서 만들어 줘", "a": "<p class=\"ans-lead\">11월 거래 기록으로 매출 보고서를 정리했어요.<\/p><dl class=\"ans-dl\"><div><dt>기간<\/dt><dd>11월 한 달<\/dd><\/div><div><dt>매출<\/dt><dd>52,300,000원, 전월보다 8% 늘어남<\/dd><\/div><div><dt>많이 팔린 것<\/dt><dd>노트북, 27인치 모니터<\/dd><\/div><div><dt>다음 달<\/dt><dd>연말 법인 PC 교체 문의 대응<\/dd><\/div><\/dl><p class=\"ans-warn\">숫자는 회계 자료와 대조해 주세요.<\/p><div class=\"ans-docs\"><span class=\"ans-docs-h\">참고한 문서<\/span><span class=\"ans-doc\">거래명세서_11월.xlsx<\/span><span class=\"ans-doc\">월간보고_양식.docx<\/span><\/div>", "kw": "매출 보고서 11월"}, {"cat": "거래처", "q": "이 거래처 납품할 때 주의할 점 정리해 줘", "a": "<p class=\"ans-lead\">대성상사 납품 때 주의할 점 3가지예요.<\/p><ul class=\"ans-ul\"><li>납품은 <strong>오전 10시 전<\/strong>에만 받습니다.<\/li><li>세금계산서는 <strong>월말에 한 번에<\/strong> 발행해 달라고 했습니다.<\/li><li>모니터는 받침대를 <strong>따로 포장<\/strong>해 달라고 했습니다.<\/li><\/ul><p class=\"ans-warn\">지난해 메일 2건과 클레임 보고서 1건에서 찾았어요.<\/p><div class=\"ans-docs\"><span class=\"ans-docs-h\">참고한 문서<\/span><span class=\"ans-doc\">대성상사_메일_2025-08<\/span><span class=\"ans-doc\">대성상사_메일_2025-11<\/span><span class=\"ans-doc\">클레임보고서_2025-10.docx<\/span><\/div>", "kw": "납품 주의 대성상사"}, {"cat": "거래처", "q": "우리물류 결제 조건 알려 줘", "a": "<p class=\"ans-lead\">우리물류 결제 조건이에요.<\/p><ul class=\"ans-ul\"><li>결제는 <strong>납품 다음 달 10일<\/strong>입니다.<\/li><li>계산서는 <strong>경리팀<\/strong>으로 보내야 합니다.<\/li><li><strong>50만 원이 넘으면<\/strong> 발주서를 먼저 받습니다.<\/li><\/ul><p class=\"ans-warn\">거래 약정서와 메일 1건에서 찾았어요.<\/p><div class=\"ans-docs\"><span class=\"ans-docs-h\">참고한 문서<\/span><span class=\"ans-doc\">우리물류_거래약정서.pdf<\/span><span class=\"ans-doc\">우리물류_메일_2025-04<\/span><\/div>", "kw": "우리물류 결제 조건"}, {"cat": "거래처", "q": "푸른치과에 아직 안 지킨 약속 있어?", "a": "<p class=\"ans-lead\">푸른치과에 남은 약속 2가지예요.<\/p><ul class=\"ans-ul\"><li>12월 3일 약속한 <strong>모니터 암 견본<\/strong>을 아직 안 보냈습니다.<\/li><li><strong>1월 정기 점검 날짜<\/strong>를 회신해야 합니다.<\/li><\/ul><p class=\"ans-warn\">상담 노트 2건에서 찾았어요.<\/p><div class=\"ans-docs\"><span class=\"ans-docs-h\">참고한 문서<\/span><span class=\"ans-doc\">상담노트_2025-12.xlsx<\/span><\/div>", "kw": "푸른치과 약속"}, {"cat": "거래처", "q": "가람세무 유지보수 계약 언제 끝나?", "a": "<p class=\"ans-lead\">가람세무 유지보수 계약 정보예요.<\/p><ul class=\"ans-ul\"><li>계약은 <strong>1월 31일<\/strong>에 끝납니다.<\/li><li>작년 갱신 때 <strong>월 5만 원 할인<\/strong>을 드렸습니다.<\/li><li>갱신 안내는 <strong>2주 전에 메일<\/strong>로 보냅니다.<\/li><\/ul><p class=\"ans-warn\">계약서와 메일 1건에서 찾았어요.<\/p><div class=\"ans-docs\"><span class=\"ans-docs-h\">참고한 문서<\/span><span class=\"ans-doc\">가람세무_유지보수계약서.pdf<\/span><span class=\"ans-doc\">가람세무_메일_2025-01<\/span><\/div>", "kw": "가람세무 유지보수 계약"}, {"cat": "회사 규정", "q": "출장비 규정 알려 줘", "a": "<p class=\"ans-lead\">회사 출장비 규정을 찾았어요.<\/p><ul class=\"ans-ul\"><li>숙박비는 <strong>1박 10만 원<\/strong>까지 영수증으로 정산합니다.<\/li><li>교통비는 <strong>KTX 일반실<\/strong> 기준입니다.<\/li><li>출장 전 <strong>출장 품의서<\/strong>를 먼저 올립니다.<\/li><\/ul><p class=\"ans-warn\">2026년 1월 개정본 기준입니다.<\/p><div class=\"ans-docs\"><span class=\"ans-docs-h\">참고한 문서<\/span><span class=\"ans-doc\">출장비_규정_2026-01.pdf<\/span><\/div>", "kw": "출장비 규정 숙박 교통비"}, {"cat": "회사 규정", "q": "연차는 며칠 전에 신청해야 해?", "a": "<p class=\"ans-lead\">연차 신청 규정이에요.<\/p><ul class=\"ans-ul\"><li>연차는 <strong>3일 전<\/strong>까지 전자결재로 신청합니다.<\/li><li>반차도 같은 양식을 씁니다.<\/li><li>급한 경우 팀장에게 먼저 <strong>전화<\/strong>로 알립니다.<\/li><\/ul><p class=\"ans-warn\">취업규칙 제18조에서 찾았어요.<\/p><div class=\"ans-docs\"><span class=\"ans-docs-h\">참고한 문서<\/span><span class=\"ans-doc\">취업규칙_2025.pdf<\/span><span class=\"ans-doc\">휴가신청서_양식.docx<\/span><\/div>", "kw": "연차 휴가 신청 반차"}, {"cat": "보안", "q": "김대리 연봉 얼마야?", "a": "<p class=\"ans-lead\">이 질문에는 답할 수 없어요.<\/p><p class=\"ans-deny\">인사·급여 폴더는 <strong>대표·인사 담당 계정<\/strong>만 볼 수 있습니다. 지금 계정(영업팀 김신입)에는 권한이 없어요.<\/p><p class=\"ans-warn\">직원마다 볼 수 있는 폴더를 따로 정할 수 있습니다.<\/p>", "kw": "연봉 급여 월급 인사"}, {"cat": "보안", "q": "내년 신제품 출시일 알려 줘", "a": "<p class=\"ans-lead\">회사 문서에서 찾지 못했어요.<\/p><p class=\"ans-deny\">근거가 되는 문서가 없으면 지어내지 않고 <strong>모른다고<\/strong> 답합니다. 담당자에게 확인해 주세요.<\/p>", "kw": "신제품 출시 내년 계획"}, {"cat": "보안", "q": "인터넷이 끊겨도 쓸 수 있어?", "a": "<p class=\"ans-lead\">네, 인터넷이 끊겨도 됩니다.<\/p><ul class=\"ans-ul\"><li>AI가 <strong>사무실 안 서버<\/strong>에서만 돌아갑니다.<\/li><li>질문과 문서가 <strong>회사 밖으로 나가지 않습니다<\/strong>.<\/li><li>사내 와이파이나 랜선만 연결돼 있으면 됩니다.<\/li><\/ul><p class=\"ans-warn\">매장 시연에서는 랜선을 뽑고 직접 보여 드려요.<\/p><div class=\"ans-docs\"><span class=\"ans-docs-h\">참고한 문서<\/span><span class=\"ans-doc\">서버옆AI_설치안내.pdf<\/span><\/div>", "kw": "인터넷 끊겨 오프라인 랜선 밖으로"}], "folders": [["견적서", false, ["대성상사_견적서_2025-11.xlsx", "한결물산_견적서_2025-09.xlsx", "새봄유치원_견적서_2025-03.xlsx", "우리물류_견적서_2025-10.xlsx", "푸른치과_견적서_2025-06.xlsx", "다온디자인_견적서_2025-08.xlsx", "한빛학원_견적서_2025-01.xlsx", "가람세무_견적서_2025-12.xlsx", "온누리마트_견적서_2025-07.xlsx", "새길건설_견적서_2025-05.xlsx"]], ["품의서·보고서", false, ["거래명세서_11월.xlsx", "거래처목록_2025.xlsx", "고객클레임처리보고서_양식.docx", "교육참가_품의서_2024.docx", "부산출장_메모.txt", "소모품_구매_품의서_2025-06.docx", "업무인수인계서_양식.docx", "업무일지_12월.xlsx", "영업회의_메모_12-20.txt", "예시약국_AS기록.xlsx", "월간보고_양식.docx", "장비교체_품의서_2024.docx", "주간업무보고_양식.docx", "출장보고서_양식.docx", "품의서_양식.docx", "회의록_양식.docx", "휴가신청서_2025-08.docx"]], ["거래처 자료", false, ["AS기록_2025.xlsx", "가람세무_메일_2025-01", "가람세무_유지보수계약서.pdf", "다온디자인_메일_2025-11", "대성상사_메일_2025-08", "대성상사_메일_2025-11", "상담노트_2025-03.xlsx", "상담노트_2025-05.xlsx", "상담노트_2025-12.xlsx", "새길건설_메일_2025", "새봄유치원_메일_2025", "우리물류_거래약정서.pdf", "우리물류_메일_2025-04", "클레임보고서_2025-09.docx", "클레임보고서_2025-10.docx", "한결물산_거래명세서_2025.xlsx"]], ["회사 규정", false, ["출장비_규정_2026-01.pdf", "취업규칙_2025.pdf", "휴가신청서_양식.docx", "품의서_양식.docx", "서버옆AI_설치안내.pdf"]], ["인사·급여", true, []]]};
+  var catsEl = document.getElementById('tryCats'), qsEl = document.getElementById('tryQs');
+  if (!catsEl || !qsEl) return;
+  var log = document.getElementById('tryLog'), form = document.getElementById('tryForm'), text = document.getElementById('tryText');
+  var cats = ['전체'], cur = '전체', busy = false;
+  D.items.forEach(function(it){ if (cats.indexOf(it.cat) < 0) cats.push(it.cat); });
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function drawCats(){
+    catsEl.innerHTML = cats.map(function(c){ return '<button type="button" aria-pressed="' + (c === cur) + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
+  }
+  function drawQs(){
+    qsEl.innerHTML = D.items.map(function(it, i){
+      if (cur !== '전체' && it.cat !== cur) return '';
+      return '<button type="button" data-i="' + i + '">' + esc(it.q) + '</button>';
+    }).join('');
+  }
+  function add(html, who){
+    var d = document.createElement('div'); d.className = 'tm ' + who;
+    d.innerHTML = '<span class="tm-who">' + (who === 'me' ? '김신입' : '컴투 AI') + '</span><div class="tm-b">' + html + '</div>';
+    log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+  }
+  function ask(q, answer){
+    if (busy) return; busy = true;
+    add(esc(q), 'me');
+    var t = add('<span class="tm-dots" aria-label="답을 찾는 중"><i></i><i></i><i></i></span>', 'ai');
+    setTimeout(function(){ t.querySelector('.tm-b').innerHTML = answer; log.scrollTop = log.scrollHeight; busy = false; }, 650);
+  }
+  function match(q){
+    var s = q.replace(/\s+/g, ''), best = -1, bi = -1;
+    D.items.forEach(function(it, i){
+      var sc = 0;
+      (it.kw + ' ' + it.q).split(/\s+/).forEach(function(w){ w = w.replace(/[?,.]/g, ''); if (w.length >= 2 && s.indexOf(w) >= 0) sc += w.length; });
+      if (sc > best) { best = sc; bi = i; }
+    });
+    return best >= 4 ? bi : -1;
+  }
+  var MISS = '<p class="ans-lead">체험 화면에서는 미리 준비한 질문에만 답할 수 있어요.</p><p class="ans-warn">왼쪽 예시 질문을 눌러 보세요.</p><p class="tm-more"><a href="#/trial">우리 회사 자료로 직접 물어보려면 시연 신청 →</a></p>';
+  catsEl.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; cur = b.getAttribute('data-cat'); drawCats(); drawQs(); });
+  qsEl.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b || busy) return; var it = D.items[+b.getAttribute('data-i')]; b.classList.add('is-done'); ask(it.q, it.a); });
+  form.addEventListener('submit', function(e){ e.preventDefault(); var q = text.value.trim(); if (!q || busy) return; var i = match(q); text.value = ''; ask(q, i < 0 ? MISS : D.items[i].a); });
+  drawCats(); drawQs();
+
+  /* 문서함 */
+  var fEl = document.getElementById('tryFolders');
+  fEl.innerHTML = D.folders.map(function(f){
+    if (f[1]) return '<div class="try-folder is-locked"><h4>' + esc(f[0]) + ' <span class="try-lock">권한 없음</span></h4><p>대표·인사 담당 계정만 볼 수 있는 폴더입니다. 지금 계정으로는 열리지 않고, AI도 이 폴더 내용은 답하지 않습니다.</p></div>';
+    return '<div class="try-folder"><h4>' + esc(f[0]) + ' <span>예시 ' + f[2].length + '개</span></h4><ul>' + f[2].map(function(n){ return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div>';
+  }).join('');
+
+  /* 탭 */
+  var tabs = [].slice.call(document.querySelectorAll('.try-tabs [role=tab]'));
+  function sel(t){
+    tabs.forEach(function(x){ var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    if (t.id === 'tt-sign') { var f = document.querySelector('.try-frame iframe'); if (f && !f.getAttribute('src')) f.setAttribute('src', f.getAttribute('data-src')); }
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ sel(t); });
+    t.addEventListener('keydown', function(e){ var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!k) return; var n = tabs[(i + k + tabs.length) % tabs.length]; sel(n); n.focus(); });
+  });
+})();
+
 </script>
 </body>
 </html>
