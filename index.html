@@ -1020,6 +1020,21 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
 @media (max-width:480px){.header-cta.has-tap{display:inline-flex;min-height:42px;padding:6px 11px;font-size:13.5px}.tc-cursor{width:20px;height:20px}}
 @media (max-width:380px){.header-cta.has-tap{padding:6px 8px;font-size:12.5px}}
 @media (prefers-reduced-motion:reduce){.has-tap,.tc-cursor,.tc-ring{animation:none}.tc-cursor,.tc-ring{display:none}}
+
+/* 시연 때 준비할 파일 */
+.prep-box{margin-top:clamp(22px,3vw,32px);padding:clamp(22px,3vw,34px);border:2.5px solid var(--ink);border-radius:14px;background:#fff}
+.prep-head h3{font-size:clamp(21px,2.6vw,28px);font-weight:900;letter-spacing:-.035em;line-height:1.3;color:var(--ink)}
+.prep-head p{margin-top:8px;font-size:15px;line-height:1.7;color:var(--ink-2)}
+.prep-grid{display:grid;gap:14px;margin-top:18px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:860px){.prep-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.prep-item{padding:16px 18px;border-radius:10px;background:var(--soft);min-width:0}
+.prep-item.is-warn{background:#fff5f5;border-left:4px solid var(--red)}
+.prep-item h4{display:flex;align-items:center;gap:8px;font-size:16.5px;font-weight:900;color:var(--ink)}
+.prep-item h4 span{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;flex:none}
+.prep-item.is-warn h4 span{background:var(--red)}
+.prep-item ul{margin:10px 0 0;padding-left:18px;display:grid;gap:5px;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+.prep-item strong{color:var(--ink)}
+.trial-warn .prep-link{color:var(--red);font-weight:900;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -2059,7 +2074,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
       <div class="trial-card">
         <h3>시연 신청</h3>
         <p class="form-sub">빨간 점이 있는 칸은 꼭 적어 주세요. 신청하신 내용은 비공개 구글 시트로만 저장되고, 영업일 기준 1~2일 안에 연락드립니다.</p>
-        <p class="trial-warn">체험에는 주민등록번호, 계좌번호처럼 민감한 자료는 넣지 마세요. 인터넷 시연은 신청하시면 체험 주소와 회사 전용 계정을 보내 드립니다.</p>
+        <p class="trial-warn">인터넷 시연은 신청하시면 체험 주소와 회사 전용 계정을 보내 드립니다. <a href="#prep" class="prep-link">시연 때 준비할 파일 보기 ↓</a></p>
         <form class="trial-form" id="trialForm" novalidate>
           <div class="tf-grid">
             <label class="tf-field"><span class="tf-label req">이름</span><input type="text" name="name" autocomplete="name" required></label>
@@ -2093,6 +2108,44 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
           <button class="btn btn-red btn-lg btn-block" type="submit">시연 신청하기</button>
           <p class="tf-msg" id="trialMsg" role="status" aria-live="polite"></p>
         </form>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="prep-box" id="prep">
+        <div class="prep-head">
+          <span class="eyebrow">시연 때 준비할 파일</span>
+          <h3>우리 회사 문서 3~5개만 준비해 오세요</h3>
+          <p>인터넷 시연에서는 준비하신 파일을 직접 올리고 물어볼 수 있습니다. 파일 개수와 크기 한도는 체험 주소와 함께 안내해 드립니다.</p>
+        </div>
+        <div class="prep-grid">
+          <div class="prep-item">
+            <h4><span>1</span>올릴 수 있는 파일</h4>
+            <ul>
+              <li>PDF, 워드, 엑셀, 파워포인트</li>
+              <li>텍스트(TXT), CSV</li>
+              <li><strong>한글(HWP) 파일은 PDF로 저장</strong>해서 올려 주세요.</li>
+              <li>스캔한 사진보다 글자를 복사할 수 있는 원본 파일이 더 정확합니다.</li>
+            </ul>
+          </div>
+          <div class="prep-item">
+            <h4><span>2</span>이런 문서를 추천해요</h4>
+            <ul>
+              <li>지난 견적서 2~3건</li>
+              <li>품의서·보고서 양식</li>
+              <li>회사 규정 (출장비, 휴가 등)</li>
+              <li>제품 설명서나 카탈로그</li>
+              <li>자주 받는 질문을 정리한 문서</li>
+            </ul>
+          </div>
+          <div class="prep-item is-warn">
+            <h4><span>3</span>이건 빼고 올려 주세요</h4>
+            <ul>
+              <li>주민등록번호, 계좌번호, 급여 같은 개인정보</li>
+              <li>고객 개인 연락처, 계약 비밀 등 민감한 자료</li>
+              <li>회사마다 계정이 따로라 다른 회사는 볼 수 없고, <strong>체험이 끝나면 올린 자료와 계정을 지웁니다.</strong></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -2976,6 +3029,10 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
   });
 })();
 
+</script>
+
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest('a.prep-link');if(!a)return;e.preventDefault();var t=document.getElementById('prep');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});
 </script>
 </body>
 </html>
