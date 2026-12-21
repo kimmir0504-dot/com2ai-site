@@ -837,6 +837,26 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
 .ans-doc{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:4px;background:#eef4ff;color:#1d4ed8;font-size:11.5px;font-weight:700;line-height:1.4;word-break:break-all}
 .ans-doc svg{width:12px;height:12px;flex:none}
 .use-item > h3{margin-top:18px}
+
+/* 하는 일: 제목 → 묻습니다 → 답합니다 순서 */
+.use-item > h3{margin-top:0}
+.use-item > p{margin-bottom:14px}
+@media (min-width:900px){.use-item > p{min-height:3.4em}}
+/* 서비스: 제목·설명 / 안내 한 줄 / 묻습니다 / 답합니다 를 세 칸이 같은 줄로 */
+.use-note{margin-top:0}
+@media (min-width:900px){
+  .use-list{column-gap:22px;row-gap:0;grid-template-rows:auto auto auto auto 1fr}
+  .use-list > .use-item{display:contents}
+  .use-item > h3{grid-row:1}
+  .use-item > p{grid-row:2;margin-bottom:0;min-height:0}
+  .use-item > .ask-box{grid-row:4}
+  .use-item > .ans-box{grid-row:5}
+  .use-list > .use-item:nth-of-type(1) > *{grid-column:1}
+  .use-list > .use-item:nth-of-type(2) > *{grid-column:2}
+  .use-list > .use-item:nth-of-type(3) > *{grid-column:3}
+  .use-list > .use-note{grid-row:3;grid-column:1 / -1;margin:14px 0 14px}
+  .use-item .ask-q{min-height:0}
+}
 </style>
 </head>
 <body>
@@ -850,8 +870,8 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#/" data-nav="home">홈</a>
-      <a href="#/work" data-nav="work">하는 일</a>
-      <a href="#/note" data-nav="note">하는 일2</a>
+      <a href="#/work" data-nav="work">서비스</a>
+      <a href="#/note" data-nav="note">서비스1</a>
       <a href="#/security" data-nav="security">자료 보안</a>
       <a href="#/plans" data-nav="plans">설치 방식</a>
       <a href="#/process" data-nav="process">도입 순서</a>
@@ -867,8 +887,8 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
   <div class="mobile-menu" id="mobileMenu" hidden>
     <nav class="wrap" aria-label="모바일 메뉴">
       <a href="#/" data-nav="home">홈</a>
-      <a href="#/work" data-nav="work">하는 일</a>
-      <a href="#/note" data-nav="note">하는 일2</a>
+      <a href="#/work" data-nav="work">서비스</a>
+      <a href="#/note" data-nav="note">서비스1</a>
       <a href="#/security" data-nav="security">자료 보안</a>
       <a href="#/plans" data-nav="plans">설치 방식</a>
       <a href="#/process" data-nav="process">도입 순서</a>
@@ -1016,7 +1036,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
   <div class="page-head">
     <div class="wrap head-split">
       <div class="head-copy">
-        <span class="eyebrow">하는 일</span>
+        <span class="eyebrow">서비스</span>
         <h2 id="work-h">회사 문서를 찾아 주고,<br>초안을 써 줍니다</h2>
       </div>
       <p>직원은 평소 메신저처럼 묻기만 하면 됩니다. 서버옆 AI는 회사가 정한 폴더 안에서만 답을 찾고, 어떤 문서를 봤는지 함께 보여 줍니다.</p>
@@ -1027,6 +1047,8 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
     <div class="wrap">
       <div class="use-list">
         <article class="use-item">
+          <h3>견적서</h3>
+          <p>지난 견적서를 찾아 같은 구성으로 초안을 만듭니다. 단가와 수량은 사람이 원본과 대조합니다.</p>
           <div class="ask-box ex-card" data-set="q">
             <div class="ask-top"><span class="ask-label">이렇게 묻습니다</span><div class="ex-nav" data-set="q"><button type="button" class="ex-btn" data-dir="-1" aria-label="이전 예시">‹</button><span class="ex-no" aria-live="polite">1 / 10</span><button type="button" class="ex-btn" data-dir="1" aria-label="다음 예시">›</button></div></div>
             <p class="ask-q">“대성상사 작년 견적서 기준으로 올해 견적 초안 만들어 줘”</p>
@@ -1035,11 +1057,11 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
             <span class="ans-label"><span class="ans-dot" aria-hidden="true">AI</span>이렇게 답합니다 <em>예시</em></span>
             <div class="ans-body"><p class="ans-lead">2025년 11월 대성상사 견적서와 같은 구성으로 초안을 만들었어요.</p><table class="ans-t"><thead><tr><th>품목</th><th>수량</th><th>단가</th></tr></thead><tbody><tr><td>사무용 PC</td><td>10대</td><td>850,000</td></tr><tr><td>27인치 모니터</td><td>10대</td><td>210,000</td></tr><tr><td>설치·이전 작업</td><td>1식</td><td>300,000</td></tr></tbody><tfoot><tr><td colspan="2">합계 (VAT 별도)</td><td>10,900,000</td></tr></tfoot></table><p class="ans-warn">단가는 지난 견적 기준입니다. 올해 단가는 담당자가 확인해 주세요.</p><div class="ans-docs"><span class="ans-docs-h">참고한 문서</span><span class="ans-doc"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M9 1.8V5h3.5"/></svg>대성상사_견적서_2025-11.xlsx</span></div></div>
           </div>
-          <h3>견적서</h3>
-          <p>지난 견적서를 찾아 같은 구성으로 초안을 만듭니다. 단가와 수량은 사람이 원본과 대조합니다.</p>
         </article>
 
         <article class="use-item">
+          <h3>품의서·보고서</h3>
+          <p>회사 양식과 말투에 맞춘 초안을 만듭니다. 결재는 지금처럼 사람이 합니다.</p>
           <div class="ask-box ex-card" data-set="r">
             <div class="ask-top"><span class="ask-label">이렇게 묻습니다</span><div class="ex-nav" data-set="r"><button type="button" class="ex-btn" data-dir="-1" aria-label="이전 예시">‹</button><span class="ex-no" aria-live="polite">1 / 10</span><button type="button" class="ex-btn" data-dir="1" aria-label="다음 예시">›</button></div></div>
             <p class="ask-q">“장비 교체 품의서, 지난번 양식대로 써 줘”</p>
@@ -1048,11 +1070,11 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
             <span class="ans-label"><span class="ans-dot" aria-hidden="true">AI</span>이렇게 답합니다 <em>예시</em></span>
             <div class="ans-body"><p class="ans-lead">지난번 품의서 양식대로 초안을 썼어요.</p><dl class="ans-dl"><div><dt>제목</dt><dd>사무실 PC 교체의 건</dd></div><div><dt>목적</dt><dd>7년 된 PC 10대가 느려져 문서 작업이 자주 멈춤</dd></div><div><dt>내용</dt><dd>사무용 PC 10대 교체, 예산 10,900,000원 (VAT 별도)</dd></div><div><dt>일정</dt><dd>결재 후 2주 안에 설치, 주말 작업</dd></div></dl><p class="ans-warn">결재는 지금처럼 사람이 합니다.</p><div class="ans-docs"><span class="ans-docs-h">참고한 문서</span><span class="ans-doc"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M9 1.8V5h3.5"/></svg>장비교체_품의서_2024.docx</span><span class="ans-doc"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M9 1.8V5h3.5"/></svg>품의서_양식.docx</span></div></div>
           </div>
-          <h3>품의서·보고서</h3>
-          <p>회사 양식과 말투에 맞춘 초안을 만듭니다. 결재는 지금처럼 사람이 합니다.</p>
         </article>
 
         <article class="use-item">
+          <h3>거래처 자료</h3>
+          <p>흩어진 메일과 문서에서 거래처별 이력과 약속을 모아 보여 줍니다.</p>
           <div class="ask-box ex-card" data-set="c">
             <div class="ask-top"><span class="ask-label">이렇게 묻습니다</span><div class="ex-nav" data-set="c"><button type="button" class="ex-btn" data-dir="-1" aria-label="이전 예시">‹</button><span class="ex-no" aria-live="polite">1 / 10</span><button type="button" class="ex-btn" data-dir="1" aria-label="다음 예시">›</button></div></div>
             <p class="ask-q">“이 거래처 납품할 때 주의할 점 정리해 줘”</p>
@@ -1061,11 +1083,10 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
             <span class="ans-label"><span class="ans-dot" aria-hidden="true">AI</span>이렇게 답합니다 <em>예시</em></span>
             <div class="ans-body"><p class="ans-lead">대성상사 납품 때 주의할 점 3가지예요.</p><ul class="ans-ul"><li>납품은 <strong>오전 10시 전</strong>에만 받습니다.</li><li>세금계산서는 <strong>월말에 한 번에</strong> 발행해 달라고 했습니다.</li><li>모니터는 받침대를 <strong>따로 포장</strong>해 달라고 했습니다.</li></ul><p class="ans-warn">지난해 메일 2건과 클레임 보고서 1건에서 찾았어요.</p><div class="ans-docs"><span class="ans-docs-h">참고한 문서</span><span class="ans-doc"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M9 1.8V5h3.5"/></svg>대성상사_메일_2025-08</span><span class="ans-doc"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M9 1.8V5h3.5"/></svg>대성상사_메일_2025-11</span><span class="ans-doc"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M9 1.8V5h3.5"/></svg>클레임보고서_2025-10.docx</span></div></div>
           </div>
-          <h3>거래처 자료</h3>
-          <p>흩어진 메일과 문서에서 거래처별 이력과 약속을 모아 보여 줍니다.</p>
         </article>
+      <p class="tiny-note use-note">카드마다 예시가 10개씩 있어요. ‹ › 버튼으로 넘겨 보세요. 질문과 답변 속 회사 이름, 숫자, 문서 이름은 모두 지어낸 예시입니다.</p>
       </div>
-      <p class="tiny-note">카드마다 예시가 10개씩 있어요. ‹ › 버튼으로 넘겨 보세요. 질문과 답변 속 회사 이름, 숫자, 문서 이름은 모두 지어낸 예시입니다.</p>
+
 
       <div class="principle-box">
         <p><strong>AI는 꺼내 주고, 판단은 사람이 합니다.</strong> 서버옆 AI는 신입이 부장의 경험을 빌려 쓰게 해 주는 도구입니다.<span class="p-strong">결재와 최종 확인은 지금처럼 사람이 합니다.</span></p>
@@ -1247,7 +1268,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
       <div class="next-links">
         <span class="nl-label">다음 단계</span>
         <div class="nl-set">
-          <a class="btn btn-ghost" href="#/work">하는 일 보기
+          <a class="btn btn-ghost" href="#/work">서비스 보기
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <a class="btn btn-ghost" href="#/plans">설치 방식·요금 보기
@@ -1633,7 +1654,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
   <div class="page-head">
     <div class="wrap head-split">
       <div class="head-copy">
-        <span class="eyebrow">직접 써 보기</span>
+        <span class="eyebrow">서비스1 · 직접 써 보기</span>
         <h2 id="note-h">통화 요약을 붙여 넣으면<br>상담 노트가 됩니다</h2>
       </div>
       <p>전화 상담이 끝나면 통화 요약 앱의 글을 복사해 붙여 넣으세요. 거래처, 담당자, 제품, 금액, 할 일을 칸마다 나눠 담고, 날짜별 목록과 엑셀 파일로 정리합니다. 컴투게더가 직접 만들어 쓰는 상담 정리 도구입니다.</p>
@@ -1722,7 +1743,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
       <div class="next-links">
         <span class="nl-label">다음 단계</span>
         <div class="nl-set">
-          <a class="btn btn-ghost" href="#/work">하는 일 보기
+          <a class="btn btn-ghost" href="#/work">서비스 보기
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <a class="btn btn-primary" href="#/demo">4주 시범 도입 상담하기
@@ -1824,8 +1845,8 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
       </div>
       <nav class="footer-nav" aria-label="바닥글 메뉴">
         <a href="#/">홈</a>
-        <a href="#/work">하는 일</a>
-        <a href="#/note">하는 일2</a>
+        <a href="#/work">서비스</a>
+        <a href="#/note">서비스1</a>
         <a href="#/security">자료 보안</a>
         <a href="#/plans">설치 방식</a>
         <a href="#/process">도입 순서</a>
@@ -1963,8 +1984,8 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
   var LEGACY = { 'top':'home', 'home':'home', 'example':'home', 'compare':'work', 'features':'work', 'setup':'plans', 'pricing':'plans', 'process':'process', 'faq':'faq', 'apply':'demo' };
   var TITLES = {
     home: '서버옆 AI — 신입직원도 부장처럼',
-    work: '하는 일 — 서버옆 AI',
-    note: '상담 노트 체험 — 서버옆 AI',
+    work: '서비스 — 서버옆 AI',
+    note: '서비스1 · 상담 노트 — 서버옆 AI',
     security: '자료 보안 — 서버옆 AI',
     plans: '설치 방식·요금 — 서버옆 AI',
     process: '도입 순서 — 서버옆 AI',
