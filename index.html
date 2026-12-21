@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="서버옆 AI — 신입직원도 부장처럼">
 <meta name="twitter:description" content="회사 안에 두는 사내 AI 서버. 부장님이 쌓아 온 견적서와 노하우를 꺼내 줍니다. 회사 자료는 밖으로 나가지 않고, 직원별 계정으로 씁니다.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22fg%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%237fd6ff%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%232463ff%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22fb%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%231a1d26%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23050608%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%2232%22%20height=%2232%22%20rx=%228%22%20fill=%22url%28%23fb%29%22/%3E%3Crect%20x=%224.5%22%20y=%2217%22%20width=%2214%22%20height=%224.2%22%20rx=%221.2%22%20fill=%22%23fff%22/%3E%3Crect%20x=%224.5%22%20y=%2222.6%22%20width=%2214%22%20height=%224.2%22%20rx=%221.2%22%20fill=%22%23fff%22%20fill-opacity=%22.5%22/%3E%3Ccircle%20cx=%2216.3%22%20cy=%2219.1%22%20r=%221%22%20fill=%22%23DC2626%22/%3E%3Ccircle%20cx=%2216.3%22%20cy=%2224.7%22%20r=%221%22%20fill=%22%23DC2626%22/%3E%3Ccircle%20cx=%2222.6%22%20cy=%2210.6%22%20r=%227.4%22%20fill=%22url%28%23fg%29%22/%3E%3Cg%20transform=%22translate%2818.7%207.5%29%20scale%28.62%29%22%3E%3Cpath%20fill=%22%23fff%22%20fill-rule=%22evenodd%22%20d=%22M0%2010L3.6%200h2L9.2%2010H7.15L6.42%207.75H2.78L2.05%2010zM3.3%205.95h2.6L4.6%202.15zM10.6%200h2.1v10h-2.1z%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%278%27%20fill%3D%27%232563eb%27/%3E%3Ctext%20x%3D%2716%27%20y%3D%2722%27%20font-family%3D%27Arial%2CHelvetica%2Csans-serif%27%20font-size%3D%2716%27%20font-weight%3D%27900%27%20fill%3D%27%23fff%27%20text-anchor%3D%27middle%27%3EAI%3C/text%3E%3C/svg%3E">
 <style>
 /*
   서버옆 AI — 화이트·블랙·레드 스위스 에디토리얼.
@@ -977,6 +977,21 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
 .try-cta .btn{flex:none}
 @media (max-width:599px){.try-cta .btn{width:100%}}
 
+
+/* 로고: 굵은 컴투 + 파란 AI 배지 + by 컴투게더 */
+.brand-text{align-items:center}
+.brand-badge{display:inline-flex;align-items:center;justify-content:center;padding:.08em .32em;margin-left:-2px;border-radius:.28em;background:#2563eb;color:#fff;font-weight:900;font-size:.62em;line-height:1.15;letter-spacing:0}
+.brand .brand-badge{font-size:20px}
+@media (min-width:980px) and (max-width:1199px){.brand .brand-badge{font-size:17px}}
+@media (max-width:560px){.brand .brand-badge{font-size:17px}}
+@media (max-width:380px){.brand .brand-badge{font-size:15px}}
+.footer-brand{gap:7px;font-size:24px}
+.footer-brand .brand-badge{font-size:15px}
+.footer-brand small{margin-left:3px}
+
+.apply-grid .trial-card{margin-top:0}
+.trial-card .trial-warn{margin-top:12px}
+.page-head p a{color:var(--red);font-weight:800}
 </style>
 </head>
 <body>
@@ -984,9 +999,8 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
 
 <header class="site-header" id="siteHeader">
   <div class="wrap header-in">
-    <a class="brand" href="#/" aria-label="서버옆 AI, 홈으로">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lgAg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fd6ff"/><stop offset="1" stop-color="#2463ff"/></linearGradient><linearGradient id="lgAb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1d26"/><stop offset="1" stop-color="#050608"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lgAb)"/><rect x="4.5" y="17" width="14" height="4.2" rx="1.2" fill="#fff"/><rect x="4.5" y="22.6" width="14" height="4.2" rx="1.2" fill="#fff" fill-opacity=".5"/><circle cx="16.3" cy="19.1" r="1" fill="#DC2626"/><circle cx="16.3" cy="24.7" r="1" fill="#DC2626"/><circle cx="22.6" cy="10.6" r="7.4" fill="url(#lgAg)"/><g transform="translate(18.7 7.5) scale(.62)"><path fill="#fff" fill-rule="evenodd" d="M0 10L3.6 0h2L9.2 10H7.15L6.42 7.75H2.78L2.05 10zM3.3 5.95h2.6L4.6 2.15zM10.6 0h2.1v10h-2.1z"/></g></svg>
-      <span class="brand-text"><span class="brand-name">서버옆 <span class="brand-ai">AI</span></span><span class="brand-by">by 컴투게더</span></span>
+    <a class="brand" href="#/" aria-label="컴투 AI by 컴투게더, 홈으로">
+      <span class="brand-text"><span class="brand-name">컴투</span><span class="brand-badge" aria-hidden="false">AI</span><span class="brand-by">by 컴투게더</span></span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#/" data-nav="home">홈</a>
@@ -1599,7 +1613,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
           <div class="step-body">
             <h3>시연해 보기</h3>
             <p>컴투게더 매장에 오시거나, 인터넷으로 접속해 직접 자료를 넣고 물어보세요. 미리 넣어 둔 가상 회사 문서로도 해 볼 수 있습니다.</p>
-            <div class="step-links"><a class="step-link" href="#/try">지금 바로 해 보기 →</a><a class="step-link is-ghost" href="#/trial">시연 신청하기</a></div>
+            <div class="step-links"><a class="step-link" href="#/try">지금 바로 해 보기 →</a><a class="step-link is-ghost" href="#/demo">시연 신청하기</a></div>
           </div>
         </li>
         <li class="step is-key">
@@ -1917,7 +1931,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
             </aside>
             <div class="try-chat">
               <div class="try-log" id="tryLog" aria-live="polite">
-                <div class="tm ai"><span class="tm-who">컴투 AI</span><div class="tm-b"><p class="ans-lead">안녕하세요. 회사 문서에서 찾아 답해 드려요.</p><p class="ans-warn">왼쪽 질문을 누르거나 아래에 직접 적어 보세요.</p></div></div>
+                <div class="tm ai"><span class="tm-who">컴투 AI</span><div class="tm-b"><p class="ans-lead">안녕하세요. 회사 문서에서 찾아 답해 드려요.</p><p class="ans-warn">예시 질문을 누르거나 아래에 직접 적어 보세요.</p></div></div>
               </div>
               <form class="try-input" id="tryForm" autocomplete="off">
                 <input type="text" id="tryText" placeholder="예) 출장비 규정 알려 줘" aria-label="질문 적기" maxlength="120">
@@ -1943,85 +1957,9 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
           <h3>우리 회사 자료로 해 보고 싶다면</h3>
           <p>시연 신청을 하시면 매장에서, 또는 인터넷으로 실제 AI 서버에 우리 회사 견적서를 넣고 물어볼 수 있습니다.</p>
         </div>
-        <a class="btn btn-red btn-lg" href="#/trial">시연 신청하기 →</a>
+        <a class="btn btn-red btn-lg" href="#/demo">시연 신청하기 →</a>
       </div>
       <p class="tiny-note">이 화면의 답은 체험용으로 미리 만들어 둔 예시입니다. 회사 이름, 숫자, 문서 이름은 모두 지어낸 것입니다.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════ 시연 신청 (#/trial) ═══════════ -->
-<section class="page" id="page-trial" data-page="trial" aria-labelledby="trial-h" tabindex="-1" hidden>
-  <div class="page-head">
-    <div class="wrap">
-      <span class="eyebrow">시연 신청</span>
-      <h2 id="trial-h">말로 듣지 말고<br>직접 물어보세요</h2>
-      <p>매장에 오셔도 되고, 사무실에서 인터넷으로 접속해도 됩니다. 실제로 돌아가는 서버옆 AI에 우리 회사 자료를 넣고 물어보세요.</p>
-      <a class="btn btn-ghost trial-now" href="#/try">신청 없이 예시 화면부터 해 보기 →</a>
-    </div>
-  </div>
-
-  <div class="page-block">
-    <div class="wrap">
-      <div class="trial-ways">
-        <article class="trial-way">
-          <span class="trial-tag">1</span>
-          <h3>매장 방문 시연</h3>
-          <p>용산 원효전자상가 컴투게더 매장의 AI 서버로 직접 물어봅니다. 랜선을 뽑고도 답하는 모습까지 보여 드립니다.</p>
-        </article>
-        <article class="trial-way is-online">
-          <span class="trial-tag">2</span>
-          <h3>인터넷 시연</h3>
-          <p>사무실에서 인터넷으로 매장 AI 서버에 접속합니다. 견적서 같은 자료를 직접 넣어 보거나, 미리 넣어 둔 5년치 가상 회사 문서로 물어볼 수 있습니다.</p>
-        </article>
-      </div>
-
-      <ol class="trial-flow" aria-label="인터넷 시연 순서">
-        <li><b>신청</b>아래 칸을 채워 보내 주세요.</li>
-        <li><b>주소·계정 받기</b>신청하시면 체험 주소와 회사 전용 계정을 보내 드립니다.</li>
-        <li><b>직접 해 보기</b>자료를 넣고 평소 말투로 물어보세요.</li>
-        <li><b>자료 삭제</b>체험이 끝나면 넣은 자료와 계정을 지웁니다.</li>
-      </ol>
-
-      <p class="trial-warn">체험에는 주민등록번호, 계좌번호, 개인 건강 정보처럼 민감한 자료는 넣지 마세요. 회사마다 계정이 따로라 다른 회사는 자료를 볼 수 없습니다.</p>
-
-      <div class="trial-card">
-        <h3>시연 신청</h3>
-        <p class="form-sub">빨간 점이 있는 칸은 꼭 적어 주세요. 영업일 기준 하루 안에 연락드립니다.</p>
-        <form class="trial-form" id="trialForm" novalidate>
-          <div class="tf-grid">
-            <label class="tf-field"><span class="tf-label req">이름</span><input type="text" name="name" autocomplete="name" required></label>
-            <label class="tf-field"><span class="tf-label req">회사명</span><input type="text" name="company" autocomplete="organization" required></label>
-            <label class="tf-field"><span class="tf-label req">연락처</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required></label>
-            <label class="tf-field"><span class="tf-label">인원 규모</span>
-              <select name="size">
-                <option value="">고르세요</option>
-                <option>10명 미만</option>
-                <option>10~30명</option>
-                <option>30~50명</option>
-                <option>50명 이상</option>
-              </select>
-            </label>
-          </div>
-          <fieldset class="tf-field tf-mode">
-            <legend class="tf-label req">원하는 시연</legend>
-            <label class="tf-choice"><input type="radio" name="mode" value="매장 방문" required><span>매장 방문 시연</span></label>
-            <label class="tf-choice"><input type="radio" name="mode" value="인터넷 시연"><span>인터넷 시연</span></label>
-          </fieldset>
-          <label class="tf-field"><span class="tf-label">남길 말</span><textarea name="memo" rows="4" placeholder="예) 영업팀 견적서로 해 보고 싶어요. 다음 주 화요일 오후가 좋아요."></textarea></label>
-          <div class="tf-consent">
-            <p class="tf-consent-h">개인정보 수집·이용 안내</p>
-            <ul>
-              <li>모으는 것: 이름, 회사명, 연락처, 인원 규모</li>
-              <li>쓰는 곳: 시연 일정과 체험 계정 안내 연락</li>
-              <li>보관: 시연 안내가 끝나면 지웁니다. 요청하시면 바로 지웁니다.</li>
-            </ul>
-            <label class="tf-choice"><input type="checkbox" name="agree" required><span>위 내용을 읽었고 동의합니다 <em class="req-dot" aria-hidden="true"></em></span></label>
-          </div>
-          <button class="btn btn-red btn-lg btn-block" type="submit">시연 신청하기</button>
-          <p class="tf-msg" id="trialMsg" role="status" aria-live="polite"></p>
-        </form>
-      </div>
     </div>
   </div>
 </section>
@@ -2030,9 +1968,9 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
 <section class="page" id="page-demo" data-page="demo" aria-labelledby="apply-h" tabindex="-1" hidden>
   <div class="page-head">
     <div class="wrap">
-      <span class="eyebrow">시범 도입 상담</span>
-      <h2 id="apply-h">시범 도입 상담 · 데모 신청</h2>
-      <p>10분이면 충분합니다. 아래 내용을 적어 주시면 원하시는 데모를 준비해 드립니다.</p>
+      <span class="eyebrow">시연 신청</span>
+      <h2 id="apply-h">시연 신청 · 시범 도입 상담</h2>
+      <p>매장에 오셔도 되고, 사무실에서 인터넷으로 접속해도 됩니다. 아래 칸을 채워 주시면 시연 일정을 잡아 드립니다. <a href="#/try">신청 없이 예시 화면부터 해 보기 →</a></p>
     </div>
   </div>
 
@@ -2090,16 +2028,43 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
         </div>
       </aside>
 
-      <div class="form-card">
-        <h3>시범 도입 상담</h3>
-        <p class="form-sub">작성하신 문의는 비공개 구글 시트로만 저장되며, 홈페이지에는 고객 데이터가 남지 않습니다.</p>
-        <div class="embed-actions">
-          <a class="btn btn-primary btn-lg btn-block" href="https://docs.google.com/forms/d/e/1FAIpQLSfyHbJlmYlKT84EdMN4FlO4hAKWi914jn6XnX0Cq0epTAoc9A/viewform" target="_blank" rel="noopener noreferrer">새 창에서 설문지 열기 →</a>
-        </div>
-        <div class="form-embed">
-          <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfyHbJlmYlKT84EdMN4FlO4hAKWi914jn6XnX0Cq0epTAoc9A/viewform?embedded=true" title="컴투 AI 도입 문의 설문지" loading="lazy" frameborder="0" marginheight="0" marginwidth="0" allowfullscreen>설문지를 불러오는 중입니다. 잠시만 기다려 주세요.</iframe>
-          <p class="embed-note">설문지가 바로 보이지 않으면 잠시만 기다리시거나, 위의 <strong>새 창에서 설문지 열기 →</strong> 버튼을 눌러 주세요.</p>
-        </div>
+      <div class="trial-card">
+        <h3>시연 신청</h3>
+        <p class="form-sub">빨간 점이 있는 칸은 꼭 적어 주세요. 신청하신 내용은 비공개 구글 시트로만 저장되고, 영업일 기준 1~2일 안에 연락드립니다.</p>
+        <p class="trial-warn">체험에는 주민등록번호, 계좌번호처럼 민감한 자료는 넣지 마세요. 인터넷 시연은 신청하시면 체험 주소와 회사 전용 계정을 보내 드립니다.</p>
+        <form class="trial-form" id="trialForm" novalidate>
+          <div class="tf-grid">
+            <label class="tf-field"><span class="tf-label req">이름</span><input type="text" name="name" autocomplete="name" required></label>
+            <label class="tf-field"><span class="tf-label req">회사명</span><input type="text" name="company" autocomplete="organization" required></label>
+            <label class="tf-field"><span class="tf-label req">연락처</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required></label>
+            <label class="tf-field"><span class="tf-label">인원 규모</span>
+              <select name="size">
+                <option value="">고르세요</option>
+                <option>10명 미만</option>
+                <option>10~30명</option>
+                <option>30~50명</option>
+                <option>50명 이상</option>
+              </select>
+            </label>
+          </div>
+          <fieldset class="tf-field tf-mode">
+            <legend class="tf-label req">원하는 시연</legend>
+            <label class="tf-choice"><input type="radio" name="mode" value="매장 방문" required><span>매장 방문 시연</span></label>
+            <label class="tf-choice"><input type="radio" name="mode" value="인터넷 시연"><span>인터넷 시연</span></label>
+          </fieldset>
+          <label class="tf-field"><span class="tf-label">남길 말</span><textarea name="memo" rows="4" placeholder="예) 영업팀 견적서로 해 보고 싶어요. 다음 주 화요일 오후가 좋아요."></textarea></label>
+          <div class="tf-consent">
+            <p class="tf-consent-h">개인정보 수집·이용 안내</p>
+            <ul>
+              <li>수집 항목: 회사명·이름, 연락처, 인원 규모, 남길 말</li>
+              <li>이용 목적: 시연·도입 상담</li>
+              <li>보유 기간: 상담 종료 후 6개월 이내 파기 (요청 시 즉시 파기)</li>
+            </ul>
+            <label class="tf-choice"><input type="checkbox" name="agree" required><span>위 내용을 읽었고 동의합니다 <em class="req-dot" aria-hidden="true"></em></span></label>
+          </div>
+          <button class="btn btn-red btn-lg btn-block" type="submit">시연 신청하기</button>
+          <p class="tf-msg" id="trialMsg" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </div>
   </div>
@@ -2110,10 +2075,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-top">
-      <div class="footer-brand">
-        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lgFg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fd6ff"/><stop offset="1" stop-color="#2463ff"/></linearGradient><linearGradient id="lgFb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1d26"/><stop offset="1" stop-color="#050608"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lgFb)"/><rect x="4.5" y="17" width="14" height="4.2" rx="1.2" fill="#fff"/><rect x="4.5" y="22.6" width="14" height="4.2" rx="1.2" fill="#fff" fill-opacity=".5"/><circle cx="16.3" cy="19.1" r="1" fill="#DC2626"/><circle cx="16.3" cy="24.7" r="1" fill="#DC2626"/><circle cx="22.6" cy="10.6" r="7.4" fill="url(#lgFg)"/><g transform="translate(18.7 7.5) scale(.62)"><path fill="#fff" fill-rule="evenodd" d="M0 10L3.6 0h2L9.2 10H7.15L6.42 7.75H2.78L2.05 10zM3.3 5.95h2.6L4.6 2.15zM10.6 0h2.1v10h-2.1z"/></g></svg>
-        서버옆 AI <small>by 컴투게더</small>
-      </div>
+      <div class="footer-brand"><span class="brand-name">컴투</span><span class="brand-badge">AI</span><small>by 컴투게더</small></div>
       <nav class="footer-nav" aria-label="바닥글 메뉴">
         <a href="#/">홈</a>
         <a href="#/work">서비스</a>
@@ -2123,8 +2085,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
         <a href="#/process">도입 순서</a>
         <a href="#/faq">질문</a>
         <a href="#/try">시연해 보기</a>
-        <a href="#/trial">시연 신청</a>
-        <a href="#/demo">시범 도입 상담</a>
+        <a href="#/demo">시연 신청 · 상담</a>
       </nav>
     </div>
     <p class="footer-info">
@@ -2253,7 +2214,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
   }
 
   /* ── 해시 라우팅: 페이지 전환 ── */
-  var ROUTES = { '/':'home', '/work':'work', '/note':'note', '/compare':'work', '/security':'security', '/plans':'plans', '/process':'process', '/faq':'faq', '/demo':'demo', '/trial':'trial', '/try':'try' };
+  var ROUTES = { '/':'home', '/work':'work', '/note':'note', '/compare':'work', '/security':'security', '/plans':'plans', '/process':'process', '/faq':'faq', '/demo':'demo', '/trial':'demo', '/try':'try' };
   var LEGACY = { 'top':'home', 'home':'home', 'example':'home', 'compare':'work', 'features':'work', 'setup':'plans', 'pricing':'plans', 'process':'process', 'faq':'faq', 'apply':'demo' };
   var TITLES = {
     home: '서버옆 AI — 신입직원도 부장처럼',
@@ -2263,8 +2224,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
     plans: '설치 방식·요금 — 서버옆 AI',
     process: '도입 순서 — 서버옆 AI',
     faq: '질문 — 서버옆 AI',
-    demo: '시범 도입 상담 — 서버옆 AI',
-    trial: '시연 신청 — 서버옆 AI',
+    demo: '시연 신청 — 서버옆 AI',
     'try': '시연해 보기 — 서버옆 AI'
   };
   var pageEls = $$('.page');
@@ -2898,7 +2858,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
 /* ── 시연 신청: 비공개 구글 시트로 저장 (구글 설문지 연결 후 동작) ── */
 (function(){
   /* 구글 설문지 주소와 칸 번호를 여기에 넣으면 저장이 됩니다. 비어 있으면 저장하지 않고 전화 안내만 보여 줍니다. */
-  var TRIAL_FORM = { action: '', entry: { name:'', company:'', phone:'', size:'', mode:'', memo:'' } };
+  var TRIAL_FORM = { action: 'https://docs.google.com/forms/d/e/1FAIpQLSfyHbJlmYlKT84EdMN4FlO4hAKWi914jn6XnX0Cq0epTAoc9A/formResponse' };
   var f = document.getElementById('trialForm'); if (!f) return;
   var msg = document.getElementById('trialMsg');
   function say(t, cls){ msg.textContent = t; msg.className = 'tf-msg' + (cls ? ' ' + cls : ''); }
@@ -2912,14 +2872,14 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
     if (bad.length) { say('빨간 점이 있는 칸과 개인정보 동의를 확인해 주세요.', 'is-bad'); bad[0].focus(); return; }
     if (!TRIAL_FORM.action) { msg.className = 'tf-msg'; msg.innerHTML = '지금은 아래 상담 신청서로 보내 주시거나 <a href="tel:027801444">02-780-1444</a>로 전화 주세요. 바로 시연 일정을 잡아 드립니다.<br><a class="btn btn-primary tf-alt" href="https://docs.google.com/forms/d/e/1FAIpQLSfyHbJlmYlKT84EdMN4FlO4hAKWi914jn6XnX0Cq0epTAoc9A/viewform" target="_blank" rel="noopener noreferrer">상담 신청서 열기 →</a>'; return; }
     var data = new FormData();
-    Object.keys(TRIAL_FORM.entry).forEach(function(k){
-      var id = TRIAL_FORM.entry[k]; if (!id) return;
-      var v = k === 'mode' ? f.querySelector('input[name=mode]:checked').value : f.elements[k].value;
-      data.append(id, v);
-    });
+    var mode = f.querySelector('input[name=mode]:checked').value;
+    data.append('entry.1210373675', f.elements.company.value.trim() + ' / ' + f.elements.name.value.trim());
+    data.append('entry.393914491', f.elements.phone.value.trim());
+    data.append('entry.885874370', '[시연 신청] 원하는 시연: ' + mode + ' / 인원: ' + (f.elements.size.value || '미선택') + (f.elements.memo.value.trim() ? ' / 남길 말: ' + f.elements.memo.value.trim() : ''));
+    data.append('entry.103791086', '동의합니다.');
     var btn = f.querySelector('button[type=submit]'); btn.disabled = true; say('보내는 중이에요…');
     fetch(TRIAL_FORM.action, { method:'POST', mode:'no-cors', body:data })
-      .then(function(){ f.reset(); say('신청됐어요. 영업일 기준 하루 안에 연락드리고, 인터넷 시연은 체험 주소와 계정을 보내 드립니다.', 'is-ok'); })
+      .then(function(){ f.reset(); say('신청됐어요. 영업일 기준 1~2일 안에 연락드리고, 인터넷 시연은 체험 주소와 계정을 보내 드립니다.', 'is-ok'); })
       .catch(function(){ say('보내지 못했어요. 02-780-1444로 전화 주세요.', 'is-bad'); })
       .then(function(){ btn.disabled = false; });
   });
@@ -2963,7 +2923,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
     });
     return best >= 4 ? bi : -1;
   }
-  var MISS = '<p class="ans-lead">체험 화면에서는 미리 준비한 질문에만 답할 수 있어요.</p><p class="ans-warn">왼쪽 예시 질문을 눌러 보세요.</p><p class="tm-more"><a href="#/trial">우리 회사 자료로 직접 물어보려면 시연 신청 →</a></p>';
+  var MISS = '<p class="ans-lead">체험 화면에서는 미리 준비한 질문에만 답할 수 있어요.</p><p class="ans-warn">목록의 예시 질문을 눌러 보세요.</p><p class="tm-more"><a href="#/demo">우리 회사 자료로 직접 물어보려면 시연 신청 →</a></p>';
   catsEl.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; cur = b.getAttribute('data-cat'); drawCats(); drawQs(); });
   qsEl.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b || busy) return; var it = D.items[+b.getAttribute('data-i')]; b.classList.add('is-done'); ask(it.q, it.a); });
   form.addEventListener('submit', function(e){ e.preventDefault(); var q = text.value.trim(); if (!q || busy) return; var i = match(q); text.value = ''; ask(q, i < 0 ? MISS : D.items[i].a); });
