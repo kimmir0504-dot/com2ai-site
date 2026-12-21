@@ -425,7 +425,8 @@ h1,h2,h3,h4,p{margin:0}
 .cost-val{justify-self:start;display:inline-flex;align-items:center;padding:3px 11px;border-radius:3px;background:var(--red-soft);border:1px solid var(--red-line);color:var(--red);font-size:13px;font-weight:800;line-height:1.55;text-align:right;white-space:nowrap}
 @media (min-width:760px){.cost-val{justify-self:end}}
 .cost-note{margin-top:16px;font-size:14px;line-height:1.7;color:var(--ink-2);letter-spacing:-.01em}
-.pricing-foot{margin:16px 0 0;font-size:12.5px;line-height:1.65;color:var(--muted)}
+.pricing-foot{margin:18px 0 0;font-size:clamp(15px,1.6vw,17px);font-weight:600;line-height:1.7;color:var(--ink-2);letter-spacing:-.01em}
+.pricing-foot strong{color:var(--red);font-weight:900}
 
 /* ── 도입 절차: 굵은 5단계 ───────────────────── */
 .steps{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
@@ -1431,7 +1432,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
         <p class="cost-note">AI 프로그램과 모델은 무료로 상업 이용이 가능한 공개 소프트웨어를 씁니다. 장비값은 월 관리비에 나눠 내는 방식도 상담할 수 있어요.</p>
       </div>
 
-      <p class="pricing-foot">참고: Copilot Business 1인 월 24,343원(2026년 12월 11일 마이크로소프트 한국 페이지 기준) — 30명이면 연 약 876만 원. 서버옆 AI는 회사당 관리비입니다.</p>
+      <p class="pricing-foot">참고: Copilot Business 1인 <strong>월 24,343원</strong>(2026년 12월 11일 마이크로소프트 한국 페이지 기준) — 30명이면 <strong>연 약 876만 원</strong>. 서버옆 AI는 회사당 관리비입니다.</p>
 
       <div class="next-links">
         <span class="nl-label">다음 단계</span>
