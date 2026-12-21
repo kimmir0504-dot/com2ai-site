@@ -992,6 +992,34 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
 .apply-grid .trial-card{margin-top:0}
 .trial-card .trial-warn{margin-top:12px}
 .page-head p a{color:var(--red);font-weight:800}
+
+/* 시연해 보기: 메뉴에서 크게 */
+.nav a.nav-try-big{margin-left:6px;min-height:46px;padding:0 18px;border-radius:4px;background:var(--red);color:#fff;font-size:16.5px;font-weight:900;box-shadow:0 5px 14px rgba(220,38,38,.32)}
+.nav a.nav-try-big::after{display:none}
+@media (hover:hover){.nav a.nav-try-big:hover{background:#b91c1c;color:#fff}}
+.nav a.nav-try-big[aria-current="page"]{color:#fff;box-shadow:inset 0 -3px 0 #7f1d1d}
+@media (min-width:980px) and (max-width:1199px){.nav a.nav-try-big{padding:0 12px;font-size:15px;min-height:42px}}
+/* 시범 도입 상담: 마우스가 와서 누르는 효과 */
+.header-cta.has-tap{position:relative;overflow:visible;animation:tcPress 5s ease-in-out infinite}
+.has-tap .tc-label{position:relative;z-index:1}
+.tc-cursor{position:absolute;left:55%;top:58%;z-index:3;width:24px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 2.5l15 9.2-6.6 1.4 3.9 7.3-2.9 1.5-3.9-7.3L4.6 19z' fill='%23fff' stroke='%23111' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));opacity:0;animation:tcMove 5s ease-in-out infinite}
+.tc-ring{position:absolute;left:55%;top:58%;z-index:2;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:3px solid var(--red);opacity:0;pointer-events:none;animation:tcRing 5s ease-out infinite}
+@keyframes tcMove{
+  0%{opacity:0;transform:translate(-64px,40px)}
+  12%{opacity:1;transform:translate(-64px,40px)}
+  42%{opacity:1;transform:translate(0,0)}
+  48%{opacity:1;transform:translate(0,0) scale(.82)}
+  54%{opacity:1;transform:translate(0,0) scale(1)}
+  80%{opacity:1;transform:translate(0,0)}
+  92%,100%{opacity:0;transform:translate(0,0)}
+}
+@keyframes tcPress{0%,44%{transform:none}48%{transform:scale(.93)}54%{transform:scale(1.04)}60%,100%{transform:none}}
+@keyframes tcRing{0%,46%{opacity:0;transform:scale(.3)}49%{opacity:.95;transform:scale(.6)}70%{opacity:0;transform:scale(3.2)}100%{opacity:0;transform:scale(3.2)}}
+@media (hover:hover){.has-tap:hover{animation-play-state:paused}.has-tap:hover .tc-cursor,.has-tap:hover .tc-ring{animation:none;opacity:0}}
+.site-header{overflow-x:clip}
+@media (max-width:480px){.header-cta.has-tap{display:inline-flex;min-height:42px;padding:6px 11px;font-size:13.5px}.tc-cursor{width:20px;height:20px}}
+@media (max-width:380px){.header-cta.has-tap{padding:6px 8px;font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){.has-tap,.tc-cursor,.tc-ring{animation:none}.tc-cursor,.tc-ring{display:none}}
 </style>
 </head>
 <body>
@@ -1010,10 +1038,10 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
       <a href="#/plans" data-nav="plans">설치 방식</a>
       <a href="#/process" data-nav="process">도입 순서</a>
       <a href="#/faq" data-nav="faq">질문</a>
-      <a class="nav-trial" href="#/try" data-nav="try">시연해 보기</a>
+      <a class="nav-trial nav-try-big" href="#/try" data-nav="try">시연해 보기</a>
     </nav>
     <div class="header-actions">
-      <a class="btn btn-primary btn-sm header-cta" href="#/demo" data-nav="demo">시범 도입 상담</a>
+      <a class="btn btn-primary btn-sm header-cta has-tap" href="#/demo" data-nav="demo"><span class="tc-label">시범 도입 상담</span><i class="tc-ring" aria-hidden="true"></i><i class="tc-cursor" aria-hidden="true"></i></a>
       <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="메뉴 열기">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="mt-top" d="M4 7h16"/><path class="mt-mid" d="M4 12h16"/><path class="mt-bot" d="M4 17h16"/></svg>
       </button>
