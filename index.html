@@ -697,6 +697,107 @@ h1,h2,h3,h4,p{margin:0}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
 }
+/* ── 상담 노트 체험 (#/note) ── */
+.note-safe{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border:2px solid var(--ink);border-radius:8px;background:#fff;margin-bottom:clamp(18px,2.4vw,26px)}
+.note-safe svg{width:24px;height:24px;flex:none;color:var(--red);margin-top:1px}
+.note-safe p{font-size:15px;line-height:1.6;color:var(--ink-2);letter-spacing:-.01em}
+.note-safe strong{color:var(--ink);font-weight:900}
+.note-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,2vw,22px)}
+@media (min-width:1000px){.note-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.note-card{min-width:0;border:2px solid var(--line);border-radius:10px;background:#fff;padding:clamp(18px,2.4vw,26px)}
+.note-card.is-edit{border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
+.note-card-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.note-title{display:flex;align-items:center;gap:10px;font-size:clamp(18px,1.9vw,21px);font-weight:900;letter-spacing:-.035em;line-height:1.3}
+.note-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;border-radius:3px;background:var(--ink);color:#fff;font-size:14px;font-weight:900}
+.note-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12.5px;font-weight:800;line-height:1.5;background:var(--soft);color:var(--ink-2);white-space:nowrap}
+.note-chip.red{background:var(--red-soft);color:#b91c1c}
+.note-raw{width:100%;min-height:250px;resize:vertical;padding:14px 15px;border:2px solid var(--line);border-radius:6px;background:var(--soft);font:inherit;font-size:16px;line-height:1.65;color:var(--ink)}
+.note-raw:focus,.note-f input:focus,.note-f select:focus,.note-f textarea:focus,.note-tools input:focus,.note-tools select:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft);background:#fff}
+.note-raw::placeholder,.note-f ::placeholder,.note-tools ::placeholder{color:var(--muted-2);opacity:1}
+.note-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:14px;border-top:1.5px solid var(--line-soft)}
+.note-actions .btn{min-height:46px;padding:9px 16px;font-size:15px}
+.note-hint{margin-top:10px;font-size:13.5px;font-weight:600;line-height:1.6;color:var(--muted)}
+.note-hint.is-on{color:#b91c1c}
+.note-form{display:grid;grid-template-columns:minmax(0,1fr);gap:12px 14px}
+@media (min-width:600px){.note-form{grid-template-columns:repeat(2,minmax(0,1fr))}.note-f.wide{grid-column:1 / -1}}
+.note-f{min-width:0}
+.note-f label{display:block;margin-bottom:5px;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.note-f input,.note-f select,.note-f textarea,.note-tools input,.note-tools select{width:100%;min-height:46px;padding:9px 12px;border:2px solid var(--line);border-radius:4px;background:#fff;font:inherit;font-size:16px;line-height:1.4;color:var(--ink);-webkit-appearance:none;appearance:none}
+.note-f select,.note-tools select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A0A0A' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:16px;padding-right:34px}
+.note-f textarea{min-height:70px;resize:vertical}
+.note-f .is-filled{border-color:#f0a3a3;background:#fff7f7}
+.note-f .note-sub{margin-top:5px;font-size:12.5px;font-weight:700;color:#b91c1c;line-height:1.5}
+.note-list-card{margin-top:clamp(16px,2vw,22px)}
+.note-list-head{display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
+@media (min-width:1000px){.note-list-head{flex-direction:row;align-items:flex-end;justify-content:space-between}}
+.note-list-head .note-hint{margin-top:6px}
+.note-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note-tools input{width:min(100%,230px)}
+.note-tools select{width:auto;min-width:120px}
+.note-tools .btn{min-height:46px;padding:9px 15px;font-size:14.5px}
+.btn-xl{background:#15803d;border-color:#15803d;color:#fff}
+@media (hover:hover){.btn-xl:hover{background:#166534;border-color:#166534;color:#fff}}
+.btn-del{border-color:var(--line);color:#b91c1c}
+.btn-del.is-armed{background:var(--red);border-color:var(--red);color:#fff}
+.note-table-wrap{overflow-x:auto;border:2px solid var(--line);border-radius:8px}
+.note-table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}
+.note-table th{position:sticky;top:0;background:var(--soft);padding:11px 12px;text-align:left;font-size:12.5px;font-weight:900;white-space:nowrap;border-bottom:2px solid var(--line)}
+.note-table td{padding:11px 12px;border-bottom:1px solid var(--line-soft);vertical-align:top;color:var(--ink-2)}
+.note-table tr.day-first td{border-top:2px solid var(--line)}
+.note-table tbody tr{cursor:pointer}
+@media (hover:hover){.note-table tbody tr:hover{background:#fafafa}}
+.note-table tbody tr.is-sel{background:var(--red-soft)}
+.note-table .nw{white-space:nowrap}
+.note-table .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note-table .co{display:block;font-weight:900;color:var(--ink);white-space:nowrap}
+.note-table .sub{display:block;font-size:13px;color:var(--muted);white-space:nowrap}
+.note-table .qty{font-weight:800;color:var(--ink);white-space:nowrap}
+.note-table .todo{display:block;margin-top:4px;font-size:13px;color:var(--ink)}
+.note-table .todo b{display:inline-block;margin-right:4px;padding:0 6px;border-radius:3px;background:var(--red-soft);color:#b91c1c;font-size:11.5px;font-weight:900}
+.note-table .long{min-width:240px}
+.note-seq{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--soft-2);font-size:12px;font-weight:900;color:var(--ink)}
+tr.is-sel .note-seq{background:var(--red);color:#fff}
+.note-stage{display:inline-flex;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap;background:var(--soft-2);color:var(--ink-2)}
+.note-stage.s1{background:var(--red-soft);color:#b91c1c}
+.note-stage.s3{background:#fef3c7;color:#92400e}
+.note-stage.s4{background:#dcfce7;color:#166534}
+.note-rowdel{min-height:34px;padding:4px 10px;border:1.5px solid var(--line);border-radius:3px;background:#fff;font-size:12.5px;font-weight:800;color:#b91c1c;cursor:pointer}
+.note-rowdel.is-armed{background:var(--red);border-color:var(--red);color:#fff}
+.note-empty{padding:40px 16px;text-align:center;color:var(--muted);font-size:14.5px;font-weight:600;line-height:1.7}
+.note-empty strong{color:var(--ink)}
+.note-sum{margin-top:12px;font-size:13.5px;font-weight:700;color:var(--muted)}
+@media (max-width:759px){
+  .note-table-wrap{border:0;overflow:visible}
+  .note-table thead{display:none}
+  .note-table,.note-table tbody{display:block}
+  .note-table tr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;padding:14px;margin-bottom:10px;border:2px solid var(--line);border-radius:8px;background:#fff}
+  .note-table tr.day-first td{border-top:0}
+  .note-table tbody tr.is-sel{border-color:var(--red)}
+  .note-table td{display:block;padding:0;border:0;min-width:0}
+  .note-table td[data-l]::before{content:attr(data-l);display:inline-block;min-width:62px;margin-right:6px;font-size:12px;font-weight:800;color:var(--muted)}
+  .note-table td.c-seq{grid-row:1 / span 2}
+  .note-table td.c-date,.note-table td.c-co{grid-column:2}
+  .note-table td.c-date::before,.note-table td.c-co::before{display:none}
+  .note-table td.c-co .co{font-size:16px;white-space:normal}
+  .note-table td.c-co .sub{display:block;margin:0}
+  .note-table td.c-memo{margin-top:6px;padding-top:8px;border-top:1px solid var(--line-soft)}
+  .note-table .sub{white-space:normal}
+  .note-table td:not(.c-seq):not(.c-date):not(.c-co){grid-column:1 / -1}
+  .note-table td.c-date{font-size:12.5px;color:var(--muted);font-weight:700}
+  .note-table .long{min-width:0}
+  .note-table td.c-del{margin-top:8px}
+  .note-table td.num{text-align:left}
+  .note-tools input{width:100%}
+  .note-tools select{flex:1}
+}
+/* 하는 일 페이지 안내 */
+.note-promo{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:clamp(18px,2.4vw,24px);padding:clamp(18px,2.6vw,26px);border-radius:10px;background:var(--ink);color:#fff;text-decoration:none}
+.note-promo .np-tag{display:block;font-size:13px;font-weight:800;color:#ff8a8a;margin-bottom:4px}
+.note-promo strong{display:block;font-size:clamp(19px,2.2vw,24px);font-weight:900;letter-spacing:-.035em;line-height:1.3}
+.note-promo span.np-p{display:block;margin-top:5px;font-size:15px;line-height:1.6;color:var(--on-dark-muted)}
+.note-promo .np-go{display:inline-flex;align-items:center;gap:6px;flex:none;padding:11px 16px;border-radius:3px;background:#fff;color:var(--ink);font-weight:900;font-size:15px;white-space:nowrap}
+@media (hover:hover){.note-promo:hover .np-go{background:var(--red);color:#fff}}
+@media (max-width:599px){.note-promo{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -711,6 +812,7 @@ h1,h2,h3,h4,p{margin:0}
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#/" data-nav="home">홈</a>
       <a href="#/work" data-nav="work">하는 일</a>
+      <a href="#/note" data-nav="note">상담 노트</a>
       <a href="#/security" data-nav="security">자료 보안</a>
       <a href="#/plans" data-nav="plans">설치 방식</a>
       <a href="#/process" data-nav="process">도입 순서</a>
@@ -727,6 +829,7 @@ h1,h2,h3,h4,p{margin:0}
     <nav class="wrap" aria-label="모바일 메뉴">
       <a href="#/" data-nav="home">홈</a>
       <a href="#/work" data-nav="work">하는 일</a>
+      <a href="#/note" data-nav="note">상담 노트</a>
       <a href="#/security" data-nav="security">자료 보안</a>
       <a href="#/plans" data-nav="plans">설치 방식</a>
       <a href="#/process" data-nav="process">도입 순서</a>
@@ -916,6 +1019,17 @@ h1,h2,h3,h4,p{margin:0}
       <div class="principle-box">
         <p><strong>AI는 꺼내 주고, 판단은 사람이 합니다.</strong> 서버옆 AI는 신입이 부장의 경험을 빌려 쓰게 해 주는 도구입니다.<span class="p-strong">결재와 최종 확인은 지금처럼 사람이 합니다.</span></p>
       </div>
+
+      <a class="note-promo" href="#/note">
+        <span>
+          <span class="np-tag">직접 써 보기</span>
+          <strong>통화 요약 → 상담 노트 · 엑셀</strong>
+          <span class="np-p">전화 상담 내용을 붙여 넣으면 거래처, 금액, 할 일로 나눠 정리합니다.</span>
+        </span>
+        <span class="np-go">써 보기
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
     </div>
   </div>
 
@@ -1473,6 +1587,111 @@ h1,h2,h3,h4,p{margin:0}
   </div>
 </section>
 
+<!-- ═══════════ 상담 노트 체험 (#/note) ═══════════ -->
+<section class="page" id="page-note" data-page="note" aria-labelledby="note-h" tabindex="-1" hidden>
+  <div class="page-head">
+    <div class="wrap head-split">
+      <div class="head-copy">
+        <span class="eyebrow">직접 써 보기</span>
+        <h2 id="note-h">통화 요약을 붙여 넣으면<br>상담 노트가 됩니다</h2>
+      </div>
+      <p>전화 상담이 끝나면 통화 요약 앱의 글을 복사해 붙여 넣으세요. 거래처, 담당자, 제품, 금액, 할 일을 칸마다 나눠 담고, 날짜별 목록과 엑셀 파일로 정리합니다. 컴투게더가 직접 만들어 쓰는 상담 정리 도구입니다.</p>
+    </div>
+  </div>
+
+  <div class="page-block">
+    <div class="wrap">
+      <div class="note-safe">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.6"/></svg>
+        <p><strong>입력한 내용은 지금 쓰는 기기의 브라우저에만 저장되고, 어디로도 보내지 않습니다.</strong> 처음에는 ‘샘플 넣기’나 ‘가상 데이터 10건’으로 시험해 보세요.</p>
+      </div>
+
+      <div class="note-grid">
+        <section class="note-card" aria-labelledby="note-h1">
+          <div class="note-card-head">
+            <h3 class="note-title" id="note-h1"><span class="note-num">1</span>통화 요약 붙여 넣기</h3>
+            <button class="btn btn-soft btn-sm" type="button" id="nSample">샘플 넣기</button>
+          </div>
+          <label class="sr-only" for="nRaw">통화 요약 붙여 넣기</label>
+          <textarea class="note-raw" id="nRaw" placeholder="에이닷(A.) 같은 통화 요약 앱에서 복사한 요약이나 대화 글을 여기에 붙여 넣으세요."></textarea>
+          <div class="note-actions">
+            <button class="btn btn-red" type="button" id="nExtract">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L4 14h7l-1 7 9-11h-7z"/></svg>항목 자동 추출</button>
+            <button class="btn btn-ghost" type="button" id="nClearRaw">입력 지우기</button>
+          </div>
+          <p class="note-hint" id="nHint" role="status">붙여 넣고 ‘항목 자동 추출’을 누르면 오른쪽 칸이 채워집니다. 잘못 들어간 칸은 바로 고치면 됩니다.</p>
+        </section>
+
+        <section class="note-card" id="nEditCard" aria-labelledby="note-h2">
+          <div class="note-card-head">
+            <h3 class="note-title" id="note-h2"><span class="note-num">2</span><span id="nFormTitle">항목 확인 및 수정</span></h3>
+            <span class="note-chip red" id="nModeChip">저장 전 금액·단계 확인</span>
+          </div>
+          <form class="note-form" id="nForm" autocomplete="off" onsubmit="return false">
+            <div class="note-f"><label for="nDate">날짜</label><input type="date" id="nDate"></div>
+            <div class="note-f"><label for="nCompany">거래처</label><input type="text" id="nCompany" placeholder="예: (주)가나다테크"></div>
+            <div class="note-f"><label for="nName">고객명 / 담당자</label><input type="text" id="nName" placeholder="예: 홍길동 과장"></div>
+            <div class="note-f"><label for="nPhone">전화번호</label><input type="text" id="nPhone" inputmode="tel" placeholder="예: 010-0000-0000"><p class="note-sub" id="nPhoneHint" hidden></p></div>
+            <div class="note-f"><label for="nType">요청 종류</label><select id="nType"><option>견적서 요청</option><option>제품 문의</option><option>발주/주문</option><option>A/S 및 일정</option><option>기타 상담</option></select></div>
+            <div class="note-f"><label for="nProduct">제품 / 품목</label><input type="text" id="nProduct" placeholder="예: 미니PC"></div>
+            <div class="note-f"><label for="nQty">수량</label><input type="text" id="nQty" inputmode="numeric" placeholder="예: 5"></div>
+            <div class="note-f"><label for="nAmount">금액 (원)</label><input type="text" id="nAmount" inputmode="numeric" placeholder="예: 4,250,000"></div>
+            <div class="note-f"><label for="nStage">진행 단계</label><select id="nStage"><option>견적 발송 예정</option><option>검토 중</option><option>입금/계약 대기</option><option>완료</option></select></div>
+            <div class="note-f wide"><label for="nSummary">상담 요약</label><textarea id="nSummary" rows="2" placeholder="통화 내용을 한두 줄로 적어 주세요"></textarea></div>
+            <div class="note-f wide"><label for="nTodo">할 일 (후속 조치)</label><input type="text" id="nTodo" placeholder="예: 오늘 중 미니PC 5대 견적서 메일 발송"></div>
+          </form>
+          <div class="note-actions">
+            <button class="btn btn-primary" type="button" id="nSave">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span id="nSaveText">목록에 저장</span></button>
+            <button class="btn btn-ghost" type="button" id="nCancel" hidden>새로 쓰기로 바꾸기</button>
+            <button class="btn btn-ghost" type="button" id="nReset">칸 비우기</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="note-card note-list-card" aria-labelledby="note-h3">
+        <div class="note-list-head">
+          <div>
+            <h3 class="note-title" id="note-h3"><span class="note-num">3</span>저장된 상담 목록 <span class="note-chip">총 <span id="nCount">0</span>건</span></h3>
+            <p class="note-hint">줄을 누르면 2번 칸에 열려서 진행 단계와 내용을 고칠 수 있습니다.</p>
+          </div>
+          <div class="note-tools">
+            <label class="sr-only" for="nQ">검색</label>
+            <input type="search" id="nQ" placeholder="거래처·이름·제품 검색">
+            <label class="sr-only" for="nRange">기간</label>
+            <select id="nRange"><option value="all">전체 기간</option><option value="today">오늘</option><option value="month">이번 달</option></select>
+            <button class="btn btn-soft" type="button" id="nDummy">가상 데이터 10건</button>
+            <button class="btn btn-xl" type="button" id="nExcel">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>엑셀 받기</button>
+            <button class="btn btn-del" type="button" id="nClearAll">전체 삭제</button>
+          </div>
+        </div>
+        <div class="note-table-wrap">
+          <table class="note-table">
+            <thead><tr><th>날짜</th><th>순번</th><th>거래처 · 담당자</th><th>전화번호</th><th>요청</th><th>제품 · 수량</th><th class="num">금액</th><th>단계</th><th>요약 · 할 일</th><th><span class="sr-only">삭제</span></th></tr></thead>
+            <tbody id="nBody"></tbody>
+          </table>
+          <div class="note-empty" id="nEmpty">아직 저장된 상담이 없습니다.<br><strong>샘플 넣기</strong> → <strong>항목 자동 추출</strong> → <strong>목록에 저장</strong> 순서로 시험해 보거나,<br><strong>가상 데이터 10건</strong>을 눌러 보세요.</div>
+        </div>
+        <p class="note-sum" id="nSum"></p>
+      </section>
+      <p class="tiny-note">샘플과 가상 데이터의 회사 이름, 사람 이름, 전화번호는 모두 지어낸 예시입니다.</p>
+
+      <div class="next-links">
+        <span class="nl-label">다음 단계</span>
+        <div class="nl-set">
+          <a class="btn btn-ghost" href="#/work">하는 일 보기
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-primary" href="#/demo">4주 시범 도입 상담하기
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ═══════════ 데모 신청 (#/demo) ═══════════ -->
 <section class="page" id="page-demo" data-page="demo" aria-labelledby="apply-h" tabindex="-1" hidden>
   <div class="page-head">
@@ -1564,6 +1783,7 @@ h1,h2,h3,h4,p{margin:0}
       <nav class="footer-nav" aria-label="바닥글 메뉴">
         <a href="#/">홈</a>
         <a href="#/work">하는 일</a>
+        <a href="#/note">상담 노트</a>
         <a href="#/security">자료 보안</a>
         <a href="#/plans">설치 방식</a>
         <a href="#/process">도입 순서</a>
@@ -1697,11 +1917,12 @@ h1,h2,h3,h4,p{margin:0}
   }
 
   /* ── 해시 라우팅: 페이지 전환 ── */
-  var ROUTES = { '/':'home', '/work':'work', '/compare':'work', '/security':'security', '/plans':'plans', '/process':'process', '/faq':'faq', '/demo':'demo' };
+  var ROUTES = { '/':'home', '/work':'work', '/note':'note', '/compare':'work', '/security':'security', '/plans':'plans', '/process':'process', '/faq':'faq', '/demo':'demo' };
   var LEGACY = { 'top':'home', 'home':'home', 'example':'home', 'compare':'work', 'features':'work', 'setup':'plans', 'pricing':'plans', 'process':'process', 'faq':'faq', 'apply':'demo' };
   var TITLES = {
     home: '서버옆 AI — 신입직원도 부장처럼',
     work: '하는 일 — 서버옆 AI',
+    note: '상담 노트 체험 — 서버옆 AI',
     security: '자료 보안 — 서버옆 AI',
     plans: '설치 방식·요금 — 서버옆 AI',
     process: '도입 순서 — 서버옆 AI',
@@ -2050,6 +2271,263 @@ h1,h2,h3,h4,p{margin:0}
     }
   })();
 
+})();
+</script>
+<script>
+/* ── 상담 노트 체험: 이 기기 브라우저에만 저장, 서버 전송 없음 ── */
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  if (!$('page-note')) return;
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var p2 = function(n){ return String(n).padStart(2,'0'); };
+  var ymd = function(d){ return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()); };
+  var today = function(){ return ymd(new Date()); };
+  var daysAgo = function(n){ var d = new Date(); d.setDate(d.getDate()-n); return ymd(d); };
+  var digits = function(s){ return String(s||'').replace(/\D/g,''); };
+  var fmtAmt = function(v){ var d = digits(v); return d ? Number(d).toLocaleString('ko-KR') : ''; };
+  var fmtPhone = function(v){
+    var d = digits(v).slice(0,11); if (!d) return '';
+    if (d.indexOf('02') === 0) return d.length>9 ? d.replace(/(\d{2})(\d{4})(\d+)/,'$1-$2-$3') : d.length>5 ? d.replace(/(\d{2})(\d{3})(\d+)/,'$1-$2-$3') : d;
+    return d.length>10 ? d.replace(/(\d{3})(\d{4})(\d+)/,'$1-$2-$3') : d.length>6 ? d.replace(/(\d{3})(\d{3})(\d+)/,'$1-$2-$3') : d;
+  };
+  var TYPES = ['견적서 요청','제품 문의','발주/주문','A/S 및 일정','기타 상담'];
+  var STAGES = ['견적 발송 예정','검토 중','입금/계약 대기','완료'];
+  var KEY = 'com2ai_consult_note_v1';
+  var SAMPLE = '[통화 요약]\n거래처: (주)가나다테크\n상대: 홍길동 과장 (010-0000-1234)\n한 줄 요약: 사무실용 미니PC 5대 견적서 요청 및 납기 문의\n\n문단별 요약\n- 다음 주 월요일까지 사무실 증설용 미니PC 5대 견적서를 받아 보고 싶다고 요청함.\n- 대당 85만 원 선으로 예산을 잡고 있으며, 세금계산서 발행과 배송 일정을 확인하길 원함.\n\nAI 제안\n- 할 일: 오늘 중 (주)가나다테크 미니PC 5대 견적서(총 4,250,000원 기준) 작성 후 발송, 납기 안내 전화\n- 태그: #견적요청 #미니PC #법인상담';
+  var DUMMY = [
+    [6,'라마바물류(주)','김철수 팀장','010-0000-0001','견적서 요청','바코드 스캐너','12','2160000','완료','물류센터 입고용 무선 바코드 스캐너 12대 단가 견적 요청','견적서 메일 발송 완료, 다음 주 발주 여부 다시 확인'],
+    [6,'사아자디자인','이영희 실장','010-0000-0002','발주/주문','27인치 4K 모니터','4','2600000','완료','신규 입사자용 4K 모니터 4대 발주 및 세금계산서 요청','세금계산서 발행, 송장번호 문자 안내'],
+    [5,'차카타건설(주)','박민수 과장','010-0000-0003','제품 문의','업무용 노트북','15','18750000','검토 중','현장용 15인치 노트북 15대 사양과 납기 문의','추천 모델 2종 비교표와 대량 할인 단가표 전달'],
+    [5,'예시약국','최지은 원장','010-0000-0004','A/S 및 일정','영수증 프린터','2','150000','완료','영수증 프린터 용지 걸림과 커터 불량 점검 요청','오후 2시 방문 점검, 예비 장비 1대 임시 대여'],
+    [5,'(주)샘플소프트','정우진 대표','010-0000-0005','견적서 요청','워크스테이션','3','11400000','입금/계약 대기','AI 테스트용 GPU 워크스테이션 3대 견적 확정 및 계약서 요청','계약서 날인본 발송 후 선금 입금 확인'],
+    [4,'예시푸드유통','강수진 대리','010-0000-0006','발주/주문','라벨 프린터 소모품','30','450000','완료','냉장 보관용 감열 라벨지 30롤 추가 주문','당일 택배 출고, 거래명세서 메일 첨부'],
+    [4,'예시치과의원','윤서연 실장','010-0000-0007','제품 문의','태블릿PC','6','3480000','검토 중','접수 데스크용 태블릿 6대 거치대 포함 문의','도난방지 거치대 포함 견적안 안내'],
+    [2,'(주)샘플리테일','장현우 부장','010-0000-0008','견적서 요청','POS 단말기','8','7200000','견적 발송 예정','매장 8곳 설치용 POS 단말기 일괄 견적 요청','지점별 설치비 포함 견적서 작성 후 월요일 오전 발송'],
+    [0,'(주)가나다테크','홍길동 과장','010-0000-1234','견적서 요청','미니PC','5','4250000','견적 발송 예정','사무실 증설용 미니PC 5대 견적 요청 및 납기 문의','오늘 중 미니PC 5대 견적서(총 4,250,000원) 발송, 납기 안내 전화'],
+    [0,'예시세무회계','오세훈 세무사','010-0000-0010','A/S 및 일정','NAS 스토리지','1','980000','입금/계약 대기','백업용 NAS 용량 증설과 자료 옮기기 요청','수요일 오전 10시 방문 작업, 하드디스크 2개 발주']
+  ];
+  var F = {nDate:'date',nCompany:'company',nName:'name',nPhone:'phone',nType:'type',nProduct:'product',nQty:'qty',nAmount:'amount',nStage:'stage',nSummary:'summary',nTodo:'todo'};
+  var recs = [], editingId = null, q = '', range = 'all';
+
+  function load(){ try { recs = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { recs = []; } }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(recs)); } catch (e) { toast('이 브라우저에는 저장 공간이 없어요'); } }
+
+  var toastEl = $('toast'), tt = null;
+  function toast(m){ if (!toastEl) return; toastEl.textContent = m; toastEl.classList.add('is-show'); clearTimeout(tt); tt = setTimeout(function(){ toastEl.classList.remove('is-show'); }, 2400); }
+
+  function ordered(){
+    var l = recs.slice().sort(function(a,b){ return a.date.localeCompare(b.date) || (a.createdAt||0)-(b.createdAt||0); }), n = {};
+    l.forEach(function(r){ n[r.date] = (n[r.date]||0)+1; r._seq = n[r.date]; });
+    return l;
+  }
+
+  function extract(text){
+    var t = text.trim();
+    var phoneM = t.match(/(01[016789][-\s.]?\d{3,4}[-\s.]?\d{4}|0\d{1,2}[-\s.]?\d{3,4}[-\s.]?\d{4})/);
+    var company = '', cM = t.match(/(?:거래처|회사명?|업체명?|소속)\s*[:：][ \t]*((?:\(주\)|㈜)?[ \t]*[^\n(（]+(?:\(주\))?)/);
+    if (cM) company = cM[1].trim();
+    if (!company) { var k = t.match(/(\(주\)\s*[가-힣a-zA-Z0-9]+|[가-힣a-zA-Z0-9]+\s*\(주\)|㈜\s*[가-힣a-zA-Z0-9]+)/); if (k) company = k[1].trim(); }
+    var nameM = t.match(/(?:상대|고객|담당자?|통화\s*상대)\s*[:：]\s*(?:(?:\(주\)\s*[가-힣a-zA-Z0-9]+|[가-힣a-zA-Z0-9]+\s*\(주\))\s+)?([가-힣a-zA-Z]{2,10}(?:\s*(?:님|씨|과장|대리|팀장|부장|실장|차장|이사|상무|전무|대표|원장|사장|세무사|주임|사원|매니저))?)/);
+    var qtyM = t.match(/(\d+)\s*(?:대|개|박스|세트|건|권|장|롤|EA|ea)(?![가-힣])/);
+    var amount = '', wonAll = [], re = /([\d,]{4,})\s*원/g, m;
+    while ((m = re.exec(t))) { var dd = digits(m[1]); if (dd) wonAll.push(dd); }
+    var totalM = t.match(/(?:총|합계|총액)[^\d\n]{0,6}([\d,]{4,})\s*원/);
+    if (totalM) amount = digits(totalM[1]);
+    else if (wonAll.length) amount = wonAll.sort(function(a,b){ return b-a; })[0];
+    else { var mw = t.match(/(\d+(?:\.\d+)?)\s*만\s*원/); if (mw){ var u = Math.round(parseFloat(mw[1])*1e4), qn = qtyM ? parseInt(qtyM[1],10) : 1; amount = String(/대당|개당|단가|당\s/.test(t) ? u*qn : u); } }
+    var type = '기타 상담', low = t.toLowerCase();
+    if (/견적/.test(t)) type = '견적서 요청';
+    else if (/발주|주문|구매|납품/.test(t)) type = '발주/주문';
+    else if (/a\/s|as\s|수리|교체|고장|점검|방문|일정/.test(low)) type = 'A/S 및 일정';
+    else if (/문의|가격|단가|재고|스펙|사양/.test(t)) type = '제품 문의';
+    var known = ['미니PC','노트북','모니터','태블릿','프린터','복합기','서버','워크스테이션','키보드','마우스','NAS','POS','스캐너','그래픽카드','SSD','메모리','데스크탑','본체'];
+    recs.forEach(function(r){ if (r.product && known.indexOf(r.product) < 0) known.push(r.product); });
+    var product = '', tags = (t.match(/#([^\s#]+)/g) || []).map(function(x){ return x.slice(1); });
+    for (var i = 0; i < tags.length && !product; i++) { for (var j = 0; j < known.length; j++) { if (tags[i].toLowerCase().indexOf(known[j].toLowerCase()) >= 0) { product = tags[i]; break; } } }
+    if (!product) { known.sort(function(a,b){ return b.length-a.length; }); for (var k2 = 0; k2 < known.length; k2++) { if (new RegExp(known[k2].replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i').test(t)) { product = known[k2]; break; } } }
+    var sM = t.match(/한\s*줄\s*요약\s*[:：]\s*(.+)/);
+    var summary = sM ? sM[1].trim() : (t.split('\n').map(function(l){ return l.trim(); }).filter(function(l){ return l && l[0] !== '[' && !/[:：]/.test(l.slice(0,8)); })[0] || '').slice(0,120);
+    var tM = t.match(/할\s*일\s*[:：]\s*(.+)/);
+    var stage = type === '견적서 요청' ? '견적 발송 예정' : type === '발주/주문' ? '입금/계약 대기' : '검토 중';
+    var date = '', dM = t.match(/(20\d{2})[.\-\/년]\s*(\d{1,2})[.\-\/월]\s*(\d{1,2})/);
+    if (dM) date = dM[1]+'-'+p2(dM[2])+'-'+p2(dM[3]);
+    return {date:date,company:company,name:nameM?nameM[1].trim():'',phone:phoneM?fmtPhone(phoneM[1]):'',type:type,product:product,qty:qtyM?qtyM[1]:'',amount:amount,stage:stage,summary:summary,todo:tM?tM[1].trim():''};
+  }
+
+  function fillForm(o, mark){
+    Object.keys(F).forEach(function(id){
+      var el = $(id), k = F[id], v = o[k] == null ? '' : o[k];
+      el.classList.remove('is-filled');
+      if (k === 'amount') v = fmtAmt(v);
+      if (k === 'date' && !v) v = $('nDate').value || today();
+      el.value = v;
+      if (mark && o[k] && k !== 'date') el.classList.add('is-filled');
+    });
+    if (TYPES.indexOf($('nType').value) < 0) $('nType').value = '기타 상담';
+    if (STAGES.indexOf($('nStage').value) < 0) $('nStage').value = '검토 중';
+    phoneHint();
+  }
+  function readForm(){
+    var o = {}; Object.keys(F).forEach(function(id){ o[F[id]] = $(id).value.trim(); });
+    o.amount = digits(o.amount); o.phone = fmtPhone(o.phone) || o.phone; o.date = o.date || today(); return o;
+  }
+  function clearForm(){ fillForm({date:today(),type:'견적서 요청',stage:'견적 발송 예정'}, false); }
+  function setEdit(r){
+    editingId = r ? r.id : null;
+    if (r){
+      fillForm(r, false);
+      var seq = (ordered().filter(function(x){ return x.id === r.id; })[0] || {})._seq;
+      $('nFormTitle').textContent = '상담 내용 고치기';
+      $('nModeChip').textContent = '고치는 중 · ' + r.date + ' ' + (seq || '') + '번';
+      $('nSaveText').textContent = '고친 내용 저장';
+      $('nCancel').hidden = false; $('nEditCard').classList.add('is-edit');
+    } else {
+      $('nFormTitle').textContent = '항목 확인 및 수정';
+      $('nModeChip').textContent = '저장 전 금액·단계 확인';
+      $('nSaveText').textContent = '목록에 저장';
+      $('nCancel').hidden = true; $('nEditCard').classList.remove('is-edit');
+    }
+    render();
+  }
+  function phoneHint(){
+    var d = digits($('nPhone').value), h = $('nPhoneHint');
+    var prev = d.length >= 7 ? ordered().filter(function(r){ return digits(r.phone) === d && r.id !== editingId; }) : [];
+    if (!prev.length){ h.hidden = true; return; }
+    var last = prev[prev.length-1]; h.hidden = false;
+    h.textContent = '이전 상담 ' + prev.length + '건 · 최근 ' + last.date + ' ' + last.type + (last.product ? ' · ' + last.product : '') + ' (' + last.stage + ')';
+    if (!$('nCompany').value && last.company) $('nCompany').value = last.company;
+    if (!$('nName').value && last.name) $('nName').value = last.name;
+  }
+
+  function scrollTo(el){ if (window.innerWidth < 1000) el.scrollIntoView({behavior:'smooth', block:'start'}); }
+
+  $('nPhone').addEventListener('input', function(e){ var p = fmtPhone(e.target.value); if (p && digits(e.target.value).length >= 3) e.target.value = p; phoneHint(); });
+  $('nAmount').addEventListener('input', function(e){ e.target.value = fmtAmt(e.target.value); });
+  Object.keys(F).forEach(function(id){ $(id).addEventListener('input', function(){ $(id).classList.remove('is-filled'); }); });
+
+  $('nSample').addEventListener('click', function(){ $('nRaw').value = SAMPLE; toast('샘플을 넣었어요. ‘항목 자동 추출’을 눌러 보세요'); });
+  $('nClearRaw').addEventListener('click', function(){ $('nRaw').value = ''; $('nHint').classList.remove('is-on'); $('nHint').textContent = '붙여 넣고 ‘항목 자동 추출’을 누르면 칸이 채워집니다.'; });
+  $('nExtract').addEventListener('click', function(){
+    var t = $('nRaw').value.trim();
+    if (t.length < 5){ toast('먼저 통화 요약을 붙여 넣어 주세요'); $('nRaw').focus(); return; }
+    if (editingId) setEdit(null);
+    var o = extract(t); fillForm(o, true);
+    var got = Object.keys(o).filter(function(k){ return o[k] && k !== 'type' && k !== 'stage'; }).length;
+    $('nHint').classList.add('is-on');
+    $('nHint').textContent = got + '개 항목을 찾았어요. 색칠된 칸을 확인하고 저장하세요.';
+    toast('항목을 뽑았어요'); scrollTo($('nEditCard'));
+  });
+
+  $('nSave').addEventListener('click', function(){
+    var o = readForm();
+    if (!o.company && !o.name && !o.summary){ toast('거래처, 고객명, 상담 요약 중 하나는 적어 주세요'); $('nCompany').focus(); return; }
+    var now = Date.now(), old = recs.filter(function(r){ return r.id === editingId; })[0];
+    var r = Object.assign({}, old || {}, o, {id: old ? old.id : 'r' + now.toString(36) + Math.random().toString(36).slice(2,6), createdAt: old ? old.createdAt : now, updatedAt: now});
+    if (old) recs = recs.map(function(x){ return x.id === r.id ? r : x; }); else recs.push(r);
+    save();
+    var seq = (ordered().filter(function(x){ return x.id === r.id; })[0] || {})._seq;
+    toast(old ? '고친 내용을 저장했어요' : r.date + ' ' + seq + '번으로 저장했어요');
+    setEdit(null); clearForm();
+    if (!old){ $('nRaw').value = ''; $('nHint').classList.remove('is-on'); $('nHint').textContent = '저장했어요. 다음 통화 요약을 붙여 넣어 보세요.'; }
+  });
+  $('nReset').addEventListener('click', function(){ setEdit(null); clearForm(); toast('칸을 비웠어요'); });
+  $('nCancel').addEventListener('click', function(){ setEdit(null); clearForm(); toast('새 상담 쓰기로 바꿨어요'); });
+
+  var stageCls = function(s){ return {'견적 발송 예정':'s1','검토 중':'s2','입금/계약 대기':'s3','완료':'s4'}[s] || 's2'; };
+  function visible(){
+    var t = today(), mo = t.slice(0,7), qd = digits(q);
+    return ordered().filter(function(r){
+      var inRange = range === 'all' || (range === 'today' ? r.date === t : r.date.indexOf(mo) === 0);
+      var hay = [r.company,r.name,r.product,r.summary,r.todo,r.type,r.stage].join(' ').toLowerCase();
+      return inRange && (!q || hay.indexOf(q) >= 0 || (qd.length >= 3 && digits(r.phone).indexOf(qd) >= 0));
+    });
+  }
+  function render(){
+    var l = visible(); $('nCount').textContent = l.length;
+    var tb = $('nBody');
+    if (!l.length){
+      tb.innerHTML = ''; $('nEmpty').hidden = false;
+      if (recs.length) $('nEmpty').textContent = '조건에 맞는 상담이 없어요.';
+      else $('nEmpty').innerHTML = '아직 저장된 상담이 없습니다.<br><strong>샘플 넣기</strong> → <strong>항목 자동 추출</strong> → <strong>목록에 저장</strong> 순서로 시험해 보거나,<br><strong>가상 데이터 10건</strong>을 눌러 보세요.';
+      $('nSum').textContent = ''; return;
+    }
+    $('nEmpty').hidden = true;
+    var lastDate = '';
+    tb.innerHTML = l.map(function(r){
+      var sel = r.id === editingId, first = r.date !== lastDate; lastDate = r.date;
+      return '<tr data-id="'+esc(r.id)+'" tabindex="0" class="'+(sel?'is-sel ':'')+(first?'day-first':'')+'">'+
+        '<td class="nw c-date">'+esc(r.date)+'</td>'+
+        '<td class="c-seq"><span class="note-seq" aria-label="순번">'+r._seq+'</span></td>'+
+        '<td class="c-co"><span class="co">'+esc(r.company||'-')+'</span><span class="sub">'+esc(r.name||'')+'</span></td>'+
+        '<td class="nw" data-l="전화">'+esc(r.phone||'-')+'</td>'+
+        '<td class="nw" data-l="요청">'+esc(r.type)+'</td>'+
+        '<td data-l="제품">'+esc(r.product||'-')+(r.qty?' <span class="qty">× '+esc(r.qty)+'</span>':'')+'</td>'+
+        '<td class="num" data-l="금액"><strong>'+(r.amount?esc(fmtAmt(r.amount))+'원':'-')+'</strong></td>'+
+        '<td class="nw" data-l="단계"><span class="note-stage '+stageCls(r.stage)+'">'+esc(r.stage)+'</span></td>'+
+        '<td class="long c-memo">'+esc(r.summary||'-')+(r.todo?'<span class="todo"><b>할 일</b> '+esc(r.todo)+'</span>':'')+'</td>'+
+        '<td class="nw c-del"><button type="button" class="note-rowdel" data-del="'+esc(r.id)+'">삭제</button></td></tr>';
+    }).join('');
+    var sum = l.reduce(function(s,r){ return s + (Number(r.amount)||0); }, 0), open = l.filter(function(r){ return r.stage !== '완료'; }).length;
+    $('nSum').textContent = '보이는 ' + l.length + '건 · 금액 합계 ' + sum.toLocaleString('ko-KR') + '원 · 아직 안 끝난 상담 ' + open + '건';
+  }
+  function arm(btn, label){
+    if (btn.dataset.arm) return true;
+    btn.dataset.arm = '1'; var orig = btn.textContent; btn.textContent = label; btn.classList.add('is-armed');
+    setTimeout(function(){ if (btn.isConnected){ delete btn.dataset.arm; btn.textContent = orig; btn.classList.remove('is-armed'); } }, 3000);
+    return false;
+  }
+  $('nBody').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-del]');
+    if (b){ e.stopPropagation(); if (!arm(b, '한 번 더')) return;
+      var id = b.dataset.del; recs = recs.filter(function(x){ return x.id !== id; }); save();
+      if (editingId === id){ setEdit(null); clearForm(); } else render(); toast('삭제했어요'); return; }
+    var row = e.target.closest('tr[data-id]'); if (!row) return;
+    var r = recs.filter(function(x){ return x.id === row.dataset.id; })[0]; if (!r) return;
+    setEdit(r); $('nEditCard').scrollIntoView({behavior:'smooth', block:'start'}); toast((r.company||r.name) + ' 상담을 열었어요');
+  });
+  $('nBody').addEventListener('keydown', function(e){ if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('tr[data-id]')){ e.preventDefault(); e.target.click(); } });
+  $('nQ').addEventListener('input', function(e){ q = e.target.value.trim().toLowerCase(); render(); });
+  $('nRange').addEventListener('change', function(e){ range = e.target.value; render(); });
+  $('nDummy').addEventListener('click', function(){
+    var base = Date.now(), n = 0;
+    DUMMY.forEach(function(d, i){
+      var id = 'dummy_' + p2(i+1); if (recs.some(function(r){ return r.id === id; })) return;
+      recs.push({id:id,date:daysAgo(d[0]),company:d[1],name:d[2],phone:d[3],type:d[4],product:d[5],qty:d[6],amount:d[7],stage:d[8],summary:d[9],todo:d[10],createdAt:base+i,updatedAt:base+i,dummy:true}); n++;
+    });
+    save(); render(); toast(n ? '가상 데이터 ' + n + '건을 넣었어요' : '가상 데이터가 이미 들어 있어요');
+  });
+  $('nClearAll').addEventListener('click', function(){
+    if (!recs.length){ toast('지울 상담이 없어요'); return; }
+    if (!arm($('nClearAll'), '한 번 더 누르면 모두 삭제')) return;
+    recs = []; save(); setEdit(null); clearForm(); toast('목록을 모두 지웠어요');
+  });
+
+  var xP = null;
+  function loadX(){
+    return xP || (xP = new Promise(function(ok, no){
+      if (window.XLSX) return ok(window.XLSX);
+      var s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+      s.onload = function(){ ok(window.XLSX); }; s.onerror = function(){ xP = null; no(); }; document.head.appendChild(s);
+    }));
+  }
+  $('nExcel').addEventListener('click', function(){
+    var l = visible(); if (!l.length){ toast('엑셀로 받을 상담이 없어요'); return; }
+    loadX().then(function(X){
+      var rows = l.map(function(r){ return {'날짜':r.date,'순번':r._seq,'거래처':r.company||'','이름':r.name||'','전화번호':r.phone||'','요청 종류':r.type,'제품':r.product||'','수량':/^\d+$/.test(r.qty||'')?Number(r.qty):(r.qty||''),'금액':r.amount?Number(r.amount):'','진행 단계':r.stage,'상담 요약':r.summary||'','할 일':r.todo||''}; });
+      var ws = X.utils.json_to_sheet(rows);
+      ws['!cols'] = [12,6,18,14,15,14,16,8,14,15,40,40].map(function(w){ return {wch:w}; });
+      ws['!autofilter'] = {ref: ws['!ref']};
+      for (var i = 2; i <= rows.length+1; i++){ var c = ws['I'+i]; if (c && c.t === 'n') c.z = '#,##0'; }
+      var wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, '상담목록');
+      var name = '상담노트_' + today() + '.xlsx';
+      var blob = new Blob([X.write(wb, {bookType:'xlsx', type:'array'})], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      toast(name + ' 받았어요');
+    }, function(){ toast('엑셀 도구를 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요'); });
+  });
+
+  load(); clearForm(); render();
 })();
 </script>
 </body>
