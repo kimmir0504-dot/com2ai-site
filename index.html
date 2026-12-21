@@ -1035,6 +1035,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
 .prep-item ul{margin:10px 0 0;padding-left:18px;display:grid;gap:5px;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
 .prep-item strong{color:var(--ink)}
 .trial-warn .prep-link{color:var(--red);font-weight:900;white-space:nowrap}
+.prep-go{margin-top:14px;min-height:46px;padding:8px 18px;font-size:15.5px}
 </style>
 </head>
 <body>
@@ -1655,7 +1656,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
           <span class="step-num" aria-hidden="true">2</span>
           <div class="step-body">
             <h3>시연해 보기</h3>
-            <p>컴투게더 매장에 오시거나, 인터넷으로 접속해 직접 자료를 넣고 물어보세요. 미리 넣어 둔 가상 회사 문서로도 해 볼 수 있습니다.</p>
+            <p>홈페이지에서 가상 회사 문서로 바로 해 보세요. 우리 회사 양식 견본을 보내 주시면 그 양식에 맞춘 시연을 따로 준비해 드리고, 매장에서도 보여 드립니다.</p>
             <div class="step-links"><a class="step-link" href="#/try">지금 바로 해 보기 →</a><a class="step-link is-ghost" href="#/demo">시연 신청하기</a></div>
           </div>
         </li>
@@ -1997,8 +1998,8 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
 
       <div class="try-cta">
         <div>
-          <h3>우리 회사 자료로 해 보고 싶다면</h3>
-          <p>시연 신청을 하시면 매장에서, 또는 인터넷으로 실제 AI 서버에 우리 회사 견적서를 넣고 물어볼 수 있습니다.</p>
+          <h3>우리 회사 양식으로 보고 싶다면</h3>
+          <p>시연 신청을 하시고 회사 양식 견본을 보내 주시면, 그 양식에 맞춘 시연을 따로 준비해 드립니다.</p>
         </div>
         <a class="btn btn-red btn-lg" href="#/demo">시연 신청하기 →</a>
       </div>
@@ -2013,7 +2014,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
     <div class="wrap">
       <span class="eyebrow">시연 신청</span>
       <h2 id="apply-h">시연 신청 · 시범 도입 상담</h2>
-      <p>매장에 오셔도 되고, 사무실에서 인터넷으로 접속해도 됩니다. 아래 칸을 채워 주시면 시연 일정을 잡아 드립니다. <a href="#/try">신청 없이 예시 화면부터 해 보기 →</a></p>
+      <p>우리 회사 양식으로 시연을 받고 싶으시거나 매장 방문을 원하시면 아래 칸을 채워 주세요. 시연 일정을 잡아 드립니다. <a href="#/try">신청 없이 예시 화면부터 해 보기 →</a></p>
     </div>
   </div>
 
@@ -2074,7 +2075,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
       <div class="trial-card">
         <h3>시연 신청</h3>
         <p class="form-sub">빨간 점이 있는 칸은 꼭 적어 주세요. 신청하신 내용은 비공개 구글 시트로만 저장되고, 영업일 기준 1~2일 안에 연락드립니다.</p>
-        <p class="trial-warn">인터넷 시연은 신청하시면 체험 주소와 회사 전용 계정을 보내 드립니다. <a href="#prep" class="prep-link">시연 때 준비할 파일 보기 ↓</a></p>
+        <p class="trial-warn">우리 회사 양식 맞춤 시연은 견본 파일을 보내 주시면 준비해 드립니다. <a href="#prep" class="prep-link">시연 때 준비할 파일 보기 ↓</a></p>
         <form class="trial-form" id="trialForm" novalidate>
           <div class="tf-grid">
             <label class="tf-field"><span class="tf-label req">이름</span><input type="text" name="name" autocomplete="name" required></label>
@@ -2093,7 +2094,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
           <fieldset class="tf-field tf-mode">
             <legend class="tf-label req">원하는 시연</legend>
             <label class="tf-choice"><input type="radio" name="mode" value="매장 방문" required><span>매장 방문 시연</span></label>
-            <label class="tf-choice"><input type="radio" name="mode" value="인터넷 시연"><span>인터넷 시연</span></label>
+            <label class="tf-choice"><input type="radio" name="mode" value="우리 회사 양식 맞춤 시연"><span>우리 회사 양식 맞춤 시연</span></label>
           </fieldset>
           <label class="tf-field"><span class="tf-label">남길 말</span><textarea name="memo" rows="4" placeholder="예) 영업팀 견적서로 해 보고 싶어요. 다음 주 화요일 오후가 좋아요."></textarea></label>
           <div class="tf-consent">
@@ -2114,35 +2115,34 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
       <div class="prep-box" id="prep">
         <div class="prep-head">
           <span class="eyebrow">시연 때 준비할 파일</span>
-          <h3>우리 회사 문서 3~5개만 준비해 오세요</h3>
-          <p>인터넷 시연에서는 준비하신 파일을 직접 올리고 물어볼 수 있습니다. 파일 개수와 크기 한도는 체험 주소와 함께 안내해 드립니다.</p>
+          <h3>홈페이지 시연은 준비할 파일이 없습니다</h3>
+          <p>‘시연해 보기’에는 가상 회사의 견적서, 품의서, 회사 규정 같은 예시 문서가 들어 있어 바로 물어볼 수 있습니다. 우리 회사 양식으로 보고 싶으시면 견본을 보내 주세요.</p>
         </div>
         <div class="prep-grid">
           <div class="prep-item">
-            <h4><span>1</span>올릴 수 있는 파일</h4>
+            <h4><span>1</span>지금 바로 해 보기</h4>
             <ul>
-              <li>PDF, 워드, 엑셀, 파워포인트</li>
-              <li>텍스트(TXT), CSV</li>
-              <li><strong>한글(HWP) 파일은 PDF로 저장</strong>해서 올려 주세요.</li>
-              <li>스캔한 사진보다 글자를 복사할 수 있는 원본 파일이 더 정확합니다.</li>
+              <li>파일 없이 가상 회사 문서로 시연합니다.</li>
+              <li>예시 질문을 누르거나 직접 적어 보세요.</li>
+              <li>전자결재도 함께 해 볼 수 있습니다.</li>
             </ul>
+            <a class="btn btn-red prep-go" href="#/try">시연해 보기 →</a>
           </div>
           <div class="prep-item">
-            <h4><span>2</span>이런 문서를 추천해요</h4>
+            <h4><span>2</span>우리 회사 양식으로 시연</h4>
             <ul>
-              <li>지난 견적서 2~3건</li>
-              <li>품의서·보고서 양식</li>
-              <li>회사 규정 (출장비, 휴가 등)</li>
-              <li>제품 설명서나 카탈로그</li>
-              <li>자주 받는 질문을 정리한 문서</li>
+              <li>보내 주실 것: 견적서, 품의서·보고서 양식 견본 1~3건. 회사 규정이나 제품 설명서도 좋습니다.</li>
+              <li>파일 형식: PDF, 워드, 엑셀, 파워포인트, 텍스트(TXT), CSV</li>
+              <li><strong>한글(HWP) 파일은 PDF로 저장</strong>해서 보내 주세요.</li>
+              <li>보내실 방법은 신청 후 연락드릴 때 안내해 드립니다. 그 양식에 맞춘 시연을 따로 준비해 드립니다.</li>
             </ul>
           </div>
           <div class="prep-item is-warn">
-            <h4><span>3</span>이건 빼고 올려 주세요</h4>
+            <h4><span>3</span>이건 빼고 보내 주세요</h4>
             <ul>
               <li>주민등록번호, 계좌번호, 급여 같은 개인정보</li>
-              <li>고객 개인 연락처, 계약 비밀 등 민감한 자료</li>
-              <li>회사마다 계정이 따로라 다른 회사는 볼 수 없고, <strong>체험이 끝나면 올린 자료와 계정을 지웁니다.</strong></li>
+              <li>고객 개인 연락처, 계약 비밀 등 민감한 내용</li>
+              <li><strong>시연이 끝나면 보내 주신 파일은 지웁니다.</strong></li>
             </ul>
           </div>
         </div>
@@ -2960,7 +2960,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
     data.append('entry.103791086', '동의합니다.');
     var btn = f.querySelector('button[type=submit]'); btn.disabled = true; say('보내는 중이에요…');
     fetch(TRIAL_FORM.action, { method:'POST', mode:'no-cors', body:data })
-      .then(function(){ f.reset(); say('신청됐어요. 영업일 기준 1~2일 안에 연락드리고, 인터넷 시연은 체험 주소와 계정을 보내 드립니다.', 'is-ok'); })
+      .then(function(){ f.reset(); say('신청됐어요. 영업일 기준 1~2일 안에 연락드리고, 회사 양식 견본을 보내실 방법도 그때 안내해 드립니다.', 'is-ok'); })
       .catch(function(){ say('보내지 못했어요. 02-780-1444로 전화 주세요.', 'is-bad'); })
       .then(function(){ btn.disabled = false; });
   });
