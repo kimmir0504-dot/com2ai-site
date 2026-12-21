@@ -798,6 +798,8 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
 .note-promo .np-go{display:inline-flex;align-items:center;gap:6px;flex:none;padding:11px 16px;border-radius:3px;background:#fff;color:var(--ink);font-weight:900;font-size:15px;white-space:nowrap}
 @media (hover:hover){.note-promo:hover .np-go{background:var(--red);color:#fff}}
 @media (max-width:599px){.note-promo{flex-direction:column;align-items:flex-start}}
+.note-table .tm{display:block;margin-top:2px;font-size:12.5px;font-weight:700;color:var(--muted)}
+@media (max-width:759px){.note-table td.c-date .tm{display:inline;margin-left:6px}}
 </style>
 </head>
 <body>
@@ -1610,7 +1612,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
         <section class="note-card" aria-labelledby="note-h1">
           <div class="note-card-head">
             <h3 class="note-title" id="note-h1"><span class="note-num">1</span>통화 요약 붙여 넣기</h3>
-            <button class="btn btn-soft btn-sm" type="button" id="nSample">샘플 넣기</button>
+            <button class="btn btn-soft btn-sm" type="button" id="nSample">샘플 넣기 <span id="nSampleNo" class="note-chip" style="margin-left:2px">15종</span></button>
           </div>
           <label class="sr-only" for="nRaw">통화 요약 붙여 넣기</label>
           <textarea class="note-raw" id="nRaw" placeholder="에이닷(A.) 같은 통화 요약 앱에서 복사한 요약이나 대화 글을 여기에 붙여 넣으세요."></textarea>
@@ -1629,6 +1631,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
           </div>
           <form class="note-form" id="nForm" autocomplete="off" onsubmit="return false">
             <div class="note-f"><label for="nDate">날짜</label><input type="date" id="nDate"></div>
+            <div class="note-f"><label for="nTime">통화 시간</label><input type="time" id="nTime"></div>
             <div class="note-f"><label for="nCompany">거래처</label><input type="text" id="nCompany" placeholder="예: (주)가나다테크"></div>
             <div class="note-f"><label for="nName">고객명 / 담당자</label><input type="text" id="nName" placeholder="예: 홍길동 과장"></div>
             <div class="note-f"><label for="nPhone">전화번호</label><input type="text" id="nPhone" inputmode="tel" placeholder="예: 010-0000-0000"><p class="note-sub" id="nPhoneHint" hidden></p></div>
@@ -1668,7 +1671,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
         </div>
         <div class="note-table-wrap">
           <table class="note-table">
-            <thead><tr><th>날짜</th><th>순번</th><th>거래처 · 담당자</th><th>전화번호</th><th>요청</th><th>제품 · 수량</th><th class="num">금액</th><th>단계</th><th>요약 · 할 일</th><th><span class="sr-only">삭제</span></th></tr></thead>
+            <thead><tr><th>날짜 · 시간</th><th>순번</th><th>거래처 · 담당자</th><th>전화번호</th><th>요청</th><th>제품 · 수량</th><th class="num">금액</th><th>단계</th><th>요약 · 할 일</th><th><span class="sr-only">삭제</span></th></tr></thead>
             <tbody id="nBody"></tbody>
           </table>
           <div class="note-empty" id="nEmpty">아직 저장된 상담이 없습니다.<br><strong>샘플 넣기</strong> → <strong>항목 자동 추출</strong> → <strong>목록에 저장</strong> 순서로 시험해 보거나,<br><strong>가상 데이터 10건</strong>을 눌러 보세요.</div>
@@ -2282,6 +2285,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
   var p2 = function(n){ return String(n).padStart(2,'0'); };
   var ymd = function(d){ return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()); };
   var today = function(){ return ymd(new Date()); };
+  var nowHM = function(){ var d = new Date(); return p2(d.getHours())+':'+p2(d.getMinutes()); };
   var daysAgo = function(n){ var d = new Date(); d.setDate(d.getDate()-n); return ymd(d); };
   var digits = function(s){ return String(s||'').replace(/\D/g,''); };
   var fmtAmt = function(v){ var d = digits(v); return d ? Number(d).toLocaleString('ko-KR') : ''; };
@@ -2293,7 +2297,8 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
   var TYPES = ['견적서 요청','제품 문의','발주/주문','A/S 및 일정','기타 상담'];
   var STAGES = ['견적 발송 예정','검토 중','입금/계약 대기','완료'];
   var KEY = 'com2ai_consult_note_v1';
-  var SAMPLE = '[통화 요약]\n거래처: (주)가나다테크\n상대: 홍길동 과장 (010-0000-1234)\n한 줄 요약: 사무실용 미니PC 5대 견적서 요청 및 납기 문의\n\n문단별 요약\n- 다음 주 월요일까지 사무실 증설용 미니PC 5대 견적서를 받아 보고 싶다고 요청함.\n- 대당 85만 원 선으로 예산을 잡고 있으며, 세금계산서 발행과 배송 일정을 확인하길 원함.\n\nAI 제안\n- 할 일: 오늘 중 (주)가나다테크 미니PC 5대 견적서(총 4,250,000원 기준) 작성 후 발송, 납기 안내 전화\n- 태그: #견적요청 #미니PC #법인상담';
+  var SAMPLES = ["[통화 요약]\n통화 시각: 오전 10:12\n거래처: (주)가나다테크\n상대: 홍길동 과장 (010-0000-1234)\n한 줄 요약: 사무실용 미니PC 5대 견적서 요청 및 납기 문의\n\n문단별 요약\n- 다음 주 월요일까지 사무실 증설용 미니PC 5대 견적서를 받아 보고 싶다고 요청함.\n- 대당 85만 원 선으로 예산을 잡고 있으며, 세금계산서 발행과 배송 일정을 확인하길 원함.\n\nAI 제안\n- 할 일: 오늘 중 (주)가나다테크 미니PC 5대 견적서(총 4,250,000원 기준) 작성 후 발송, 납기 안내 전화\n- 태그: #견적요청 #미니PC #법인상담", "[통화 요약]\n통화 시각: 오후 2:40\n거래처: 라마바물류(주)\n상대: 김철수 팀장 (010-0000-0101)\n한 줄 요약: 물류센터용 무선 바코드 스캐너 12대 발주 확정\n\n- 지난주 안내한 가격 그대로 스캐너 12대 발주하겠다고 함. 총 2,160,000원.\n- 세금계산서는 월말 발행 원함.\n\n할 일: 발주서 받고 입금 확인 후 금요일 출고\n#발주 #스캐너", "[통화 요약]\n통화 시각: 오전 11:05\n거래처: 사아자디자인\n상대: 이영희 실장 (010-0000-0102)\n한 줄 요약: 디자이너용 27인치 4K 모니터 4대 가격 문의\n\n- 색 정확도 좋은 모니터 추천을 부탁함. 대당 65만 원 이하 희망.\n- 다음 달 신입 2명 입사 예정이라 더 살 수도 있다고 함.\n\n할 일: 추천 모델 2개 비교표 문자로 보내기\n#제품문의 #모니터", "[통화 요약]\n통화 시각: 오후 4:18\n거래처: 차카타건설(주)\n상대: 박민수 과장 (010-0000-0103)\n한 줄 요약: 현장 노트북 15대 견적 요청, 총 18,750,000원 예산\n\n- 먼지 많은 현장에서 쓸 튼튼한 15인치 노트북 15대가 필요함.\n- 연말 전에 받아야 해서 재고 확인 요청.\n\n할 일: 재고 확인 후 내일 오전까지 견적서 메일 발송\n#견적요청 #노트북", "[통화 요약]\n통화 시각: 오전 9:35\n거래처: 예시약국\n상대: 최지은 원장 (010-0000-0104)\n한 줄 요약: 영수증 프린터 용지 걸림 고장, 방문 점검 요청\n\n- 오늘 아침부터 프린터 2대 중 1대가 용지가 걸리고 잘리지 않음.\n- 영업 중이라 오후 2시 이후 방문 원함. 출장비 50,000원 안내함.\n\n할 일: 오후 2시 방문 점검, 예비 프린터 1대 챙기기\n#AS #프린터", "[통화 요약]\n통화 시각: 오후 1:50\n거래처: (주)샘플소프트\n상대: 정우진 대표 (010-0000-0105)\n한 줄 요약: AI 개발용 GPU 워크스테이션 3대 주문 계약 진행\n\n- 금액 확정, 총 11,400,000원. 계약서 보내 주면 날인해서 회신하겠다고 함.\n- 선금 50% 입금 후 조립 시작 요청.\n\n할 일: 계약서 메일 발송, 선금 입금 확인\n#계약 #워크스테이션", "[통화 요약]\n통화 시각: 오전 10:48\n거래처: 예시푸드유통\n상대: 강수진 대리 (010-0000-0106)\n한 줄 요약: 라벨 프린터 소모품 라벨지 30롤 추가 주문\n\n- 매달 주문하던 감열 라벨지 30롤 다시 주문. 총 450,000원.\n- 내일 오전 도착 원함.\n\n할 일: 오늘 택배 출고, 거래명세서 메일 첨부\n#주문 #라벨지", "[통화 요약]\n통화 시각: 오후 3:22\n거래처: 예시치과의원\n상대: 윤서연 실장 (010-0000-0107)\n한 줄 요약: 접수 데스크용 태블릿 6대, 거치대 문의\n\n- 환자 동의서 서명용 태블릿 6대를 알아보는 중.\n- 도난 방지 거치대 포함 가격을 알고 싶다고 함. 총 3,480,000원 정도 예상.\n\n할 일: 거치대 포함 가격표 문자로 안내\n#제품문의 #태블릿", "[통화 요약]\n통화 시각: 오전 11:40\n거래처: (주)샘플리테일\n상대: 장현우 부장 (010-0000-0108)\n한 줄 요약: 신규 매장 8곳 POS 단말기 일괄 견적 요청\n\n- 다음 달 오픈하는 매장 8곳에 POS 8대 설치 필요.\n- 설치비 포함 총액으로 받고 싶다고 함. 예산 7,200,000원.\n\n할 일: 매장별 설치비 포함 견적서 작성, 월요일 오전 발송\n#견적요청 #POS", "[통화 요약]\n통화 시각: 오후 5:10\n거래처: 예시세무회계\n상대: 오세훈 세무사 (02-0000-1100)\n한 줄 요약: 백업용 NAS 용량 늘리기와 자료 옮기기 요청\n\n- 연말 결산 전에 NAS 하드디스크를 늘리고 자료를 옮겨 달라고 함.\n- 작업비 포함 980,000원 안내, 계약 진행 의사 있음.\n\n할 일: 수요일 오전 10시 방문 작업, 하드디스크 2개 준비\n#AS #NAS", "[통화 요약]\n통화 시각: 오후 2:05\n거래처: 하하학원\n상대: 서지민 원장 (010-0000-0109)\n한 줄 요약: 강의실용 데스크탑 10대 교체 견적 요청\n\n- 오래된 강의실 PC 10대를 바꾸고 싶다고 함. 대당 70만 원 선.\n- 겨울방학 시작 전 설치 원함.\n\n할 일: 데스크탑 10대 견적서(총 7,000,000원 기준) 내일까지 발송\n#견적요청 #데스크탑", "[통화 요약]\n통화 시각: 오전 9:58\n거래처: (주)예시인테리어\n상대: 문태호 이사 (010-0000-0110)\n한 줄 요약: 사무실 복합기 렌탈과 구입 비교 문의\n\n- 복합기 1대를 사는 게 나은지 빌리는 게 나은지 상담 원함.\n- 한 달 출력량은 삼천 장 정도라고 함.\n\n할 일: 사는 것과 빌리는 것 비교표 정리해서 메일로 보내기\n#제품문의 #복합기", "[통화 요약]\n통화 시각: 오후 6:15\n거래처: 가가호호부동산\n상대: 노은비 대표 (010-0000-0111)\n한 줄 요약: 업무용 노트북 화면 안 나옴, 수리 요청\n\n- 노트북 1대 전원은 들어오는데 화면이 안 나옴.\n- 내일 오전 매장 방문해서 맡기겠다고 함. 수리비 150,000원 정도 안내.\n\n할 일: 내일 오전 입고 받고 점검 결과 전화\n#AS #노트북", "[통화 요약]\n통화 시각: 오후 12:30\n거래처: (주)샘플게임즈\n상대: 배준서 팀장 (010-0000-0112)\n한 줄 요약: 개발자용 그래픽카드 6개 업그레이드 주문\n\n- 지난주 상담한 그래픽카드 6개 주문 확정. 총 5,400,000원.\n- 설치까지 같이 해 달라고 함, 입금은 이번 주 안에.\n\n할 일: 입금 확인 후 그래픽카드 6개 주문, 설치 일정 잡기\n#주문 #그래픽카드", "[통화 요약]\n통화 시각: 오후 4:45\n거래처: 예시카페\n상대: 한소희 사장 (010-0000-0113)\n한 줄 요약: 매장 키오스크 설치 가능 여부 상담\n\n- 손님이 직접 고르는 키오스크를 들일까 고민 중이라 설치 사례와 비용을 물어봄.\n- 다음 주 화요일 오후에 매장에서 직접 이야기하기로 함.\n\n할 일: 화요일 오후 3시 매장에서 만나 상담, 설치 사례 사진 준비\n#기타 #키오스크"];
+  var sampleIdx = 0;
   var DUMMY = [
     [6,'라마바물류(주)','김철수 팀장','010-0000-0001','견적서 요청','바코드 스캐너','12','2160000','완료','물류센터 입고용 무선 바코드 스캐너 12대 단가 견적 요청','견적서 메일 발송 완료, 다음 주 발주 여부 다시 확인'],
     [6,'사아자디자인','이영희 실장','010-0000-0002','발주/주문','27인치 4K 모니터','4','2600000','완료','신규 입사자용 4K 모니터 4대 발주 및 세금계산서 요청','세금계산서 발행, 송장번호 문자 안내'],
@@ -2306,7 +2311,8 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
     [0,'(주)가나다테크','홍길동 과장','010-0000-1234','견적서 요청','미니PC','5','4250000','견적 발송 예정','사무실 증설용 미니PC 5대 견적 요청 및 납기 문의','오늘 중 미니PC 5대 견적서(총 4,250,000원) 발송, 납기 안내 전화'],
     [0,'예시세무회계','오세훈 세무사','010-0000-0010','A/S 및 일정','NAS 스토리지','1','980000','입금/계약 대기','백업용 NAS 용량 증설과 자료 옮기기 요청','수요일 오전 10시 방문 작업, 하드디스크 2개 발주']
   ];
-  var F = {nDate:'date',nCompany:'company',nName:'name',nPhone:'phone',nType:'type',nProduct:'product',nQty:'qty',nAmount:'amount',nStage:'stage',nSummary:'summary',nTodo:'todo'};
+  var DTIMES = ["09:20", "14:05", "10:40", "16:15", "11:30", "09:05", "15:50", "13:10", "10:15", "17:25"];
+  var F = {nDate:'date',nTime:'time',nCompany:'company',nName:'name',nPhone:'phone',nType:'type',nProduct:'product',nQty:'qty',nAmount:'amount',nStage:'stage',nSummary:'summary',nTodo:'todo'};
   var recs = [], editingId = null, q = '', range = 'all';
 
   function load(){ try { recs = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { recs = []; } }
@@ -2316,7 +2322,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
   function toast(m){ if (!toastEl) return; toastEl.textContent = m; toastEl.classList.add('is-show'); clearTimeout(tt); tt = setTimeout(function(){ toastEl.classList.remove('is-show'); }, 2400); }
 
   function ordered(){
-    var l = recs.slice().sort(function(a,b){ return a.date.localeCompare(b.date) || (a.createdAt||0)-(b.createdAt||0); }), n = {};
+    var l = recs.slice().sort(function(a,b){ return a.date.localeCompare(b.date) || (a.time||'99:99').localeCompare(b.time||'99:99') || (a.createdAt||0)-(b.createdAt||0); }), n = {};
     l.forEach(function(r){ n[r.date] = (n[r.date]||0)+1; r._seq = n[r.date]; });
     return l;
   }
@@ -2340,7 +2346,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
     else if (/발주|주문|구매|납품/.test(t)) type = '발주/주문';
     else if (/a\/s|as\s|수리|교체|고장|점검|방문|일정/.test(low)) type = 'A/S 및 일정';
     else if (/문의|가격|단가|재고|스펙|사양/.test(t)) type = '제품 문의';
-    var known = ['미니PC','노트북','모니터','태블릿','프린터','복합기','서버','워크스테이션','키보드','마우스','NAS','POS','스캐너','그래픽카드','SSD','메모리','데스크탑','본체'];
+    var known = ['미니PC','노트북','모니터','태블릿','프린터','복합기','서버','워크스테이션','키보드','마우스','NAS','POS','스캐너','그래픽카드','SSD','메모리','데스크탑','본체','키오스크'];
     recs.forEach(function(r){ if (r.product && known.indexOf(r.product) < 0) known.push(r.product); });
     var product = '', tags = (t.match(/#([^\s#]+)/g) || []).map(function(x){ return x.slice(1); });
     for (var i = 0; i < tags.length && !product; i++) { for (var j = 0; j < known.length; j++) { if (tags[i].toLowerCase().indexOf(known[j].toLowerCase()) >= 0) { product = tags[i]; break; } } }
@@ -2351,7 +2357,9 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
     var stage = type === '견적서 요청' ? '견적 발송 예정' : type === '발주/주문' ? '입금/계약 대기' : '검토 중';
     var date = '', dM = t.match(/(20\d{2})[.\-\/년]\s*(\d{1,2})[.\-\/월]\s*(\d{1,2})/);
     if (dM) date = dM[1]+'-'+p2(dM[2])+'-'+p2(dM[3]);
-    return {date:date,company:company,name:nameM?nameM[1].trim():'',phone:phoneM?fmtPhone(phoneM[1]):'',type:type,product:product,qty:qtyM?qtyM[1]:'',amount:amount,stage:stage,summary:summary,todo:tM?tM[1].trim():''};
+    var time = '', tmM = t.match(/(?:통화\s*)?(?:시각|일시|시간)\s*[:：][^\n]*?(오전|오후)?\s*(\d{1,2})\s*[:시]\s*(\d{1,2})/) || t.match(/(오전|오후)?\s*\b(\d{1,2}):(\d{2})\b/);
+    if (tmM){ var hh = parseInt(tmM[2],10), mm = parseInt(tmM[3],10); if (tmM[1] === '오후' && hh < 12) hh += 12; if (tmM[1] === '오전' && hh === 12) hh = 0; if (hh < 24 && mm < 60) time = p2(hh)+':'+p2(mm); }
+    return {date:date,time:time,company:company,name:nameM?nameM[1].trim():'',phone:phoneM?fmtPhone(phoneM[1]):'',type:type,product:product,qty:qtyM?qtyM[1]:'',amount:amount,stage:stage,summary:summary,todo:tM?tM[1].trim():''};
   }
 
   function fillForm(o, mark){
@@ -2369,6 +2377,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
   }
   function readForm(){
     var o = {}; Object.keys(F).forEach(function(id){ o[F[id]] = $(id).value.trim(); });
+    if (!o.time && !editingId) o.time = nowHM();
     o.amount = digits(o.amount); o.phone = fmtPhone(o.phone) || o.phone; o.date = o.date || today(); return o;
   }
   function clearForm(){ fillForm({date:today(),type:'견적서 요청',stage:'견적 발송 예정'}, false); }
@@ -2405,7 +2414,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
   $('nAmount').addEventListener('input', function(e){ e.target.value = fmtAmt(e.target.value); });
   Object.keys(F).forEach(function(id){ $(id).addEventListener('input', function(){ $(id).classList.remove('is-filled'); }); });
 
-  $('nSample').addEventListener('click', function(){ $('nRaw').value = SAMPLE; toast('샘플을 넣었어요. ‘항목 자동 추출’을 눌러 보세요'); });
+  $('nSample').addEventListener('click', function(){ var n = sampleIdx % SAMPLES.length; $('nRaw').value = SAMPLES[n]; sampleIdx = n + 1; $('nSampleNo').textContent = (n+1) + '/' + SAMPLES.length; toast('샘플 ' + (n+1) + '번을 넣었어요. ‘항목 자동 추출’을 눌러 보세요'); });
   $('nClearRaw').addEventListener('click', function(){ $('nRaw').value = ''; $('nHint').classList.remove('is-on'); $('nHint').textContent = '붙여 넣고 ‘항목 자동 추출’을 누르면 칸이 채워집니다.'; });
   $('nExtract').addEventListener('click', function(){
     var t = $('nRaw').value.trim();
@@ -2456,7 +2465,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
     tb.innerHTML = l.map(function(r){
       var sel = r.id === editingId, first = r.date !== lastDate; lastDate = r.date;
       return '<tr data-id="'+esc(r.id)+'" tabindex="0" class="'+(sel?'is-sel ':'')+(first?'day-first':'')+'">'+
-        '<td class="nw c-date">'+esc(r.date)+'</td>'+
+        '<td class="nw c-date">'+esc(r.date)+(r.time?'<span class="tm">'+esc(r.time)+'</span>':'')+'</td>'+
         '<td class="c-seq"><span class="note-seq" aria-label="순번">'+r._seq+'</span></td>'+
         '<td class="c-co"><span class="co">'+esc(r.company||'-')+'</span><span class="sub">'+esc(r.name||'')+'</span></td>'+
         '<td class="nw" data-l="전화">'+esc(r.phone||'-')+'</td>'+
@@ -2492,7 +2501,7 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
     var base = Date.now(), n = 0;
     DUMMY.forEach(function(d, i){
       var id = 'dummy_' + p2(i+1); if (recs.some(function(r){ return r.id === id; })) return;
-      recs.push({id:id,date:daysAgo(d[0]),company:d[1],name:d[2],phone:d[3],type:d[4],product:d[5],qty:d[6],amount:d[7],stage:d[8],summary:d[9],todo:d[10],createdAt:base+i,updatedAt:base+i,dummy:true}); n++;
+      recs.push({id:id,date:daysAgo(d[0]),time:DTIMES[i],company:d[1],name:d[2],phone:d[3],type:d[4],product:d[5],qty:d[6],amount:d[7],stage:d[8],summary:d[9],todo:d[10],createdAt:base+i,updatedAt:base+i,dummy:true}); n++;
     });
     save(); render(); toast(n ? '가상 데이터 ' + n + '건을 넣었어요' : '가상 데이터가 이미 들어 있어요');
   });
@@ -2513,11 +2522,11 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
   $('nExcel').addEventListener('click', function(){
     var l = visible(); if (!l.length){ toast('엑셀로 받을 상담이 없어요'); return; }
     loadX().then(function(X){
-      var rows = l.map(function(r){ return {'날짜':r.date,'순번':r._seq,'거래처':r.company||'','이름':r.name||'','전화번호':r.phone||'','요청 종류':r.type,'제품':r.product||'','수량':/^\d+$/.test(r.qty||'')?Number(r.qty):(r.qty||''),'금액':r.amount?Number(r.amount):'','진행 단계':r.stage,'상담 요약':r.summary||'','할 일':r.todo||''}; });
+      var rows = l.map(function(r){ return {'날짜':r.date,'시간':r.time||'','순번':r._seq,'거래처':r.company||'','이름':r.name||'','전화번호':r.phone||'','요청 종류':r.type,'제품':r.product||'','수량':/^\d+$/.test(r.qty||'')?Number(r.qty):(r.qty||''),'금액':r.amount?Number(r.amount):'','진행 단계':r.stage,'상담 요약':r.summary||'','할 일':r.todo||''}; });
       var ws = X.utils.json_to_sheet(rows);
-      ws['!cols'] = [12,6,18,14,15,14,16,8,14,15,40,40].map(function(w){ return {wch:w}; });
+      ws['!cols'] = [12,8,6,18,14,15,14,16,8,14,15,40,40].map(function(w){ return {wch:w}; });
       ws['!autofilter'] = {ref: ws['!ref']};
-      for (var i = 2; i <= rows.length+1; i++){ var c = ws['I'+i]; if (c && c.t === 'n') c.z = '#,##0'; }
+      for (var i = 2; i <= rows.length+1; i++){ var c = ws['J'+i]; if (c && c.t === 'n') c.z = '#,##0'; }
       var wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, '상담목록');
       var name = '상담노트_' + today() + '.xlsx';
       var blob = new Blob([X.write(wb, {bookType:'xlsx', type:'array'})], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
