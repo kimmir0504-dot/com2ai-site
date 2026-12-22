@@ -3028,19 +3028,45 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
     var t = add('<span class="tm-dots" aria-label="답을 찾는 중"><i></i><i></i><i></i></span>', 'ai');
     setTimeout(function(){ t.querySelector('.tm-b').innerHTML = answer; log.scrollTop = log.scrollHeight; busy = false; }, 650);
   }
+  /* 문서 종류나 거래처가 다르면 고르지 않는다. 한 단어만 겹치는 것도 고르지 않는다. */
+  var KINDS = ['견적', '품의서', '보고서', '회의록', '계약', '규정', '결제', '약속', '납품'];
+  var FIRMS = ['대성상사', '한결물산', '새봄유치원', '우리물류', '푸른치과', '다온디자인', '한빛학원', '가람세무', '온누리마트', '새길건설'];
+  var SOLO = ['연봉', '급여', '월급', '연차', '휴가', '반차', '출장비', '숙박', '교통비', '신제품', '회의록', '오프라인', '랜선'];
+  var lastKind = '';
   function match(q){
-    var s = q.replace(/\s+/g, ''), best = -1, bi = -1;
+    var s = q.replace(/\s+/g, ''), best = 0, bi = -1;
+    for (var e = 0; e < D.items.length; e++) if (D.items[e].q.replace(/\s+/g, '') === s) return e;
     D.items.forEach(function(it, i){
-      var sc = 0;
-      (it.kw + ' ' + it.q).split(/\s+/).forEach(function(w){ w = w.replace(/[?,.]/g, ''); if (w.length >= 2 && s.indexOf(w) >= 0) sc += w.length; });
-      if (sc > best) { best = sc; bi = i; }
+      var all = (it.kw + ' ' + it.q).replace(/\s+/g, ''), seen = {}, n = 0, sc = 0, solo = false;
+      if (KINDS.concat(FIRMS).some(function(k){ return s.indexOf(k) >= 0 && all.indexOf(k) < 0; })) return;
+      it.kw.split(/\s+/).forEach(function(w){ if (seen[w] || s.indexOf(w) < 0) return; seen[w] = 1; n++; sc += w.length; if (SOLO.indexOf(w) >= 0) solo = true; });
+      if ((n >= 2 || solo) && sc > best) { best = sc; bi = i; }
     });
-    return best >= 4 ? bi : -1;
+    return bi;
+  }
+  /* "전부 보여줘", "몇 개야?"는 문서함 목록을 직접 센다 */
+  function listDocs(q){
+    var s = q.replace(/\s+/g, ''), kind = s.indexOf('품의서') >= 0 ? '품의서' : s.indexOf('견적서') >= 0 ? '견적서' : '';
+    if (/(써줘|써주|작성|만들|뽑아|양식)/.test(s)) return '';
+    if (!/(전부|모두|전체|목록|몇개|몇건|몇장|개밖에|하나밖에|한개|더없|더있|다보여|보여줘|찾아줘|있어)/.test(s)) return '';
+    if (!kind && /(밖에|더없|더있|몇개|몇건|전부|모두)/.test(s)) kind = lastKind;
+    if (!kind) return '';
+    var firm = FIRMS.filter(function(f){ return s.indexOf(f) >= 0; })[0], note = s.indexOf('노트북') >= 0, docs = [];
+    D.folders.forEach(function(f){ if (!f[1]) f[2].forEach(function(n){ if (n.indexOf(kind) >= 0 && n.indexOf('양식') < 0 && docs.indexOf(n) < 0 && (!firm || n.indexOf(firm) >= 0)) docs.push(n); }); });
+    lastKind = kind;
+    var extra = '문서함에서 직접 센 목록이에요. 빈 양식은 뺐어요.';
+    if (note && kind === '견적서' && !firm) docs = docs.filter(function(n){ return n.indexOf('한결물산') >= 0; });
+    if (note && kind === '품의서') extra = '노트북만 따로 올린 품의서는 없어요. 노트북은 <strong>한결물산 견적서(2025년 9월)</strong>에 있어요.';
+    if (!docs.length) return '<p class="ans-lead">문서함에 그 ' + kind + '는 없어요.</p>';
+    docs.sort(function(x, y){ var d = function(n){ return (n.match(/\d{4}(-\d\d)?/) || [''])[0]; }; return d(y).localeCompare(d(x)); });
+    return '<p class="ans-lead">' + (firm ? firm + ' ' : '') + (note ? '노트북 ' : '') + (note && kind === '품의서' ? '품의서는 없고, 다른 품의서가 ' : kind + '는 모두 ') + docs.length + '건 있어요.</p><table class="ans-t"><thead><tr><th>문서</th><th>날짜</th></tr></thead><tbody>' + docs.map(function(n){
+      var m = n.match(/(\d{4})(?:-(\d\d))?/) || [], nm = n.replace(/\.\w+$/, '').replace(/_?\d{4}(-\d\d)?/, '').replace(/_/g, ' ');
+      return '<tr><td>' + esc(nm) + '</td><td>' + (m[1] ? m[1] + '년' + (m[2] ? ' ' + (+m[2]) + '월' : '') : '-') + '</td></tr>'; }).join('') + '</tbody></table><p class="ans-warn">' + extra + '</p>';
   }
   var MISS = '<p class="ans-lead">체험 화면에서는 미리 준비한 질문에만 답할 수 있어요.</p><p class="ans-warn">목록의 예시 질문을 눌러 보세요.</p><p class="tm-more"><a href="#/demo">우리 회사 자료로 직접 물어보려면 시연 신청 →</a></p>';
   catsEl.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; cur = b.getAttribute('data-cat'); drawCats(); drawQs(); });
   qsEl.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b || busy) return; var it = D.items[+b.getAttribute('data-i')]; b.classList.add('is-done'); ask(it.q, it.a); });
-  form.addEventListener('submit', function(e){ e.preventDefault(); var q = text.value.trim(); if (!q || busy) return; var i = match(q); text.value = ''; ask(q, i < 0 ? MISS : D.items[i].a); });
+  form.addEventListener('submit', function(e){ e.preventDefault(); var q = text.value.trim(); if (!q || busy) return; text.value = ''; var l = listDocs(q); if (l) { ask(q, l); return; } var i = match(q); ask(q, i < 0 ? MISS : D.items[i].a); });
   drawCats(); drawQs();
 
   /* 문서함 */
