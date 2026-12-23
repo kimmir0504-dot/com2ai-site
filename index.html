@@ -1231,7 +1231,6 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#/" data-nav="home">홈</a>
       <a href="#/work" data-nav="work">서비스</a>
-      <a href="#/note" data-nav="note">서비스1</a>
       <a href="#/security" data-nav="security">자료 보안</a>
       <a href="#/guide" data-nav="guide">사용방법</a>
       <a href="#/plans" data-nav="plans">설치 방식</a>
@@ -1250,7 +1249,6 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
     <nav class="wrap" aria-label="모바일 메뉴">
       <a href="#/" data-nav="home">홈</a>
       <a href="#/work" data-nav="work">서비스</a>
-      <a href="#/note" data-nav="note">서비스1</a>
       <a href="#/security" data-nav="security">자료 보안</a>
       <a href="#/guide" data-nav="guide">사용방법</a>
       <a href="#/plans" data-nav="plans">설치 방식</a>
@@ -1550,6 +1548,101 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
       </div>
 
     </div>
+  </div>
+
+  <!-- 상담 노트 (예전 서비스1, #/note 는 여기로 옴) -->
+  <div class="note-merged" id="page-note">
+  <div class="page-head">
+    <div class="wrap head-split">
+      <div class="head-copy">
+        <span class="eyebrow">직접 써 보기 · 상담 노트</span>
+        <h2 id="note-h">통화 요약을 붙여 넣으면<br>상담 노트가 됩니다</h2>
+      </div>
+      <p>전화 상담이 끝나면 통화 요약 앱의 글을 복사해 붙여 넣으세요. 거래처, 담당자, 제품, 금액, 할 일을 칸마다 나눠 담고, 날짜별 목록과 엑셀 파일로 정리합니다. 컴투게더가 직접 만들어 쓰는 상담 정리 도구입니다.</p>
+    </div>
+  </div>
+
+  <div class="page-block">
+    <div class="wrap">
+      <div class="note-safe">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.6"/></svg>
+        <p><strong>입력한 내용은 지금 쓰는 기기의 브라우저에만 저장되고, 어디로도 보내지 않습니다.</strong> 처음에는 ‘샘플 넣기’나 ‘가상 데이터 10건’으로 시험해 보세요.</p>
+      </div>
+
+      <div class="note-grid">
+        <section class="note-card" aria-labelledby="note-h1">
+          <div class="note-card-head">
+            <h3 class="note-title" id="note-h1"><span class="note-num">1</span>통화 요약 붙여 넣기</h3>
+            <button class="btn btn-soft btn-sm" type="button" id="nSample">샘플 넣기 <span id="nSampleNo" class="note-chip" style="margin-left:2px">15종</span></button>
+          </div>
+          <label class="sr-only" for="nRaw">통화 요약 붙여 넣기</label>
+          <textarea class="note-raw" id="nRaw" placeholder="에이닷(A.) 같은 통화 요약 앱에서 복사한 요약이나 대화 글을 여기에 붙여 넣으세요."></textarea>
+          <div class="note-actions">
+            <button class="btn btn-red" type="button" id="nExtract">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L4 14h7l-1 7 9-11h-7z"/></svg>항목 자동 추출</button>
+            <button class="btn btn-ghost" type="button" id="nClearRaw">입력 지우기</button>
+          </div>
+          <p class="note-hint" id="nHint" role="status">붙여 넣고 ‘항목 자동 추출’을 누르면 오른쪽 칸이 채워집니다. 잘못 들어간 칸은 바로 고치면 됩니다.</p>
+        </section>
+
+        <section class="note-card" id="nEditCard" aria-labelledby="note-h2">
+          <div class="note-card-head">
+            <h3 class="note-title" id="note-h2"><span class="note-num">2</span><span id="nFormTitle">항목 확인 및 수정</span></h3>
+            <span class="note-chip red" id="nModeChip">저장 전 금액·단계 확인</span>
+          </div>
+          <form class="note-form" id="nForm" autocomplete="off" onsubmit="return false">
+            <div class="note-f"><label for="nDate">날짜</label><input type="date" id="nDate"></div>
+            <div class="note-f"><label for="nTime">통화 시간</label><input type="time" id="nTime"></div>
+            <div class="note-f"><label for="nCompany">거래처</label><input type="text" id="nCompany" placeholder="예: (주)가나다테크"></div>
+            <div class="note-f"><label for="nName">고객명 / 담당자</label><input type="text" id="nName" placeholder="예: 홍길동 과장"></div>
+            <div class="note-f"><label for="nPhone">전화번호</label><input type="text" id="nPhone" inputmode="tel" placeholder="예: 010-0000-0000"><p class="note-sub" id="nPhoneHint" hidden></p></div>
+            <div class="note-f"><label for="nType">요청 종류</label><select id="nType"><option>견적서 요청</option><option>제품 문의</option><option>발주/주문</option><option>A/S 및 일정</option><option>기타 상담</option></select></div>
+            <div class="note-f"><label for="nProduct">제품 / 품목</label><input type="text" id="nProduct" placeholder="예: 미니PC"></div>
+            <div class="note-f"><label for="nQty">수량</label><input type="text" id="nQty" inputmode="numeric" placeholder="예: 5"></div>
+            <div class="note-f"><label for="nAmount">금액 (원)</label><input type="text" id="nAmount" inputmode="numeric" placeholder="예: 4,250,000"></div>
+            <div class="note-f"><label for="nStage">진행 단계</label><select id="nStage"><option>견적 발송 예정</option><option>검토 중</option><option>입금/계약 대기</option><option>완료</option></select></div>
+            <div class="note-f wide"><label for="nSummary">상담 요약</label><textarea id="nSummary" rows="2" placeholder="통화 내용을 한두 줄로 적어 주세요"></textarea></div>
+            <div class="note-f wide"><label for="nTodo">할 일 (후속 조치)</label><input type="text" id="nTodo" placeholder="예: 오늘 중 미니PC 5대 견적서 메일 발송"></div>
+          </form>
+          <div class="note-actions">
+            <button class="btn btn-primary" type="button" id="nSave">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span id="nSaveText">목록에 저장</span></button>
+            <button class="btn btn-ghost" type="button" id="nCancel" hidden>새로 쓰기로 바꾸기</button>
+            <button class="btn btn-ghost" type="button" id="nReset">칸 비우기</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="note-card note-list-card" aria-labelledby="note-h3">
+        <div class="note-list-head">
+          <div>
+            <h3 class="note-title" id="note-h3"><span class="note-num">3</span>저장된 상담 목록 <span class="note-chip">총 <span id="nCount">0</span>건</span></h3>
+            <p class="note-hint">줄을 누르면 2번 칸에 열려서 진행 단계와 내용을 고칠 수 있습니다.</p>
+          </div>
+          <div class="note-tools">
+            <label class="sr-only" for="nQ">검색</label>
+            <input type="search" id="nQ" placeholder="거래처·이름·제품 검색">
+            <label class="sr-only" for="nRange">기간</label>
+            <select id="nRange"><option value="all">전체 기간</option><option value="today">오늘</option><option value="month">이번 달</option></select>
+            <button class="btn btn-soft" type="button" id="nDummy">가상 데이터 10건</button>
+            <button class="btn btn-xl" type="button" id="nExcel">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>엑셀 받기</button>
+            <button class="btn btn-del" type="button" id="nClearAll">전체 삭제</button>
+          </div>
+        </div>
+        <div class="note-table-wrap">
+          <table class="note-table">
+            <thead><tr><th>날짜 · 시간</th><th>순번</th><th>거래처 · 담당자</th><th>전화번호</th><th>요청</th><th>제품 · 수량</th><th class="num">금액</th><th>단계</th><th>요약 · 할 일</th><th><span class="sr-only">삭제</span></th></tr></thead>
+            <tbody id="nBody"></tbody>
+          </table>
+          <div class="note-empty" id="nEmpty">아직 저장된 상담이 없습니다.<br><strong>샘플 넣기</strong> → <strong>항목 자동 추출</strong> → <strong>목록에 저장</strong> 순서로 시험해 보거나,<br><strong>가상 데이터 10건</strong>을 눌러 보세요.</div>
+        </div>
+        <p class="note-sum" id="nSum"></p>
+      </section>
+      <p class="tiny-note">샘플과 가상 데이터의 회사 이름, 사람 이름, 전화번호는 모두 지어낸 예시입니다.</p>
+
+    </div>
+  </div>
   </div>
 
   <section class="cmp-sec" aria-labelledby="cmp-h">
@@ -2095,112 +2188,6 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
   </div>
 </section>
 
-<!-- ═══════════ 상담 노트 체험 (#/note) ═══════════ -->
-<section class="page" id="page-note" data-page="note" aria-labelledby="note-h" tabindex="-1" hidden>
-  <div class="page-head">
-    <div class="wrap head-split">
-      <div class="head-copy">
-        <span class="eyebrow">서비스1 · 직접 써 보기</span>
-        <h2 id="note-h">통화 요약을 붙여 넣으면<br>상담 노트가 됩니다</h2>
-      </div>
-      <p>전화 상담이 끝나면 통화 요약 앱의 글을 복사해 붙여 넣으세요. 거래처, 담당자, 제품, 금액, 할 일을 칸마다 나눠 담고, 날짜별 목록과 엑셀 파일로 정리합니다. 컴투게더가 직접 만들어 쓰는 상담 정리 도구입니다.</p>
-    </div>
-  </div>
-
-  <div class="page-block">
-    <div class="wrap">
-      <div class="note-safe">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.6"/></svg>
-        <p><strong>입력한 내용은 지금 쓰는 기기의 브라우저에만 저장되고, 어디로도 보내지 않습니다.</strong> 처음에는 ‘샘플 넣기’나 ‘가상 데이터 10건’으로 시험해 보세요.</p>
-      </div>
-
-      <div class="note-grid">
-        <section class="note-card" aria-labelledby="note-h1">
-          <div class="note-card-head">
-            <h3 class="note-title" id="note-h1"><span class="note-num">1</span>통화 요약 붙여 넣기</h3>
-            <button class="btn btn-soft btn-sm" type="button" id="nSample">샘플 넣기 <span id="nSampleNo" class="note-chip" style="margin-left:2px">15종</span></button>
-          </div>
-          <label class="sr-only" for="nRaw">통화 요약 붙여 넣기</label>
-          <textarea class="note-raw" id="nRaw" placeholder="에이닷(A.) 같은 통화 요약 앱에서 복사한 요약이나 대화 글을 여기에 붙여 넣으세요."></textarea>
-          <div class="note-actions">
-            <button class="btn btn-red" type="button" id="nExtract">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L4 14h7l-1 7 9-11h-7z"/></svg>항목 자동 추출</button>
-            <button class="btn btn-ghost" type="button" id="nClearRaw">입력 지우기</button>
-          </div>
-          <p class="note-hint" id="nHint" role="status">붙여 넣고 ‘항목 자동 추출’을 누르면 오른쪽 칸이 채워집니다. 잘못 들어간 칸은 바로 고치면 됩니다.</p>
-        </section>
-
-        <section class="note-card" id="nEditCard" aria-labelledby="note-h2">
-          <div class="note-card-head">
-            <h3 class="note-title" id="note-h2"><span class="note-num">2</span><span id="nFormTitle">항목 확인 및 수정</span></h3>
-            <span class="note-chip red" id="nModeChip">저장 전 금액·단계 확인</span>
-          </div>
-          <form class="note-form" id="nForm" autocomplete="off" onsubmit="return false">
-            <div class="note-f"><label for="nDate">날짜</label><input type="date" id="nDate"></div>
-            <div class="note-f"><label for="nTime">통화 시간</label><input type="time" id="nTime"></div>
-            <div class="note-f"><label for="nCompany">거래처</label><input type="text" id="nCompany" placeholder="예: (주)가나다테크"></div>
-            <div class="note-f"><label for="nName">고객명 / 담당자</label><input type="text" id="nName" placeholder="예: 홍길동 과장"></div>
-            <div class="note-f"><label for="nPhone">전화번호</label><input type="text" id="nPhone" inputmode="tel" placeholder="예: 010-0000-0000"><p class="note-sub" id="nPhoneHint" hidden></p></div>
-            <div class="note-f"><label for="nType">요청 종류</label><select id="nType"><option>견적서 요청</option><option>제품 문의</option><option>발주/주문</option><option>A/S 및 일정</option><option>기타 상담</option></select></div>
-            <div class="note-f"><label for="nProduct">제품 / 품목</label><input type="text" id="nProduct" placeholder="예: 미니PC"></div>
-            <div class="note-f"><label for="nQty">수량</label><input type="text" id="nQty" inputmode="numeric" placeholder="예: 5"></div>
-            <div class="note-f"><label for="nAmount">금액 (원)</label><input type="text" id="nAmount" inputmode="numeric" placeholder="예: 4,250,000"></div>
-            <div class="note-f"><label for="nStage">진행 단계</label><select id="nStage"><option>견적 발송 예정</option><option>검토 중</option><option>입금/계약 대기</option><option>완료</option></select></div>
-            <div class="note-f wide"><label for="nSummary">상담 요약</label><textarea id="nSummary" rows="2" placeholder="통화 내용을 한두 줄로 적어 주세요"></textarea></div>
-            <div class="note-f wide"><label for="nTodo">할 일 (후속 조치)</label><input type="text" id="nTodo" placeholder="예: 오늘 중 미니PC 5대 견적서 메일 발송"></div>
-          </form>
-          <div class="note-actions">
-            <button class="btn btn-primary" type="button" id="nSave">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span id="nSaveText">목록에 저장</span></button>
-            <button class="btn btn-ghost" type="button" id="nCancel" hidden>새로 쓰기로 바꾸기</button>
-            <button class="btn btn-ghost" type="button" id="nReset">칸 비우기</button>
-          </div>
-        </section>
-      </div>
-
-      <section class="note-card note-list-card" aria-labelledby="note-h3">
-        <div class="note-list-head">
-          <div>
-            <h3 class="note-title" id="note-h3"><span class="note-num">3</span>저장된 상담 목록 <span class="note-chip">총 <span id="nCount">0</span>건</span></h3>
-            <p class="note-hint">줄을 누르면 2번 칸에 열려서 진행 단계와 내용을 고칠 수 있습니다.</p>
-          </div>
-          <div class="note-tools">
-            <label class="sr-only" for="nQ">검색</label>
-            <input type="search" id="nQ" placeholder="거래처·이름·제품 검색">
-            <label class="sr-only" for="nRange">기간</label>
-            <select id="nRange"><option value="all">전체 기간</option><option value="today">오늘</option><option value="month">이번 달</option></select>
-            <button class="btn btn-soft" type="button" id="nDummy">가상 데이터 10건</button>
-            <button class="btn btn-xl" type="button" id="nExcel">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>엑셀 받기</button>
-            <button class="btn btn-del" type="button" id="nClearAll">전체 삭제</button>
-          </div>
-        </div>
-        <div class="note-table-wrap">
-          <table class="note-table">
-            <thead><tr><th>날짜 · 시간</th><th>순번</th><th>거래처 · 담당자</th><th>전화번호</th><th>요청</th><th>제품 · 수량</th><th class="num">금액</th><th>단계</th><th>요약 · 할 일</th><th><span class="sr-only">삭제</span></th></tr></thead>
-            <tbody id="nBody"></tbody>
-          </table>
-          <div class="note-empty" id="nEmpty">아직 저장된 상담이 없습니다.<br><strong>샘플 넣기</strong> → <strong>항목 자동 추출</strong> → <strong>목록에 저장</strong> 순서로 시험해 보거나,<br><strong>가상 데이터 10건</strong>을 눌러 보세요.</div>
-        </div>
-        <p class="note-sum" id="nSum"></p>
-      </section>
-      <p class="tiny-note">샘플과 가상 데이터의 회사 이름, 사람 이름, 전화번호는 모두 지어낸 예시입니다.</p>
-
-      <div class="next-links">
-        <span class="nl-label">다음 단계</span>
-        <div class="nl-set">
-          <a class="btn btn-ghost" href="#/work">서비스 보기
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="btn btn-primary" href="#/demo">4주 시범 도입 상담하기
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ═══════════ 인터넷 시연 (#/try) ═══════════ -->
 <section class="page" id="page-try" data-page="try" aria-labelledby="try-h" tabindex="-1" hidden>
   <div class="page-head">
@@ -2421,7 +2408,6 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
       <nav class="footer-nav" aria-label="바닥글 메뉴">
         <a href="#/">홈</a>
         <a href="#/work">서비스</a>
-        <a href="#/note">서비스1</a>
         <a href="#/security">자료 보안</a>
         <a href="#/guide">사용방법</a>
         <a href="#/plans">설치 방식</a>
@@ -2557,12 +2543,12 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
   }
 
   /* ── 해시 라우팅: 페이지 전환 ── */
-  var ROUTES = { '/':'home', '/work':'work', '/note':'note', '/compare':'work', '/security':'security', '/plans':'plans', '/process':'process', '/faq':'faq', '/guide': 'guide', '/demo':'demo', '/trial':'demo', '/try':'try' };
+  var ROUTES = { '/':'home', '/work':'work', '/note':'work', '/compare':'work', '/security':'security', '/plans':'plans', '/process':'process', '/faq':'faq', '/guide': 'guide', '/demo':'demo', '/trial':'demo', '/try':'try' };
   var LEGACY = { 'top':'home', 'home':'home', 'example':'home', 'compare':'work', 'features':'work', 'setup':'plans', 'pricing':'plans', 'process':'process', 'faq':'faq', 'apply':'demo' };
   var TITLES = {
     home: '컴투 AI 비서 · 우리 회사 문서를 아는 AI',
     work: '서비스 · 컴투 AI',
-    note: '서비스1 · 상담 노트 · 컴투 AI',
+    note: '상담 노트 · 컴투 AI',
     security: '자료 보안 · 컴투 AI',
     plans: '설치 방식·요금 · 컴투 AI',
     process: '도입 순서 · 컴투 AI',
@@ -2642,6 +2628,13 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
     var h = location.hash || '';
     if (h === '#/compare'){
       try { history.replaceState(null, '', '#/work'); } catch (err) {}
+    }
+    if (h.toLowerCase() === '#/note'){
+      try { history.replaceState(null, '', '#/work'); } catch (err) {}
+      setTimeout(function(){
+        var n = document.getElementById('page-note'), hd = document.getElementById('siteHeader');
+        if (n) window.scrollTo(0, n.getBoundingClientRect().top + window.pageYOffset - (hd ? hd.offsetHeight : 0));
+      }, 60);
     }
   }
   window.addEventListener('hashchange', function(){
