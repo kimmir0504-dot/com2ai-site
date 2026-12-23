@@ -1184,7 +1184,21 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
 .vh-btns .btn{border-radius:10px;border-color:#fff;min-height:52px;font-size:clamp(15.5px,1.2vw,17px)}
 .vh-btns .btn-outline-light{border-width:2px;background:rgba(255,255,255,.08);backdrop-filter:blur(4px)}
 .vh :focus-visible{outline-color:#fff}
-.vh-play{position:absolute;z-index:3;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);background:rgba(0,0,0,.35);cursor:pointer;display:grid;place-items:center}
+.vh-ctrl{position:absolute;z-index:3;right:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,36px);display:flex;align-items:center;gap:10px}
+.vh-sound{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:80px;padding:0 36px 0 26px;border:0;border-radius:999px;background:#fff;color:#0B0F17;font:inherit;font-size:clamp(20px,1.75vw,25px);font-weight:800;letter-spacing:-.02em;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.vh-sound:hover{background:#eef5ff}
+.vh-sound .vh-ico{width:40px;height:40px;fill:none;stroke:#0068D6;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vh-sound .spk{fill:#0068D6}
+.vh-sound .on{display:none}
+.vh-sound[aria-pressed="true"] .on{display:inline}.vh-sound[aria-pressed="true"] .off{display:none}
+.vh-sound.has-tap{animation:tcPress 5s ease-in-out infinite}
+.vh-sound .tc-cursor{width:46px;height:46px;left:58%;top:56%;animation-name:vhMove}
+.vh-sound:not(.has-tap) .tc-cursor,.vh-sound:not(.has-tap) .tc-ring{display:none}
+.vh-sound .tc-ring{width:22px;height:22px;margin:-11px 0 0 -11px;border-width:4px}
+@keyframes vhMove{0%{opacity:0;transform:translate(-120px,80px)}12%{opacity:1;transform:translate(-120px,80px)}42%{opacity:1;transform:translate(0,0)}48%{opacity:1;transform:translate(0,0) scale(.82)}54%{opacity:1;transform:translate(0,0) scale(1)}80%{opacity:1;transform:translate(0,0)}92%,100%{opacity:0;transform:translate(0,0)}}
+.vh-sound .tc-ring{border-color:#0068D6}
+.vh-sound:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.vh-play{position:relative;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);background:rgba(0,0,0,.35);cursor:pointer;display:grid;place-items:center}
 .vh-play span{width:12px;height:14px;border-left:4px solid #fff;border-right:4px solid #fff}
 .vh-play[aria-pressed="true"] span{width:0;height:0;border:0;border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
 @media (max-width:899px),(max-aspect-ratio:5/4){
@@ -1195,9 +1209,14 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
   .vh-copy h1{font-size:min(34px,calc((100vw - 40px)/13.9));white-space:nowrap}
   .vh-sub{font-size:15.5px;margin-top:.6em}
   .vh-btns .btn{flex:1;max-width:240px;padding:12px 14px}
-  .vh-play{top:auto;bottom:96px;right:12px}
+  .vh-ctrl{right:16px;bottom:calc(100px + env(safe-area-inset-bottom))}
+  .vh-sound{min-height:64px;padding:0 26px 0 18px;font-size:20px}
+  .vh-sound .vh-ico{width:30px;height:30px}
+  .vh-sound .tc-cursor{width:38px;height:38px}
+  .vh-play{width:44px;height:44px}
 }
 #page-home .hero-stage{margin-top:0;padding-top:clamp(36px,5vw,60px)}
+@media (prefers-reduced-motion:reduce){.vh-sound.has-tap{animation:none}}
 </style>
 </head>
 <body>
@@ -1248,7 +1267,8 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
 <section class="page" id="page-home" data-page="home" aria-labelledby="hero-h" tabindex="-1">
   <div class="vh" id="top">
     <video class="vh-video" id="vhVideo" autoplay muted loop playsinline preload="auto" poster="hero-video-poster.webp" aria-label="사무실 직원들 곁에서 AI 부장님이 귓속말로 일을 도와주는 영상">
-      <source src="hero-video.mp4" type="video/mp4">
+      <source src="hero-video-hd.mp4" type="video/mp4" media="(min-width: 900px)">
+      <source src="hero-video-m.mp4" type="video/mp4">
     </video>
     <div class="vh-shade" aria-hidden="true"></div>
     <div class="vh-in">
@@ -1261,7 +1281,13 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
         <a class="btn btn-outline-light" href="#/try">직접 눌러 보기</a>
       </div>
     </div>
-    <button type="button" class="vh-play" id="vhPlay" aria-label="영상 멈추기" aria-pressed="false"><span></span></button>
+    <div class="vh-ctrl">
+      <button type="button" class="vh-sound has-tap" id="vhSound" aria-pressed="false">
+        <svg class="vh-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="M16 9l5 6M21 9l-5 6"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+        <span class="tc-label" id="vhSoundTxt">소리 켜기</span><i class="tc-ring" aria-hidden="true"></i><i class="tc-cursor" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="vh-play" id="vhPlay" aria-label="영상 멈추기" aria-pressed="false"><span></span></button>
+    </div>
   </div>
   <div class="hero-stage" id="example"><div class="wrap">
 <ul class="bf" aria-label="컴투 AI 비서의 장점">
@@ -3243,13 +3269,22 @@ document.addEventListener('click',function(e){var a=e.target.closest('a.prep-lin
 (function(){
   var v=document.getElementById('vhVideo'); if(!v) return;
   var btn=document.getElementById('vhPlay'), header=document.getElementById('siteHeader');
+  var snd=document.getElementById('vhSound'), sndTxt=document.getElementById('vhSoundTxt'), wantSound=false;
   var userPaused=false, reduce=matchMedia('(prefers-reduced-motion: reduce)');
   function fit(){ if(header) document.documentElement.style.setProperty('--vhh',header.offsetHeight+'px'); }
   fit(); window.addEventListener('resize',fit); window.addEventListener('load',fit);
   function setBtn(){ var p=v.paused; btn.setAttribute('aria-pressed',p?'true':'false'); btn.setAttribute('aria-label',p?'영상 재생':'영상 멈추기'); }
-  function tryPlay(){ if(userPaused||reduce.matches) return; v.muted=true; var r=v.play(); if(r&&r.catch) r.catch(function(){}); }
+  function tryPlay(){ if(userPaused||reduce.matches) return; v.muted=!wantSound; var r=v.play(); if(r&&r.catch) r.catch(function(){}); }
   btn.addEventListener('click',function(){ if(v.paused){userPaused=false; v.play();} else {userPaused=true; v.pause();} });
   v.addEventListener('play',setBtn); v.addEventListener('pause',setBtn);
+  function setSnd(){ snd.setAttribute('aria-pressed',wantSound?'true':'false'); sndTxt.textContent=wantSound?'소리 끄기':'소리 켜기'; }
+  snd.addEventListener('click',function(){
+    snd.classList.remove('has-tap');                 // 한 번 누르면 화살표 안내 멈춤
+    wantSound=!wantSound; v.muted=!wantSound;
+    if(wantSound){ v.volume=1; userPaused=false; var r=v.play(); if(r&&r.catch) r.catch(function(){ wantSound=false; v.muted=true; setSnd(); }); }
+    setSnd();
+  });
+  setSnd();
   if(reduce.matches){ v.removeAttribute('autoplay'); v.pause(); }
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting && v.offsetParent) tryPlay(); else v.pause(); }); },{threshold:.15}).observe(v);
