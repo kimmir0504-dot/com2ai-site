@@ -1212,11 +1212,12 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
   .vh-ctrl{right:16px;bottom:calc(100px + env(safe-area-inset-bottom))}
   .vh-sound{min-height:64px;padding:0 26px 0 18px;font-size:20px}
   .vh-sound .vh-ico{width:30px;height:30px}
-  .vh-sound .tc-cursor{width:38px;height:38px}
+  .vh-sound .tc-cursor{width:38px;height:38px;animation-name:vhMoveM}
   .vh-play{width:44px;height:44px}
 }
 #page-home .hero-stage{margin-top:0;padding-top:clamp(36px,5vw,60px)}
 @media (prefers-reduced-motion:reduce){.vh-sound.has-tap{animation:none}}
+@keyframes vhMoveM{0%{opacity:0;transform:translate(-30px,-120px)}12%{opacity:1;transform:translate(-30px,-120px)}42%{opacity:1;transform:translate(0,0)}48%{opacity:1;transform:translate(0,0) scale(.82)}54%{opacity:1;transform:translate(0,0) scale(1)}80%{opacity:1;transform:translate(0,0)}92%,100%{opacity:0;transform:translate(0,0)}}
 </style>
 </head>
 <body>
@@ -1267,8 +1268,8 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
 <section class="page" id="page-home" data-page="home" aria-labelledby="hero-h" tabindex="-1">
   <div class="vh" id="top">
     <video class="vh-video" id="vhVideo" autoplay muted loop playsinline preload="auto" poster="hero-video-poster.webp" aria-label="사무실 직원들 곁에서 AI 부장님이 귓속말로 일을 도와주는 영상">
-      <source src="hero-video-hd.mp4" type="video/mp4" media="(min-width: 900px)">
-      <source src="hero-video-m.mp4" type="video/mp4">
+      <source src="hero-video-hd-10s.mp4" type="video/mp4" media="(min-width: 900px)">
+      <source src="hero-video-m-10s.mp4" type="video/mp4">
     </video>
     <div class="vh-shade" aria-hidden="true"></div>
     <div class="vh-in">
