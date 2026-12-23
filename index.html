@@ -1172,6 +1172,49 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
 .prep-item strong{color:var(--ink)}
 .trial-warn .prep-link{color:var(--red);font-weight:900;white-space:nowrap}
 .prep-go{margin-top:14px;min-height:46px;padding:8px 18px;font-size:15.5px}
+
+/* ── 홈 첫 화면: 층마다 움직이는 AI 비서 그림 (2026-12-23) ── */
+.pxh{position:relative;height:210vh;background:#0b1320;color:#eef4ff;text-align:left}
+.pxh-pin{position:sticky;top:var(--pxhh,64px);height:calc(100vh - var(--pxhh,64px));height:calc(100svh - var(--pxhh,64px));overflow:hidden;background:radial-gradient(120% 90% at 70% 40%,#13233a 0%,#0b1320 60%,#070c15 100%)}
+.pxh-stage{position:absolute;inset:0;overflow:hidden}
+.pxh-scene{position:absolute;transform-origin:0 0;will-change:transform;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 97%,transparent)}
+.pxh-pin.is-m .pxh-scene{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent)}
+.pxh-layer{position:absolute;inset:0;will-change:transform}
+.pxh-layer img,.pxh-layer svg,.pxh-layer canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block;user-select:none;-webkit-user-drag:none}
+.pxh-glow img{mix-blend-mode:screen;transform-origin:64% 47.5%;animation:pxhBreathe 4.2s ease-in-out infinite}
+.pxh-glow img.pxh-disc{animation:pxhPulse 4.2s ease-in-out infinite;animation-delay:-2.1s}
+@keyframes pxhBreathe{0%,100%{opacity:.25;transform:scale(1)}50%{opacity:.95;transform:scale(1.022)}}
+@keyframes pxhPulse{0%,100%{opacity:.2}50%{opacity:.85}}
+.pxh-bp{clip-path:inset(0 0 100% 0)}
+.pxh-scan{position:absolute;left:-5%;right:-5%;height:3px;top:0;opacity:0;background:linear-gradient(90deg,transparent,#9ff0ff 15%,#fff 50%,#9ff0ff 85%,transparent);box-shadow:0 0 18px 6px rgba(95,227,255,.55),0 0 60px 18px rgba(10,132,255,.35);pointer-events:none}
+.pxh-lab .pxh-box{fill:rgba(10,30,48,.62);stroke:#6fe6ff;stroke-width:1.4}
+.pxh-lab text{fill:#dff8ff;font-family:"Pretendard Variable",Pretendard,sans-serif}
+.pxh-lab .pxh-big{font-weight:700}
+.pxh-dot,.pxh-lines circle{fill:#7ff0ff}
+.pxh-lines polyline{fill:none;stroke:#7ff0ff;stroke-width:1.3;opacity:.9}
+.pxh-copy{position:absolute;z-index:5;left:clamp(20px,6vw,96px);top:50%;transform:translateY(-50%);will-change:transform}
+.pxh-copy h1{margin:0;font-size:clamp(28px,3.15vw,48px);line-height:1.2;letter-spacing:-.035em;font-weight:900;color:#fff;white-space:nowrap;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+.pxh-sub{margin:.9em 0 0;max-width:30em;font-size:clamp(16px,1.35vw,19px);line-height:1.6;font-weight:500;color:#d5e2f3;text-shadow:0 1px 16px rgba(0,0,0,.6)}
+.pxh-btns{position:absolute;z-index:6;display:flex;flex-wrap:wrap;gap:10px;will-change:transform}
+.pxh-btns .btn{border-radius:10px;border-color:#fff;min-height:52px;font-size:clamp(15.5px,1.2vw,17px)}
+.pxh-btns .btn-outline-light{border-width:2px;background:rgba(255,255,255,.06)}
+.pxh :focus-visible{outline-color:#9ff0ff}
+.pxh-shade{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(90deg,rgba(7,12,21,.92) 0%,rgba(7,12,21,.7) 26%,rgba(7,12,21,0) 52%),linear-gradient(0deg,rgba(7,12,21,.75) 0%,rgba(7,12,21,0) 22%)}
+.pxh-hint{position:absolute;z-index:6;left:50%;bottom:20px;transform:translateX(-50%);font-size:14px;color:#9fb3cc;display:flex;flex-direction:column;align-items:center;gap:4px;white-space:nowrap}
+.pxh-hint i{width:16px;height:16px;border-right:2px solid #9fb3cc;border-bottom:2px solid #9fb3cc;transform:rotate(45deg);animation:pxhNudge 1.6s ease-in-out infinite}
+@keyframes pxhNudge{50%{transform:translateY(5px) rotate(45deg)}}
+.pxh-cap{position:absolute;z-index:6;left:50%;bottom:clamp(18px,5vh,48px);transform:translateX(-50%);width:min(92vw,680px);text-align:center;opacity:0;pointer-events:none;background:rgba(6,22,48,.72);border:1px solid rgba(140,210,255,.35);border-radius:16px;padding:14px 20px;backdrop-filter:blur(8px)}
+.pxh-cap strong{display:block;font-size:clamp(20px,2.2vw,28px);letter-spacing:-.02em;color:#fff}
+.pxh-cap span{color:#c7dcf5;font-size:15px}
+.pxh-pin.is-m .pxh-copy{left:0;right:0;top:0;transform:none;padding:22px 20px 0}
+.pxh-pin.is-m .pxh-copy h1{font-size:min(34px,calc((100vw - 40px)/13.9))}
+.pxh-pin.is-m .pxh-sub{font-size:15.5px;margin-top:.6em}
+.pxh-pin.is-m .pxh-btns{left:20px;right:20px;bottom:calc(56px + env(safe-area-inset-bottom))}
+.pxh-pin.is-m .pxh-btns .btn{flex:1;max-width:240px;padding:12px 14px}
+.pxh-pin.is-m .pxh-shade{background:linear-gradient(180deg,rgba(7,12,21,.96) 0%,rgba(7,12,21,.85) var(--pxhfade,38%),rgba(7,12,21,0) calc(var(--pxhfade,38%) + 14%)),linear-gradient(0deg,rgba(7,12,21,.7) 0%,rgba(7,12,21,0) 18%)}
+.pxh-pin.is-m .pxh-hint{bottom:calc(10px + env(safe-area-inset-bottom))}
+#page-home .hero-stage{margin-top:0;padding-top:clamp(36px,5vw,60px)}
+@media (prefers-reduced-motion:reduce){.pxh-glow img,.pxh-hint i{animation:none}}
 </style>
 </head>
 <body>
@@ -1220,14 +1263,55 @@ tr.is-sel .note-seq{background:var(--red);color:#fff}
 
 <!-- ═══════════ 홈 (#/) ═══════════ -->
 <section class="page" id="page-home" data-page="home" aria-labelledby="hero-h" tabindex="-1">
-  <div class="hero" id="top">
-    <div class="wrap">
-      <h1 id="hero-h">우리 회사 문서를 아는 AI, <br>물어보면 부장님처럼 답해줍니다</h1>
-      <p class="hero-sub">자료는 사무실 안에 두고, 견적서와 품의서 초안을 맡기세요.</p>
-      <div class="hero-cta">
+  <div class="pxh" id="top">
+    <div class="pxh-pin" id="pxhPin">
+      <div class="pxh-stage" id="pxhStage">
+        <div class="pxh-scene" id="pxhScene">
+          <div class="pxh-layer" data-depth="0.35"><img src="hero-bg.webp" alt="" decoding="async"></div>
+          <div class="pxh-layer" data-depth="1" id="pxhFg">
+            <img src="hero-fg.webp" alt="투명 케이스 안에 빛나는 AI 두뇌가 있는 AI 비서 장비 그림" decoding="async">
+            <svg class="pxh-lab" viewBox="0 0 1344 756" preserveAspectRatio="none" aria-hidden="true">
+              <polyline points="775,259 797,282" style="fill:none;stroke:#7ff0ff;stroke-width:1.3"/>
+              <circle class="pxh-dot" cx="797" cy="282" r="3"/>
+              <rect class="pxh-box" x="684" y="246" width="92" height="25" rx="5"/>
+              <text x="730" y="263" font-size="10.5" text-anchor="middle" letter-spacing=".3">AI COGNITIVE CORE</text>
+            </svg>
+          </div>
+          <div class="pxh-layer pxh-glow" data-depth="1.08">
+            <img src="hero-glow.webp" alt="" decoding="async">
+            <img class="pxh-disc" src="hero-disc.webp" alt="" decoding="async">
+            <canvas id="pxhDots"></canvas>
+          </div>
+          <div class="pxh-layer pxh-bp" data-depth="1" id="pxhBp"><img src="hero-blueprint.webp" alt="같은 장비의 속을 보여 주는 설계도" loading="lazy" decoding="async"><div class="pxh-scan" id="pxhScan"></div></div>
+          <svg class="pxh-layer pxh-lines" id="pxhLines" viewBox="0 0 1344 756" preserveAspectRatio="none" aria-hidden="true">
+            <polyline id="pxhL1"/><polyline id="pxhL2"/>
+            <circle id="pxhD1" r="3.4"/><circle id="pxhD2" r="3.4"/>
+          </svg>
+          <div class="pxh-layer" data-depth="1.4" id="pxhLabs">
+            <svg class="pxh-lab" viewBox="0 0 1344 756" preserveAspectRatio="none" aria-hidden="true">
+              <rect class="pxh-box" x="1054" y="242" width="104" height="48" rx="7"/>
+              <text class="pxh-big" x="1066" y="268" font-size="22">AI 두뇌</text>
+              <text x="1066" y="283" font-size="9.5" letter-spacing=".3">AI COGNITIVE CORE</text>
+              <rect class="pxh-box" x="1056" y="414" width="96" height="76" rx="7"/>
+              <text x="1066" y="433" font-size="9.5" letter-spacing=".3">NEURAL</text>
+              <text x="1066" y="445" font-size="9.5" letter-spacing=".3">PROCESSING UNIT</text>
+              <text class="pxh-big" x="1066" y="470" font-size="21">100%</text>
+              <text x="1066" y="483" font-size="9" letter-spacing=".3">CAPACITY</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="pxh-shade" id="pxhShade"></div>
+      <div class="pxh-copy" id="pxhCopy">
+        <h1 id="hero-h">우리 회사 문서를 아는 AI, <br>물어보면 부장님처럼 답해줍니다</h1>
+        <p class="pxh-sub">자료는 사무실 안에 두고, 견적서와 품의서 초안을 맡기세요.</p>
+      </div>
+      <div class="pxh-btns" id="pxhBtns">
         <a class="btn btn-light" href="#/demo">시연 신청하기</a>
         <a class="btn btn-outline-light" href="#/try">직접 눌러 보기</a>
       </div>
+      <div class="pxh-hint" id="pxhHint">아래로 내리면 속이 보여요<i></i></div>
+      <div class="pxh-cap" id="pxhCap"><strong>자료는 회사 안에</strong><span>AI 비서는 회사 안에 둔 장비에서 돌아가요</span></div>
     </div>
   </div>
   <div class="hero-stage" id="example"><div class="wrap">
@@ -3205,5 +3289,99 @@ document.addEventListener('click',function(e){var a=e.target.closest('a.prep-lin
   io=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;io.disconnect();var n=0;(function next(){set(n);if(++n<5)tm=setTimeout(next,2200)})()},{threshold:.3});io.observe(F);
 })();
 </script>
+<script>
+/* 홈 첫 화면: 층마다 움직이는 AI 비서 그림 */
+(function(){
+  var IW=1344, IH=756;
+  var hero=document.getElementById('top'); if(!hero||!hero.classList.contains("pxh")) return;
+  var $=function(i){return document.getElementById(i)};
+  var pin=$('pxhPin'), stage=$('pxhStage'), scene=$('pxhScene');
+  var layers=[].slice.call(scene.querySelectorAll('[data-depth]'));
+  var copy=$('pxhCopy'), btns=$('pxhBtns'), shade=$('pxhShade'), bp=$('pxhBp'), scan=$('pxhScan');
+  var hint=$('pxhHint'), cap=$('pxhCap'), labs=$('pxhLabs'), lines=$('pxhLines'), fgL=$('pxhFg');
+  var L1=$('pxhL1'), L2=$('pxhL2'), D1=$('pxhD1'), D2=$('pxhD2');
+  var header=document.getElementById('siteHeader');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var S=1, amp=24, mobile=false, A={}, B={};
+  function place(w,cx,sx,cy,sy){var s=w/IW;return{w:w,h:IH*s,left:sx-cx*s,top:sy-cy*s}}
+  var cv=$('pxhDots'), ctx=cv.getContext('2d'), dots=[];
+  for(var i=0;i<46;i++)dots.push({x:770+Math.random()*180,y:150+Math.random()*470,v:.15+Math.random()*.45,r:.6+Math.random()*1.6,a:Math.random()*6.28});
+  function sizeDots(){var d=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(IW*S*d);cv.height=Math.round(IH*S*d);ctx.setTransform(S*d,0,0,S*d,0,0)}
+  function layout(){
+    if(header) document.documentElement.style.setProperty('--pxhh',header.offsetHeight+'px');
+    var vw=stage.clientWidth, vh=stage.clientHeight; if(!vw||!vh) return;
+    mobile = vw/vh < 1.55 || vw < 900;
+    pin.classList.toggle('is-m',mobile);
+    if(!mobile){
+      var h=vh*1.04, w=Math.max(h*IW/IH, vw*0.9);
+      A=place(w,712,vw*0.66,378,vh*0.5);
+      A.top=Math.min(A.top,0); if(A.top+A.h<vh)A.top=vh-A.h;
+      copy.style.marginTop='-34px';
+      var ch=copy.offsetHeight, bt=Math.min(vh*0.5+ch/2-6, vh-110);
+      btns.style.left=copy.offsetLeft+'px'; btns.style.top=bt+'px'; btns.style.right=''; btns.style.bottom='auto';
+      B=place(Math.min(vw*0.98,vh*0.98*IW/IH),672,vw/2,378,vh/2);
+      amp=Math.min(vw,1600)/1600*28;
+    }else{
+      btns.style.left=''; btns.style.top=''; btns.style.bottom=''; copy.style.marginTop='';
+      var top0=copy.offsetHeight+6, bot0=btns.offsetTop-10, av=Math.max(bot0-top0,vh*0.3);
+      var w2=vw*IW/820; if(w2*IH/IW<av*0.92) w2=Math.min(av*0.92*IW/IH, vw*IW/560);
+      if(w2*IH/IW>av*1.08) w2=Math.max(vw*1.02, av*1.08*IW/IH);
+      A=place(w2,700,vw/2,385,top0+av/2);
+      B=place(Math.min(vw*IW/720, Math.max(vw*1.02, vh*0.95*IW/IH)),672,vw/2,400,vh*0.47);
+      amp=vw/400*12;
+      pin.style.setProperty('--pxhfade', Math.round(top0/vh*100)+'%');
+    }
+    S=A.w/IW;
+    scene.style.width=A.w+'px'; scene.style.height=A.h+'px'; scene.style.left=A.left+'px'; scene.style.top=A.top+'px';
+    sizeDots();
+  }
+  var tx=0,ty=0,x=0,y=0,lastMove=-1e9,p=0;
+  window.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1;lastMove=performance.now()},{passive:true});
+  document.addEventListener('mouseleave',function(){lastMove=-1e9});
+  function readScroll(){if(!hero.offsetParent)return;var r=hero.getBoundingClientRect(),span=hero.offsetHeight-pin.offsetHeight;p=Math.min(1,Math.max(0,(-r.top+(header?header.offsetHeight:0))/span))}
+  window.addEventListener('scroll',readScroll,{passive:true});
+  function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+  function c01(t){return Math.min(1,Math.max(0,t))}
+  function drawDots(){
+    ctx.clearRect(0,0,IW,IH);
+    for(var i=0;i<dots.length;i++){var o=dots[i];
+      if(!reduce){o.y-=o.v;o.a+=.03;if(o.y<145){o.y=620;o.x=770+Math.random()*180}}
+      var f=Math.min(1,(o.y-145)/60,(620-o.y)/60);
+      ctx.globalAlpha=Math.max(0,f)*(.55+.45*Math.sin(o.a));ctx.fillStyle='#bff6ff';ctx.beginPath();ctx.arc(o.x+Math.sin(o.a)*3,o.y,o.r,0,6.283);ctx.fill();}
+    ctx.globalAlpha=1;
+  }
+  function frame(t){
+    requestAnimationFrame(frame);
+    if(!hero.offsetParent) return;
+    var r=hero.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
+    var idle=!fine||performance.now()-lastMove>2500, gx=tx, gy=ty;
+    if(idle){gx=reduce?0:Math.sin(t/2600)*.75; gy=reduce?0:Math.sin(t/3700)*.5}
+    var k=idle?.025:.08; x+=(gx-x)*k; y+=(gy-y)*k;
+    for(var i=0;i<layers.length;i++){var el=layers[i],d=+el.getAttribute('data-depth'),ox=-x*amp*d,oy=-y*amp*d*.6;el.style.transform='translate3d('+ox.toFixed(2)+'px,'+oy.toFixed(2)+'px,0)';el._o=[ox,oy]}
+    var sp=ease(c01((p-.08)/.6)), kk=1+(B.w/A.w-1)*sp, dx=(B.left-A.left)*sp, dy=(B.top-A.top)*sp;
+    scene.style.transform='perspective(1400px) translate3d('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px,0) scale('+kk.toFixed(4)+') rotateY('+(x*2.2).toFixed(3)+'deg) rotateX('+(-y*1.6).toFixed(3)+'deg)';
+    var cx=x*amp*.5, cy=y*amp*.3;
+    copy.style.transform=mobile?'translate3d('+(cx*.3).toFixed(2)+'px,0,0)':'translate3d('+cx.toFixed(2)+'px,calc(-50% + '+cy.toFixed(2)+'px),0)';
+    btns.style.transform=mobile?'':'translate3d('+cx.toFixed(2)+'px,'+cy.toFixed(2)+'px,0)';
+    var fo=fgL._o, lo=labs._o, fx=fo[0]/S, fy=fo[1]/S, lx=lo[0]/S, ly=lo[1]/S;
+    var a1=[963+fx,322+fy], b1=[1054+lx,266+ly], a2=[942+fx,405+fy], b2=[1056+lx,446+ly];
+    L1.setAttribute('points',b1[0]+','+b1[1]+' '+(b1[0]-22)+','+b1[1]+' '+a1[0]+','+a1[1]);
+    L2.setAttribute('points',b2[0]+','+b2[1]+' '+(b2[0]-60)+','+b2[1]+' '+a2[0]+','+a2[1]);
+    D1.setAttribute('cx',a1[0]);D1.setAttribute('cy',a1[1]);D2.setAttribute('cx',a2[0]);D2.setAttribute('cy',a2[1]);
+    bp.style.clipPath='inset(0 0 '+((1-sp)*100).toFixed(2)+'% 0)';
+    scan.style.top=(sp*100)+'%'; scan.style.opacity=(sp>.002&&sp<.995)?1:0;
+    var lop=1-c01(sp*2.2); labs.style.opacity=lop; lines.style.opacity=lop;
+    var co=1-c01((p-.5)/.18); copy.style.opacity=co; btns.style.opacity=co; btns.style.pointerEvents=co<.2?'none':'';
+    shade.style.opacity=.35+.65*co; hint.style.opacity=1-c01(p/.05); cap.style.opacity=c01((p-.62)/.16);
+    drawDots();
+  }
+  if('ResizeObserver' in window) new ResizeObserver(function(){layout();readScroll()}).observe(stage);
+  window.addEventListener('resize',layout); window.addEventListener('load',layout);
+  window.addEventListener('hashchange',function(){setTimeout(function(){layout();readScroll()},60)});
+  layout(); readScroll(); requestAnimationFrame(frame);
+})();
+</script>
+
 </body>
 </html>
